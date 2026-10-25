@@ -1,0 +1,105 @@
+---
+layout: default
+title: "Relecture des questions Sceau rouge"
+description: "Page de travail locale : relecture des questions de l'outil Sceau rouge."
+permalink: /sceau-rouge/relecture/
+quiz: true
+# Page de travail : jamais indexée. En production (GitHub Pages), elle n'affiche aucune question.
+robots: "noindex, nofollow"
+sitemap: false
+llms: false
+---
+{%- comment -%}
+  Relecture des questions de _data/sceau_rouge/bloc_*.json, sur un seul écran.
+  - En production (JEKYLL_ENV=production, GitHub Pages) : aucune donnée n'est rendue.
+  - En local (jekyll serve) : toutes les questions, tous statuts, avec leurs champs de relecture.
+  Ouvrir : http://127.0.0.1:4000/sceau-rouge/relecture/
+{%- endcomment -%}
+<div class="section about mls-page sr-page">
+  <div class="content content-box">
+    <div class="desc">
+
+      <h1 class="title_inner">Relecture des questions Sceau rouge</h1>
+
+{%- if jekyll.environment == "production" %}
+      <p>Page de travail réservée à la relecture locale.</p>
+{%- else %}
+      {%- assign sr_lettres = "A,B,C,D" | split: "," -%}
+      {%- assign sr_fichiers = "bloc_a,bloc_b,bloc_c,bloc_d" | split: "," -%}
+      {%- assign sr_toutes = "" | split: "" -%}
+      {%- for sr_fichier in sr_fichiers -%}
+        {%- assign sr_lot = site.data.sceau_rouge[sr_fichier] -%}
+        {%- if sr_lot -%}{%- assign sr_toutes = sr_toutes | concat: sr_lot -%}{%- endif -%}
+      {%- endfor -%}
+      {%- assign sr_brouillons = sr_toutes | where: "statut", "brouillon" -%}
+      {%- assign sr_valides = sr_toutes | where: "statut", "valide" -%}
+      {%- assign sr_retirees = sr_toutes | where: "statut", "retire" -%}
+      {%- assign sr_n1 = sr_toutes | where: "niveau", 1 -%}
+      {%- assign sr_n2 = sr_toutes | where: "niveau", 2 -%}
+      {%- assign sr_n3 = sr_toutes | where: "niveau", 3 -%}
+
+      <div class="cvio-callout">
+        <p><strong>Page locale de relecture</strong> : elle n'affiche rien en production. Pour valider une question, passe son <code>statut</code> à <code>valide</code> dans le fichier JSON, puis lance <code>py -3.12 _outils/verifier-sceau-rouge.py</code>.</p>
+        <p>{{ sr_toutes.size }} questions : {{ sr_brouillons.size }} en brouillon, {{ sr_valides.size }} validées, {{ sr_retirees.size }} retirées. Niveaux : 1 = {{ sr_n1.size }}, 2 = {{ sr_n2.size }}, 3 = {{ sr_n3.size }}.</p>
+      </div>
+
+      <nav class="sr-relecture-index" aria-label="Questions">
+        {%- for q in sr_toutes %}
+        <a href="#{{ q.id }}">{{ q.id }}</a>
+        {%- endfor %}
+      </nav>
+
+      {%- for bloc in site.data.sceau_rouge.meta.blocs %}
+        {%- assign sr_q_bloc = sr_toutes | where_exp: "q", "q.tache contains bloc.code" -%}
+        {%- if sr_q_bloc.size > 0 %}
+      <h2>Bloc {{ bloc.code }} : {{ bloc.intitule }}</h2>
+          {%- for tache in bloc.taches %}
+            {%- for st in tache.sous_taches %}
+              {%- assign sr_q_st = sr_toutes | where: "tache", st.code -%}
+              {%- if sr_q_st.size > 0 %}
+      <h3>{{ st.code }} {{ st.intitule }} <span class="sr-relecture-tache">(tâche {{ tache.code }} : {{ tache.questions }} questions à l'examen)</span></h3>
+                {%- for q in sr_q_st %}
+      <article class="sr-relecture-q sr-relecture-q--{{ q.statut }}" id="{{ q.id }}">
+        <p class="sr-relecture-meta">
+          <strong>{{ q.id }}</strong>
+          <span class="cvio-badge{% unless q.statut == 'valide' %} cvio-badge--pending{% endunless %}">{{ q.statut }}</span>
+          <span>Niveau {{ q.niveau }}</span>
+          <span>Difficulté : {{ q.difficulte }}</span>
+          <span>{% if q.melanger_choix == false %}Choix dans l'ordre fixe{% else %}Choix mélangés{% endif %}</span>
+          <span>Énoncé : {{ q.enonce | number_of_words }} mots</span>
+          <span>Mise à jour : {{ q.maj }}</span>
+        </p>
+        <p class="sr-relecture-enonce">{{ q.enonce }}</p>
+        <ol class="sr-relecture-choix">
+          {%- for c in q.choix %}
+          {%- assign sr_i = forloop.index0 -%}
+          {%- assign sr_cle = sr_i | append: "" -%}
+          <li class="{% if sr_i == q.reponse %}est-correct{% endif %}">
+            <span class="sr-relecture-lettre">{{ sr_lettres[sr_i] }}</span>
+            <span class="sr-relecture-texte">
+              {{ c }}
+              {%- if sr_i == q.reponse %} <strong class="sr-relecture-bonne"><i class="fas fa-check-circle" aria-hidden="true"></i> Bonne réponse</strong>
+              {%- else %}<br><span class="sr-relecture-faux"><i class="fas fa-times-circle" aria-hidden="true"></i> {{ q.pourquoi_faux[sr_cle] | default: "[[ pourquoi_faux manquant ]]" }}</span>
+              {%- endif %}
+            </span>
+          </li>
+          {%- endfor %}
+        </ol>
+        <p><strong>Explication :</strong> {{ q.explication }}</p>
+        {%- if q.astuce != "" %}
+        <p><strong>Astuce :</strong> {{ q.astuce }}</p>
+        {%- endif %}
+        <p class="sr-relecture-source"><strong>Source :</strong> {{ q.source }}</p>
+      </article>
+                {%- endfor %}
+              {%- endif %}
+            {%- endfor %}
+          {%- endfor %}
+        {%- endif %}
+      {%- endfor %}
+
+{%- endif %}
+
+    </div>
+  </div>
+</div>

@@ -309,8 +309,8 @@ def verifier_questions(sous_taches, taches):
 
 def premier_nombre(texte):
     """Valeur de la première mesure d'un choix : « 6 pi 2 1/4 po (1 885 mm) » -> 74,25 (pouces) ; « 1 885 mm » -> 1885."""
-    s = str(texte).replace(" ", " ")
-    m = re.match(r"\s*(\d+)\s*pi(?:\s+(\d+))?(?:\s+(\d+)/(\d+))?\s*po", s)
+    s = str(texte).replace("\u00a0", " ")
+    m = re.match(r"\s*(\d+)\s*pi\b(?:\s+(\d+)?(?:\s*(\d+)/(\d+))?\s*po)?", s)  # « 6 pi 2 1/4 po », « 12 pi »
     if m:
         return int(m.group(1)) * 12 + int(m.group(2) or 0) + (int(m.group(3)) / int(m.group(4)) if m.group(3) else 0)
     m = re.match(r"\s*(\d+)?(?:\s+)?(\d+)/(\d+)\s*po", s)

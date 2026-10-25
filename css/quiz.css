@@ -672,6 +672,93 @@
   color: var(--text);  /* --text-muted (3,4:1) est sous le seuil AA pour du petit texte */
 }
 
+/* ---- Page locale de relecture (/sceau-rouge/relecture/) ---- */
+.sr-relecture-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 16px 0 8px;
+  font-size: 13px;
+}
+
+.mls-page .sr-relecture-tache {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.sr-relecture-q {
+  margin: 0 0 24px;
+  padding: 18px 20px;
+  background: var(--bg-box);
+  border: 1px solid var(--teal-dim);
+  border-left: 4px solid var(--teal-border);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.sr-relecture-q--valide {
+  border-left-color: var(--quiz-ok);
+}
+
+.sr-relecture-q--retire {
+  opacity: 0.6;
+}
+
+.sr-relecture-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 13px;
+}
+
+.sr-relecture-meta .cvio-badge {
+  margin-left: 0;
+}
+
+.sr-relecture-enonce {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.sr-relecture-choix {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+}
+
+.sr-relecture-choix li {
+  display: flex;
+  gap: 12px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--teal-dim);
+}
+
+.sr-relecture-choix li.est-correct {
+  background: var(--quiz-ok-bg);
+}
+
+.sr-relecture-lettre {
+  flex: 0 0 22px;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.sr-relecture-bonne {
+  color: var(--quiz-ok);
+}
+
+.sr-relecture-faux {
+  font-size: 14px;
+  color: var(--quiz-ko);
+}
+
+.sr-relecture-source {
+  font-size: 14px;
+}
+
 /* ---- Mobile ---- */
 @media (max-width: 600px) {
   .sr-carte {

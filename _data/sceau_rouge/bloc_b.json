@@ -120,5 +120,296 @@
     "astuce": "Pour les cotes en pieds et pouces, passe tout en pouces avant de calculer, puis reviens en pieds et pouces à la fin.",
     "source": "Calcul de débit ; 1 po = 25,4 mm exactement (pouce international).",
     "maj": "2026-10-25"
+  },
+  {
+    "id": "B8-001",
+    "tache": "B-8.01",
+    "niveau": 3,
+    "difficulte": "difficile",
+    "statut": "brouillon",
+    "melanger_choix": false,
+    "enonce": "Tu chanfreines en V une plaque de 3/4 po (19,1 mm) : talon de 1/8 po (3,2 mm), angle de chanfrein de 30°. À quelle distance du bord traces-tu la ligne de chanfrein sur la face ?",
+    "choix": [
+      "3/8 po (9,2 mm)",
+      "7/16 po (11,0 mm)",
+      "1/2 po (12,9 mm)",
+      "1 1/16 po (27,5 mm)"
+    ],
+    "reponse": 0,
+    "explication": "Étape 1 : hauteur à chanfreiner = épaisseur − talon = 3/4 − 1/8 = 5/8 po (15,9 mm). Étape 2 : distance = hauteur × tan 30° = 0,625 × 0,577 ≈ 0,36 po, soit 3/8 po au 1/16 près (15,9 × 0,577 ≈ 9,2 mm).",
+    "pourquoi_faux": {
+      "1": "Le calcul a été fait sur toute l'épaisseur : le talon n'a pas été retiré.",
+      "2": "Le talon a été ajouté à l'épaisseur au lieu d'être retiré.",
+      "3": "C'est tan 60° au lieu de tan 30° : l'angle a été mesuré depuis la face au lieu de la verticale."
+    },
+    "astuce": "L'angle de chanfrein se mesure depuis la verticale (le bord droit de la plaque). Deux chanfreins de 30° donnent un angle d'ouverture de 60°.",
+    "source": "Trigonométrie du chanfrein en V (tangente de l'angle de chanfrein).",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B8-002",
+    "tache": "B-8.01",
+    "niveau": 1,
+    "difficulte": "facile",
+    "statut": "brouillon",
+    "enonce": "Dans un chanfrein en V, à quoi sert le talon ?",
+    "choix": [
+      "À augmenter l'angle d'ouverture du joint.",
+      "À réduire le nombre de passes de remplissage.",
+      "À élargir le cordon de finition.",
+      "À limiter le risque de percer à la racine."
+    ],
+    "reponse": 3,
+    "explication": "Le talon est la partie non chanfreinée du bord. Il donne de la matière à la racine : la passe de fond pénètre sans percer.",
+    "pourquoi_faux": {
+      "0": "L'angle d'ouverture dépend de l'angle des chanfreins, pas du talon.",
+      "1": "Le nombre de passes dépend surtout de l'épaisseur et de l'angle d'ouverture, pas du talon.",
+      "2": "La largeur du cordon de finition dépend de l'ouverture en surface et de la technique, pas du talon."
+    },
+    "astuce": "Talon trop épais : manque de pénétration. Talon trop mince ou absent : risque de percer.",
+    "source": "Préparation des joints soudés sur chanfrein ; expérience terrain.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B8-003",
+    "tache": "B-8.01",
+    "niveau": 2,
+    "difficulte": "facile",
+    "statut": "brouillon",
+    "enonce": "Tu dois meuler un chanfrein sur de l'acier inoxydable. Quel disque utilises-tu ?",
+    "choix": [
+      "Un disque neuf réservé à l'inox.",
+      "Le disque déjà monté, utilisé sur de l'acier au carbone.",
+      "Le disque le plus gros grain disponible, quel qu'il soit.",
+      "Un disque usé, pour chauffer moins la pièce."
+    ],
+    "reponse": 0,
+    "explication": "Un disque qui a servi sur de l'acier au carbone dépose des particules de fer sur l'inox : elles rouillent ensuite en surface. On garde des disques et des brosses réservés à l'inox.",
+    "pourquoi_faux": {
+      "1": "Il contamine l'inox avec des particules de fer, qui provoquent des taches de rouille.",
+      "2": "Le grain ne règle pas le problème : si le disque a servi sur de l'acier au carbone, il contamine l'inox.",
+      "3": "Un disque usé coupe mal et chauffe davantage, et il peut lui aussi être contaminé."
+    },
+    "astuce": "Marque tes disques et tes brosses « inox seulement » et range-les à part.",
+    "source": "Contamination de l'acier inoxydable par le fer ; expérience terrain.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B8-004",
+    "tache": "B-8.01",
+    "niveau": 1,
+    "difficulte": "facile",
+    "statut": "brouillon",
+    "enonce": "Que dois-tu enlever des bords à souder avant de pointer un joint en acier au carbone ?",
+    "choix": [
+      "Seulement la peinture.",
+      "La calamine, la rouille, la peinture et l'huile.",
+      "Seulement l'huile : le reste brûle dans l'arc.",
+      "Rien, si les pièces sortent de l'usine."
+    ],
+    "reponse": 1,
+    "explication": "La calamine, la rouille, la peinture et l'huile contaminent le bain de fusion. Elles causent de la porosité, des inclusions et des manques de fusion. On nettoie les bords et leurs abords jusqu'au métal brillant.",
+    "pourquoi_faux": {
+      "0": "La peinture n'est qu'un des contaminants : la calamine, la rouille et l'huile posent les mêmes problèmes.",
+      "2": "Ces contaminants ne brûlent pas proprement : ils se retrouvent dans la soudure sous forme de porosité ou d'inclusions.",
+      "3": "Une pièce neuve porte souvent de la calamine de laminage et un film d'huile, qu'il faut enlever."
+    },
+    "astuce": "",
+    "source": "Préparation des surfaces avant soudage ; expérience terrain.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B8-005",
+    "tache": "B-8.02",
+    "niveau": 2,
+    "difficulte": "moyen",
+    "statut": "brouillon",
+    "enonce": "Deux plaques à souder bout à bout ne sont pas au même niveau. Comment les alignes-tu avant le pointage ?",
+    "choix": [
+      "Au marteau à piquer, en frappant sur le bord le plus haut.",
+      "En comblant le décalage avec un cordon de plus.",
+      "Avec un coin et une patte pointée provisoirement.",
+      "En meulant le bord le plus haut jusqu'au niveau."
+    ],
+    "reponse": 2,
+    "explication": "Une patte pointée sur une plaque et un coin glissé dessous ramènent l'autre plaque au même niveau. On pointe le joint, puis on retire la patte et on meule son point.",
+    "pourquoi_faux": {
+      "0": "Frapper marque les pièces sans tenir l'alignement : le décalage revient dès que tu lâches.",
+      "1": "Un cordon de plus ne corrige pas le décalage : le joint reste mal aligné et la racine est mal soudée.",
+      "3": "Meuler amincit la plaque et ne règle pas le décalage sur toute l'épaisseur."
+    },
+    "astuce": "Pointe la patte sur une seule plaque, jamais sur les deux, sinon tu ne peux plus régler l'alignement.",
+    "source": "Ajustement des joints bout à bout ; expérience terrain.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B8-006",
+    "tache": "B-8.02",
+    "niveau": 2,
+    "difficulte": "moyen",
+    "statut": "brouillon",
+    "enonce": "Quelle méthode limite la déformation d'un assemblage pendant le soudage ?",
+    "choix": [
+      "Souder tous les cordons d'un côté avant de passer à l'autre.",
+      "Grossir les cordons pour rigidifier l'assemblage.",
+      "Retirer les brides dès les premiers points de soudure.",
+      "Brider les pièces et alterner les cordons de part et d'autre."
+    ],
+    "reponse": 3,
+    "explication": "Le bridage retient les pièces pendant le refroidissement, et l'alternance des cordons équilibre les retraits d'un côté à l'autre.",
+    "pourquoi_faux": {
+      "0": "Tout le retrait se fait du même côté : l'assemblage tire et se déforme vers ce côté.",
+      "1": "Un cordon plus gros apporte plus de chaleur et plus de métal, donc plus de retrait et plus de déformation.",
+      "2": "Sans brides, rien ne retient les pièces pendant le refroidissement des cordons."
+    },
+    "astuce": "Soude juste ce que demande le dessin : un cordon surdimensionné déforme plus et coûte plus cher.",
+    "source": "Principes de contrôle de la déformation en soudage ; expérience terrain.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B8-007",
+    "tache": "B-8.02",
+    "niveau": 3,
+    "difficulte": "moyen",
+    "statut": "brouillon",
+    "enonce": "Tu as pointé une extrémité d'un joint bout à bout. À l'autre extrémité, l'écartement à la racine s'est refermé. Quelle en est la cause la plus probable ?",
+    "choix": [
+      "Le retrait des points de soudure en refroidissant.",
+      "Une intensité trop faible pendant le pointage.",
+      "Un talon trop épais sur les deux plaques.",
+      "Un angle de chanfrein trop ouvert."
+    ],
+    "reponse": 0,
+    "explication": "En refroidissant, les points de soudure se rétractent et rapprochent les plaques : l'écartement se referme plus loin le long du joint.",
+    "pourquoi_faux": {
+      "1": "Une intensité trop faible donne des points mal fondus, mais ne referme pas l'écartement.",
+      "2": "Le talon influence la pénétration à la racine, pas l'écartement entre les plaques.",
+      "3": "L'angle de chanfrein ne change pas l'écartement mesuré à la racine."
+    },
+    "astuce": "Prévois un écartement un peu plus grand à l'extrémité opposée, ou cale-la avec une cale d'écartement avant de pointer.",
+    "source": "Retrait des soudures au refroidissement ; expérience terrain.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B8-008",
+    "tache": "B-8.02",
+    "niveau": 1,
+    "difficulte": "facile",
+    "statut": "brouillon",
+    "enonce": "Comment s'appelle le joint formé par deux pièces qui se chevauchent ?",
+    "choix": [
+      "Un joint bout à bout.",
+      "Un joint à recouvrement.",
+      "Un joint en T.",
+      "Un joint sur chant."
+    ],
+    "reponse": 1,
+    "explication": "Dans un joint à recouvrement, une pièce passe par-dessus l'autre. On le soude généralement avec des soudures d'angle sur les bords.",
+    "pourquoi_faux": {
+      "0": "Dans un joint bout à bout, les pièces sont dans le même plan, bord contre bord.",
+      "2": "Dans un joint en T, une pièce est posée perpendiculairement au milieu de l'autre.",
+      "3": "Dans un joint sur chant, les bords de deux pièces parallèles sont côte à côte."
+    },
+    "astuce": "",
+    "source": "Types de joints soudés ; terminologie du métier.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B8-009",
+    "tache": "B-8.03",
+    "niveau": 3,
+    "difficulte": "moyen",
+    "statut": "brouillon",
+    "melanger_choix": false,
+    "enonce": "Tu assembles un cadre rectangulaire de 5 pi × 7 pi (1 524 × 2 134 mm). Quelle diagonale dois-tu mesurer pour qu'il soit d'équerre ?",
+    "choix": [
+      "8 pi 6 po (2 591 mm)",
+      "8 pi 7 1/4 po (2 622 mm)",
+      "9 pi 10 13/16 po (3 017 mm)",
+      "12 pi (3 658 mm)"
+    ],
+    "reponse": 1,
+    "explication": "Étape 1 : Pythagore, √(5² + 7²) = √74 ≈ 8,602 pi. Étape 2 : convertis la partie décimale, 0,602 × 12 ≈ 7,22 po, soit 8 pi 7 1/4 po au 1/16 près. En métrique : √(1 524² + 2 134²) ≈ 2 622 mm.",
+    "pourquoi_faux": {
+      "0": "8,6 pi a été lu comme 8 pi 6 po. Or 0,6 pi font 7,2 po, pas 6 po.",
+      "2": "C'est la diagonale d'un carré de 7 pi de côté (7 × 1,414) : le petit côté a été oublié.",
+      "3": "C'est la somme des deux côtés. La diagonale est toujours plus courte."
+    },
+    "astuce": "Pour passer des pieds décimaux aux pouces, multiplie la partie décimale par 12.",
+    "source": "Théorème de Pythagore ; conversion des pieds décimaux en pieds et pouces.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B8-010",
+    "tache": "B-8.03",
+    "niveau": 3,
+    "difficulte": "difficile",
+    "statut": "brouillon",
+    "melanger_choix": false,
+    "enonce": "Tu dois déplacer une poutre W8×31 (W200×46) de 20 pi (6,1 m) de long. Quel est son poids ?",
+    "choix": [
+      "160 lb (73 kg)",
+      "417 lb (189 kg)",
+      "620 lb (281 kg)",
+      "4 960 lb (2 250 kg)"
+    ],
+    "reponse": 2,
+    "explication": "Étape 1 : dans W8×31, le second nombre est le poids linéaire, 31 lb/pi (W200×46 : 46 kg/m). Étape 2 : multiplie par la longueur, 31 × 20 = 620 lb (46 × 6,1 ≈ 281 kg).",
+    "pourquoi_faux": {
+      "0": "Le 8 est la hauteur nominale en pouces, pas le poids : 8 × 20 = 160 n'a pas de sens.",
+      "1": "Les 31 lb/pi ont été pris pour des kg/m : 31 × 6,1 = 189 kg, soit 417 lb.",
+      "3": "La hauteur nominale a été multipliée par le poids et par la longueur : seuls le poids linéaire et la longueur comptent."
+    },
+    "astuce": "W8×31 : 8 po de hauteur nominale, 31 lb par pied. W200×46 : 200 mm de hauteur nominale, 46 kg par mètre.",
+    "source": "Désignation des profilés W en impérial (hauteur nominale × lb/pi) et en métrique (hauteur nominale en mm × kg/m).",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B8-011",
+    "tache": "B-8.03",
+    "niveau": 2,
+    "difficulte": "facile",
+    "statut": "brouillon",
+    "enonce": "Tu assembles un cadre rectangulaire en tube. À quel moment vérifies-tu son équerrage ?",
+    "choix": [
+      "Avant le pointage seulement.",
+      "Après le soudage complet.",
+      "Après le pointage, avant de souder complètement.",
+      "Seulement si le dessin indique une tolérance."
+    ],
+    "reponse": 2,
+    "explication": "Après le pointage, le cadre tient en place mais peut encore être corrigé. Une fois tout soudé, il est trop tard pour rattraper un défaut d'équerrage.",
+    "pourquoi_faux": {
+      "0": "Le pointage peut décaler les pièces : il faut revérifier ensuite.",
+      "1": "Une fois le cadre soudé, un défaut d'équerrage est difficile, voire impossible, à corriger.",
+      "3": "L'équerrage se vérifie toujours : une tolérance absente du dessin ne dispense pas du contrôle."
+    },
+    "astuce": "Vérifie aussi pendant le soudage, en alternant les cordons d'un coin à l'autre.",
+    "source": "Séquence d'assemblage ; expérience terrain.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B8-012",
+    "tache": "B-8.03",
+    "niveau": 1,
+    "difficulte": "facile",
+    "statut": "brouillon",
+    "enonce": "Pourquoi utilise-t-on un montage de soudage pour une série de pièces identiques ?",
+    "choix": [
+      "Pour supprimer le contrôle dimensionnel des pièces.",
+      "Pour augmenter la pénétration des soudures.",
+      "Pour souder sans préparer les bords.",
+      "Pour placer chaque pièce au même endroit et limiter la déformation."
+    ],
+    "reponse": 3,
+    "explication": "Le montage positionne et maintient chaque pièce de la même façon : les assemblages sont répétables, et le bridage limite la déformation.",
+    "pourquoi_faux": {
+      "0": "Un montage aide à respecter les cotes, mais on contrôle toujours les pièces.",
+      "1": "La pénétration dépend des paramètres de soudage et de la préparation du joint, pas du montage.",
+      "2": "Les bords se préparent toujours selon le dessin et le mode opératoire, avec ou sans montage."
+    },
+    "astuce": "",
+    "source": "Gabarits et montages de fabrication ; expérience terrain.",
+    "maj": "2026-10-25"
   }
 ]

@@ -25,6 +25,7 @@ import argparse
 import functools
 import html.parser
 import http.server
+import re
 import subprocess
 import sys
 import tempfile
@@ -301,7 +302,9 @@ def main():
                     pg.click("#sr-commencer")
                     pg.wait_for_timeout(300)
                     compteur = pg.locator("#sr-compteur").inner_text().lower()
-                    if f"{total} / {total}" not in progres.replace("\u00a0", " "):
+                    # Questions vues (somme des \u00ab vues / disponibles \u00bb par bloc) = taille de la s\u00e9rie jou\u00e9e
+                    vues = sum(int(n) for n in re.findall(r"(\d+) / \d+", progres.replace("\u00a0", " ")))
+                    if vues != total:
                         problemes.append(f"{nom} : progression non enregistrée ({progres!r})")
                     elif compteur != "question 1 sur 1":
                         problemes.append(f"{nom} : filtre « Mes erreurs » incorrect ({compteur})")
