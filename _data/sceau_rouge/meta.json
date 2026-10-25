@@ -1,0 +1,226 @@
+{
+  "format": 1,
+  "metier": "Soudeur/soudeuse",
+  "maj": "2026-10-24",
+  "examen": {
+    "questions": 125,
+    "note_passage": 70,
+    "questions_version_courte": 50
+  },
+  "sources": [
+    {
+      "titre": "Guide d'auto-évaluation pour l'examen du Sceau rouge, Soudeur/soudeuse",
+      "url": "https://www.red-seal.ca/_conf/assets/custom/docms/welder/auto-evaluation.pdf",
+      "date": "2026-01-16",
+      "utilisation": "Blocs, tâches, sous-tâches, nombre de questions, note de passage."
+    },
+    {
+      "titre": "Norme professionnelle du Sceau rouge (NPSR), Soudeur/soudeuse",
+      "url": "https://www.red-seal.ca/_conf/assets/custom/docms/welder/rsos-fra.pdf",
+      "date": "2023",
+      "utilisation": "Intitulé de la sous-tâche D-13.02, imprimée par erreur comme un second D-13.01 dans le guide d'auto-évaluation."
+    }
+  ],
+  "blocs": [
+    {
+      "code": "A",
+      "intitule": "Mettre en pratique les compétences professionnelles communes",
+      "questions": 20,
+      "taches": [
+        {
+          "code": "A-1",
+          "intitule": "Faire l'entretien des outils et de l'équipement",
+          "questions": 4,
+          "sous_taches": [
+            { "code": "A-1.01", "intitule": "Faire l'entretien des outils à main, des outils mécaniques, des outils de traçage et des instruments de mesure et de vérification" },
+            { "code": "A-1.02", "intitule": "Faire l'entretien des machines fixes" },
+            { "code": "A-1.03", "intitule": "Faire l'entretien de l'équipement de coupage thermique" },
+            { "code": "A-1.04", "intitule": "Faire l'entretien de l'équipement de soudage" }
+          ]
+        },
+        {
+          "code": "A-2",
+          "intitule": "Utiliser l'équipement d'accès et de manutention",
+          "questions": 3,
+          "sous_taches": [
+            { "code": "A-2.01", "intitule": "Utiliser l'équipement d'accès" },
+            { "code": "A-2.02", "intitule": "Utiliser l'équipement de manutention" }
+          ]
+        },
+        {
+          "code": "A-3",
+          "intitule": "Accomplir les activités liées à la sécurité",
+          "questions": 4,
+          "sous_taches": [
+            { "code": "A-3.01", "intitule": "Effectuer les évaluations des risques" },
+            { "code": "A-3.02", "intitule": "Maintenir un environnement de travail sécuritaire" },
+            { "code": "A-3.03", "intitule": "Utiliser l'équipement de protection individuelle (EPI) et l'équipement de sécurité" }
+          ]
+        },
+        {
+          "code": "A-4",
+          "intitule": "Organiser le travail",
+          "questions": 3,
+          "sous_taches": [
+            { "code": "A-4.01", "intitule": "Utiliser la documentation et les ouvrages de référence" },
+            { "code": "A-4.02", "intitule": "Interpréter les dessins et les symboles de soudage" },
+            { "code": "A-4.03", "intitule": "Planifier les tâches à effectuer" },
+            { "code": "A-4.04", "intitule": "Organiser les matériaux" }
+          ]
+        },
+        {
+          "code": "A-5",
+          "intitule": "Accomplir les tâches courantes du métier",
+          "questions": 6,
+          "sous_taches": [
+            { "code": "A-5.01", "intitule": "Effectuer des inspections de la qualité" },
+            { "code": "A-5.02", "intitule": "Marquer les soudures, les matériaux et les pièces" },
+            { "code": "A-5.03", "intitule": "Contrôler la température des assemblages soudés" },
+            { "code": "A-5.04", "intitule": "Entreposer les consommables de soudage et les bouteilles de gaz" },
+            { "code": "A-5.05", "intitule": "Choisir les procédés de soudage et la source d'alimentation" },
+            { "code": "A-5.06", "intitule": "Mettre en marche et arrêter l'équipement" },
+            { "code": "A-5.07", "intitule": "Terminer le produit final" }
+          ]
+        },
+        {
+          "code": "A-6",
+          "intitule": "Utiliser les techniques de communication et de mentorat",
+          "questions": 0,
+          "sous_taches": [
+            { "code": "A-6.01", "intitule": "Utiliser les techniques de communication" },
+            { "code": "A-6.02", "intitule": "Utiliser les techniques de mentorat" }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "B",
+      "intitule": "Tracer et fabriquer des composants pour le soudage",
+      "questions": 28,
+      "taches": [
+        {
+          "code": "B-7",
+          "intitule": "Effectuer le traçage",
+          "questions": 12,
+          "sous_taches": [
+            { "code": "B-7.01", "intitule": "Concevoir les gabarits" },
+            { "code": "B-7.02", "intitule": "Reporter les mesures des dessins sur les matériaux" }
+          ]
+        },
+        {
+          "code": "B-8",
+          "intitule": "Fabriquer les composants",
+          "questions": 16,
+          "sous_taches": [
+            { "code": "B-8.01", "intitule": "Préparer les matériaux" },
+            { "code": "B-8.02", "intitule": "Ajuster les composants en vue du soudage" },
+            { "code": "B-8.03", "intitule": "Assembler les composants" }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "C",
+      "intitule": "Faire le coupage et le gougeage",
+      "questions": 23,
+      "taches": [
+        {
+          "code": "C-9",
+          "intitule": "Utiliser les outils et l'équipement pour le coupage et le meulage non thermique",
+          "questions": 6,
+          "sous_taches": [
+            { "code": "C-9.01", "intitule": "Choisir les outils de coupage et de meulage" },
+            { "code": "C-9.02", "intitule": "Couper les matériaux au moyen d'outils électriques fixes" },
+            { "code": "C-9.03", "intitule": "Couper les matériaux à l'aide de cisailles et de cisailles-poinçonneuses" },
+            { "code": "C-9.04", "intitule": "Couper les matériaux avec des outils à main" },
+            { "code": "C-9.05", "intitule": "Couper les matériaux avec des outils mécaniques portatifs" }
+          ]
+        },
+        {
+          "code": "C-10",
+          "intitule": "Utiliser le procédé d'oxycoupage aux gaz (OFC) pour le coupage et le gougeage",
+          "questions": 7,
+          "sous_taches": [
+            { "code": "C-10.01", "intitule": "Choisir l'équipement et les gaz d'oxycoupage" },
+            { "code": "C-10.02", "intitule": "Préparer l'équipement d'oxycoupage" },
+            { "code": "C-10.03", "intitule": "Définir les paramètres d'utilisation de l'équipement d'oxycoupage" },
+            { "code": "C-10.04", "intitule": "Effectuer les coupes et les gouges avec l'équipement d'oxycoupage" }
+          ]
+        },
+        {
+          "code": "C-11",
+          "intitule": "Utiliser le coupage plasma (procédé PAC) pour le coupage et le gougeage",
+          "questions": 6,
+          "sous_taches": [
+            { "code": "C-11.01", "intitule": "Choisir l'équipement et les produits consommables pour le procédé PAC" },
+            { "code": "C-11.02", "intitule": "Préparer l'équipement du procédé PAC" },
+            { "code": "C-11.03", "intitule": "Définir les paramètres d'utilisation du procédé PAC" },
+            { "code": "C-11.04", "intitule": "Effectuer les coupes ou les gouges avec l'équipement du procédé PAC" }
+          ]
+        },
+        {
+          "code": "C-12",
+          "intitule": "Utiliser le procédé de coupage à l'arc avec électrode de carbone et jet d'air (procédé CAC-A) pour le coupage et le gougeage",
+          "questions": 4,
+          "sous_taches": [
+            { "code": "C-12.01", "intitule": "Choisir l'équipement et les produits consommables pour le procédé CAC-A" },
+            { "code": "C-12.02", "intitule": "Préparer l'équipement du procédé CAC-A" },
+            { "code": "C-12.03", "intitule": "Définir les paramètres d'utilisation du procédé CAC-A" },
+            { "code": "C-12.04", "intitule": "Effectuer les coupes et les gouges avec l'équipement du procédé CAC-A" }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "D",
+      "intitule": "Utiliser des procédés de soudage",
+      "questions": 54,
+      "taches": [
+        {
+          "code": "D-13",
+          "intitule": "Souder les matériaux à l'aide du procédé de soudage à l'arc avec électrode enrobée (SMAW)",
+          "questions": 18,
+          "sous_taches": [
+            { "code": "D-13.01", "intitule": "Choisir l'équipement et les produits consommables pour le procédé SMAW" },
+            { "code": "D-13.02", "intitule": "Préparer l'équipement du procédé SMAW" },
+            { "code": "D-13.03", "intitule": "Définir les paramètres d'utilisation du procédé SMAW" },
+            { "code": "D-13.04", "intitule": "Souder les matériaux avec l'équipement du procédé SMAW" }
+          ]
+        },
+        {
+          "code": "D-14",
+          "intitule": "Souder les matériaux à l'aide des procédés de soudage à l'arc avec fil fourré (FCAW), de soudage à l'arc avec fil à âme métallique (MCAW) et de soudage à l'arc sous gaz avec fil plein (GMAW)",
+          "questions": 18,
+          "sous_taches": [
+            { "code": "D-14.01", "intitule": "Choisir le gaz, l'équipement et les produits consommables pour les procédés FCAW, MCAW et GMAW" },
+            { "code": "D-14.02", "intitule": "Préparer l'équipement des procédés FCAW, MCAW et GMAW" },
+            { "code": "D-14.03", "intitule": "Définir les paramètres d'utilisation des procédés FCAW, MCAW et GMAW" },
+            { "code": "D-14.04", "intitule": "Souder les matériaux avec l'équipement des procédés FCAW, MCAW et GMAW" }
+          ]
+        },
+        {
+          "code": "D-15",
+          "intitule": "Souder les matériaux à l'aide du procédé de soudage à l'arc sous gaz avec électrode de tungstène (GTAW)",
+          "questions": 13,
+          "sous_taches": [
+            { "code": "D-15.01", "intitule": "Choisir le gaz, l'équipement et les produits consommables pour le procédé GTAW" },
+            { "code": "D-15.02", "intitule": "Préparer l'équipement du procédé GTAW" },
+            { "code": "D-15.03", "intitule": "Définir les paramètres d'utilisation du procédé GTAW" },
+            { "code": "D-15.04", "intitule": "Souder les matériaux avec l'équipement du procédé GTAW" }
+          ]
+        },
+        {
+          "code": "D-16",
+          "intitule": "Souder les matériaux à l'aide du procédé de soudage à l'arc submergé (SAW)",
+          "questions": 5,
+          "sous_taches": [
+            { "code": "D-16.01", "intitule": "Choisir l'équipement et les produits consommables pour le procédé SAW" },
+            { "code": "D-16.02", "intitule": "Préparer l'équipement du procédé SAW" },
+            { "code": "D-16.03", "intitule": "Définir les paramètres d'utilisation du procédé SAW" },
+            { "code": "D-16.04", "intitule": "Souder les matériaux avec l'équipement du procédé SAW" }
+          ]
+        }
+      ]
+    }
+  ]
+}
