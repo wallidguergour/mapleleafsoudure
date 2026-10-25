@@ -25,6 +25,10 @@ bloc_a.json à bloc_d.json (liste de questions, format de _specs/sceau-rouge.md,
   - « melanger_choix » facultatif : false pour des choix chiffrés, qui doivent alors être dans l'ordre croissant ;
   - répartition des bonnes réponses entre A, B, C et D, au total et pour les questions à choix non mélangés ;
   - nombre de questions valides par tâche comparé à la pondération officielle.
+
+_data/lexique.json (termes de chantier affichés entre parenthèses dans le quiz) :
+  - champs, id en minuscules (ancre de /lexique-soudure/), statut, date, formes non vides ;
+  - une forme n'appartient qu'à un seul terme ; nombre de questions qui emploient chaque terme.
 """
 
 import argparse
@@ -373,6 +377,97 @@ def rapport_questions(toutes, taches):
         print(f"{tc:<7}{t['questions']:>7}{valides:>9}{brouillons:>12}{marque}")
 
 
+# ---------------------------------------------------------------- lexique
+CHAMPS_LEXIQUE = ["id", "officiel", "formes", "chantier", "definition", "statut", "source", "maj"]
+
+
+def verifier_lexique(fichier, questions):
+    """Lexique des termes de chantier (_data/lexique.json) : format, formes uniques, emploi dans les questions."""
+    if not fichier.exists():
+        print("\nLexique : aucun fichier (_data/lexique.json).")
+        return
+    lex = charger(fichier)
+    if lex is None:
+        return
+    if not isinstance(lex, list):
+        erreur("lexique.json : le fichier doit contenir une liste de termes")
+        return
+    ids, formes = set(), {}
+    for n, e in enumerate(lex):
+        ref = f"lexique.json {e.get('id') or f'[{n}]'}" if isinstance(e, dict) else f"lexique.json [{n}]"
+        if not isinstance(e, dict):
+            erreur(f"{ref} : un terme doit être un objet")
+            continue
+        for c in CHAMPS_LEXIQUE:
+            if c not in e:
+                erreur(f"{ref} : champ « {c} » manquant")
+        for c in set(e) - set(CHAMPS_LEXIQUE):
+            avert(f"{ref} : champ inconnu « {c} »")
+        for chemin, s in chaines(e):
+            if TIRET in s:
+                erreur(f"{ref} : tiret cadratin dans « {chemin} »")
+        eid = e.get("id", "")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(eid)):
+            erreur(f"{ref} : id invalide (minuscules, chiffres et tirets : il sert d'ancre dans /lexique-soudure/)")
+        if eid in ids:
+            erreur(f"{ref} : id en double")
+        ids.add(eid)
+        for c in ("officiel", "chantier", "definition", "source"):
+            if not str(e.get(c, "")).strip():
+                erreur(f"{ref} : « {c} » vide")
+        if e.get("statut") not in STATUTS:
+            erreur(f"{ref} : statut « {e.get('statut')} » invalide")
+        try:
+            date.fromisoformat(e.get("maj", ""))
+        except (TypeError, ValueError):
+            erreur(f"{ref} : « maj » doit être une date AAAA-MM-JJ")
+        fs = e.get("formes")
+        if not (isinstance(fs, list) and fs and all(isinstance(f, str) and f.strip() for f in fs)):
+            erreur(f"{ref} : « formes » doit être une liste de textes non vides")
+            continue
+        if e.get("officiel") not in fs:
+            avert(f"{ref} : le terme officiel « {e.get('officiel')} » ne figure pas dans ses formes")
+        for f in fs:
+            cle = f.lower()
+            if cle in formes and formes[cle] != eid:
+                erreur(f"{ref} : la forme « {f} » appartient déjà au terme {formes[cle]}")
+            formes[cle] = eid
+
+    # Emploi dans les questions actives (même reconnaissance que js/quiz.js : mots entiers, élision)
+    actives = [q for q in questions if q.get("statut") != "retire"]
+    textes = {q.get("id"): " ".join([str(q.get("enonce", "")), *map(str, q.get("choix") or []), str(q.get("explication", "")),
+                                     str(q.get("astuce", "")), *map(str, (q.get("pourquoi_faux") or {}).values())])
+              for q in actives}
+    par_statut = ", ".join(f"{s} {sum(isinstance(e, dict) and e.get('statut') == s for e in lex)}" for s in sorted(STATUTS))
+    print(f"\nLexique : {len(lex)} termes ({par_statut})")
+    jamais = []
+    for e in lex:
+        if not isinstance(e, dict) or not isinstance(e.get("formes"), list):
+            continue
+        motif = re.compile(r"(?<![\w])(?:" + "|".join(re.escape(f).replace("'", "['’]") for f in sorted(e["formes"], key=len, reverse=True)) + r")(?![\w])", re.I)
+        n = sum(1 for tx in textes.values() if motif.search(tx.replace("\u00a0", " ")))
+        if n == 0:
+            jamais.append(e.get("id"))
+        print(f"  {e.get('id', '?'):<22} {e.get('officiel', ''):<26} ({e.get('chantier', '')}) : {n} question(s)")
+    if jamais:
+        print("  Termes employés dans aucune question pour l'instant : " + ", ".join(jamais))
+
+    # Choix : le moteur les annote en tout ou rien (seulement si les quatre contiennent un terme du lexique),
+    # pour ne jamais distinguer un choix. On liste les questions où les choix restent sans annotation.
+    toutes_formes = sorted({f for e in lex if isinstance(e, dict) and isinstance(e.get("formes"), list) for f in e["formes"]},
+                           key=len, reverse=True)
+    if toutes_formes:
+        motif_tous = re.compile(r"(?<![\w])(?:" + "|".join(re.escape(f).replace("'", "['’]") for f in toutes_formes) + r")(?![\w])", re.I)
+        partiels = []
+        for q in actives:
+            choix = q.get("choix") or []
+            n = sum(1 for c in choix if motif_tous.search(str(c).replace("\u00a0", " ")))
+            if 0 < n < len(choix):
+                partiels.append(f"{q.get('id')} ({n}/{len(choix)})")
+        if partiels:
+            print("  Choix non annotés (tout ou rien : certains choix seulement ont un terme du lexique) : " + ", ".join(partiels))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     p.add_argument("--strict", action="store_true", help="les avertissements comptent comme des erreurs")
@@ -393,6 +488,8 @@ def main():
         rapport_questions(toutes, taches)
     else:
         print("\nAucun fichier de questions (bloc_a.json à bloc_d.json) pour l'instant.")
+    # Lexique : _data/lexique.json (ou lexique.json du dossier de test passé avec --dossier)
+    verifier_lexique((DOSSIER / "lexique.json") if a.dossier else (RACINE / "_data" / "lexique.json"), toutes)
 
     for av in avertissements:
         print("AVERTISSEMENT :", av)

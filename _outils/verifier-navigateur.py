@@ -246,8 +246,8 @@ def main():
                 """Choisit la bonne réponse (juste=True) ou une mauvaise, d'après les données de la page."""
                 rep = pg.evaluate("""() => {
                     const d = JSON.parse(document.getElementById('sr-donnees').textContent);
-                    const e = document.getElementById('sr-enonce').textContent;
-                    return d.questions.find(q => q.enonce === e).reponse; }""")
+                    const id = document.getElementById('sr-enonce').dataset.id;
+                    return d.questions.find(q => q.id === id).reponse; }""")
                 origs = [int(x) for x in pg.eval_on_selector_all(".sr-choix__item", "els => els.map(e => e.dataset.orig)")]
                 i = origs.index(rep) if juste else next(k for k, o in enumerate(origs) if o != rep)
                 pg.locator(".sr-choix__item").nth(i).click()
@@ -313,6 +313,58 @@ def main():
                 if erreurs:
                     problemes.append(f"{nom} : erreur JavaScript ({erreurs[0]})")
                 c.close()
+
+            # Termes de chantier : énoncés annotés en entraînement, choix en tout ou rien,
+            # interrupteur mémorisé par mode, aucune annotation par défaut en examen blanc
+            c = contexte()
+            erreurs = []
+            pg = ouvrir_quiz(c, erreurs)
+            a_lexique = pg.evaluate("JSON.parse(document.getElementById('sr-donnees').textContent).lexique.length") > 0
+            if a_lexique and not pg.locator("#sr-commencer").is_disabled():
+                pg.locator("label.sr-puce:has(input[name=sr-nombre][value='50'])").click()
+                pg.click("#sr-commencer")
+                pg.wait_for_timeout(300)
+                total = int(pg.locator("#sr-compteur").inner_text().split()[-1])
+                enonces_annotes, inegaux = 0, []
+                for _ in range(total):
+                    if pg.locator("#sr-enonce .sr-terme").count():
+                        enonces_annotes += 1
+                    n = pg.eval_on_selector_all(".sr-choix__item", "els => els.filter(e => e.querySelector('.sr-terme')).length")
+                    if n not in (0, 4):
+                        inegaux.append(pg.locator("#sr-enonce").inner_text()[:40])
+                    repondre(pg, juste=True)
+                    pg.click("#sr-valider")
+                    pg.click("#sr-suivant")
+                    pg.wait_for_timeout(100)
+                if not enonces_annotes:
+                    problemes.append("termes de chantier : aucun énoncé annoté en entraînement")
+                if inegaux:
+                    problemes.append(f"termes de chantier : choix annotés de façon inégale ({inegaux[0]}...)")
+                # Interrupteur désactivé en entraînement, mémorisé après rechargement
+                pg.click("#sr-nouvelle")
+                pg.click("#sr-commencer")
+                pg.wait_for_timeout(300)
+                pg.locator("label.sr-interrupteur").click()
+                pg.wait_for_timeout(200)
+                pg.reload(wait_until="load")
+                pg.wait_for_timeout(1500)
+                pg.click("#sr-reprendre")
+                pg.wait_for_timeout(300)
+                if pg.locator("#sr-termes").is_checked() or pg.locator("#sr-enonce .sr-terme").count():
+                    problemes.append("termes de chantier : interrupteur non mémorisé en entraînement")
+                # Examen blanc : désactivé par défaut
+                pg.click("#sr-abandonner")
+                pg.locator("label.sr-carte", has_text="Examen blanc").click()
+                pg.click("#sr-commencer")
+                pg.wait_for_timeout(300)
+                if pg.locator("#sr-termes").is_checked() or pg.locator(".sr-terme").count():
+                    problemes.append("termes de chantier : annotation active par défaut en examen blanc")
+                else:
+                    print(f"Termes de chantier : {enonces_annotes} énoncés annotés sur {total}, choix en tout ou rien, "
+                          "interrupteur mémorisé, désactivé par défaut en examen blanc")
+            if erreurs:
+                problemes.append(f"termes de chantier : erreur JavaScript ({erreurs[0]})")
+            c.close()
 
             # Stockage du navigateur indisponible : l'outil doit fonctionner et le signaler
             c = contexte()

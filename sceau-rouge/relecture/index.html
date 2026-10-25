@@ -98,6 +98,28 @@ llms: false
         {%- endif %}
       {%- endfor %}
 
+      {%- if site.data.lexique %}
+      <h2 id="lexique">Lexique : termes de chantier</h2>
+      <p>Affichés entre parenthèses dans le quiz (statut <code>valide</code> seulement en production). Fichier : <code>_data/lexique.json</code>. Les choix d'une question ne sont annotés que si les quatre contiennent un terme du lexique.</p>
+      <div class="mls-table-wrap">
+        <table class="sr-table">
+          <thead>
+            <tr><th scope="col">Terme officiel</th><th scope="col">Chantier</th><th scope="col">Formes reconnues</th><th scope="col">Définition</th><th scope="col">Statut</th></tr>
+          </thead>
+          <tbody>
+            {%- for t in site.data.lexique %}
+            <tr id="terme-{{ t.id }}">
+              <th scope="row">{{ t.officiel }}</th>
+              <td>{{ t.chantier }}</td>
+              <td>{{ t.formes | join: ", " }}</td>
+              <td>{{ t.definition }}<br><span class="sr-relecture-source">Ancre : #{{ t.id }} ; source : {{ t.source }}</span></td>
+              <td><span class="cvio-badge{% unless t.statut == 'valide' %} cvio-badge--pending{% endunless %}">{{ t.statut }}</span></td>
+            </tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+      </div>
+      {%- endif %}
 {%- endif %}
 
     </div>

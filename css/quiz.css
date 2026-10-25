@@ -672,6 +672,80 @@
   color: var(--text);  /* --text-muted (3,4:1) est sous le seuil AA pour du petit texte */
 }
 
+/* ---- Termes de chantier ---- */
+.sr-outils-serie {
+  display: flex;
+  justify-content: flex-end;
+  margin: -8px 0 12px;
+}
+
+.sr-interrupteur {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 4px 0;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.sr-interrupteur input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sr-interrupteur__piste {
+  position: relative;
+  flex: 0 0 38px;
+  height: 22px;
+  border-radius: 11px;
+  background: rgba(20, 44, 53, 0.6);  /* teal à 60 % : 4,1:1 sur blanc (composant d'interface, cible 3:1) */
+  transition: background 0.2s;
+}
+
+.sr-interrupteur__piste::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.sr-interrupteur input:checked + .sr-interrupteur__piste {
+  background: var(--teal);
+}
+
+.sr-interrupteur input:checked + .sr-interrupteur__piste::after {
+  transform: translateX(16px);
+}
+
+.sr-interrupteur input:focus-visible + .sr-interrupteur__piste {
+  outline: 3px solid var(--quiz-focus);
+  outline-offset: 2px;
+}
+
+.sr-terme__chantier {
+  font-style: italic;
+  color: var(--teal);
+}
+
+.mls-page .desc a.sr-terme--lien {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
 /* ---- Page locale de relecture (/sceau-rouge/relecture/) ---- */
 .sr-relecture-index {
   display: flex;

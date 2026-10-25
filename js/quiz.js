@@ -44,6 +44,34 @@
   });
   LISTE.forEach(function (q) { QUESTIONS[q.id] = q; });
 
+  // ---- Lexique : termes de chantier ajoutés entre parenthèses à l'affichage
+  // Les questions restent en français officiel. Chaque entrée liste ses formes (« caniveau », « caniveaux ») ;
+  // le moteur gère la majuscule initiale et l'élision (« l'écartement »). Première occurrence par champ seulement.
+  // L'annotation dépend uniquement du texte, jamais de la bonne réponse : aucun indice.
+  var LEXIQUE = (D.lexique || []).filter(function (e) {
+    return e && e.id && e.officiel && e.chantier && Array.isArray(e.formes) && e.formes.length;
+  });
+  var PAR_FORME = {}, FORMES = [];
+  LEXIQUE.forEach(function (e) {
+    e.formes.forEach(function (f) {
+      var maj = f.charAt(0).toUpperCase() + f.slice(1);
+      [f, maj].forEach(function (v) {
+        if (!PAR_FORME[v]) { PAR_FORME[v] = e; FORMES.push(v); }
+      });
+    });
+  });
+  FORMES.sort(function (a, b) { return b.length - a.length; });  // la forme la plus longue l'emporte
+  var RE_TERMES = null;
+  try {
+    if (FORMES.length) {
+      RE_TERMES = new RegExp("(^|[^\\p{L}\\p{N}])(" + FORMES.map(function (f) {
+        return f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/'/g, "['’]");
+      }).join("|") + ")(?![\\p{L}\\p{N}])", "gu");
+    }
+  } catch (e) {
+    RE_TERMES = null;  // navigateur sans \p{L} : on affiche simplement le texte officiel
+  }
+
   // ---- Éléments
   function $(id) { return document.getElementById(id); }
   var vues = { accueil: $("sr-accueil"), serie: $("sr-serie"), resultats: $("sr-resultats") };
@@ -60,7 +88,8 @@
     refaire: $("sr-refaire"), nouvelle: $("sr-nouvelle"),
     reprise: $("sr-reprise"), repriseTexte: $("sr-reprise-texte"), reprendre: $("sr-reprendre"),
     oublier: $("sr-oublier"), progres: $("sr-progres"), progresNote: $("sr-progres-note"),
-    progresBlocs: $("sr-progres-blocs"), raz: $("sr-raz")
+    progresBlocs: $("sr-progres-blocs"), raz: $("sr-raz"),
+    termesBloc: $("sr-termes-bloc"), termes: $("sr-termes")
   };
 
   // ---- Outils
@@ -188,6 +217,64 @@
   if (ETAT.serie && !serieValide(ETAT.serie)) {
     ETAT.serie = null;
     ecrire();
+  }
+
+  // ---- Interrupteur « Termes de chantier », mémorisé par mode
+  // (activé par défaut en entraînement, désactivé en examen blanc, comme le jour de l'examen)
+  var TERMES_DEFAUT = { entrainement: true, examen: false };
+
+  function termesActifs() {
+    if (!RE_TERMES || !serie) return false;
+    var p = ETAT.preferences && ETAT.preferences.termes;
+    if (p && typeof p[serie.mode] === "boolean") return p[serie.mode];
+    return TERMES_DEFAUT[serie.mode];
+  }
+
+  function changerTermes(actif) {
+    if (!serie) return;
+    ETAT.preferences = ETAT.preferences || {};
+    ETAT.preferences.termes = ETAT.preferences.termes || {};
+    ETAT.preferences.termes[serie.mode] = actif;
+    ecrire();
+  }
+
+  // Texte échappé, avec le terme de chantier après la première occurrence de chaque terme reconnu.
+  // liens = true (explications) : le terme renvoie à son ancre dans /lexique-soudure/, si la page existe.
+  function annoter(s, liens) {
+    s = s == null ? "" : String(s);
+    if (!termesActifs()) return texte(s);
+    var vus = {}, html = "", dernier = 0, m;
+    RE_TERMES.lastIndex = 0;
+    while ((m = RE_TERMES.exec(s)) !== null) {
+      var debut = m.index + m[1].length, forme = m[2];
+      var e = PAR_FORME[forme] || PAR_FORME[forme.replace(/’/g, "'")];
+      if (!e || vus[e.id]) continue;
+      vus[e.id] = true;
+      var terme = texte(forme) + ' <span class="sr-terme__chantier">(' + texte(e.chantier) + ")</span>";
+      html += texte(s.slice(dernier, debut)) + (liens && D.lexique_page
+        ? '<a class="sr-terme sr-terme--lien" href="/lexique-soudure/#' + encodeURIComponent(e.id) + '">' + terme + "</a>"
+        : '<span class="sr-terme">' + terme + "</span>");
+      dernier = debut + forme.length;
+    }
+    return html + texte(s.slice(dernier));
+  }
+
+  function contientTerme(s) {
+    if (!RE_TERMES) return false;
+    RE_TERMES.lastIndex = 0;
+    var ok = RE_TERMES.test(String(s == null ? "" : s));
+    RE_TERMES.lastIndex = 0;
+    return ok;
+  }
+
+  // Choix : tout ou rien par question. Ils ne sont annotés que si les quatre contiennent un terme du lexique ;
+  // sinon, des parenthèses sur certains choix seulement pourraient désigner la bonne réponse.
+  function choixAnnotables(q) {
+    return termesActifs() && q.choix.every(contientTerme);
+  }
+
+  function texteChoix(q, i) {
+    return choixAnnotables(q) ? annoter(q.choix[i], false) : texte(q.choix[i]);
   }
 
   // ================================================ Accueil
@@ -361,7 +448,10 @@
     var badges = '<span class="cvio-badge cvio-badge--pending">Niveau : ' + texte(q.difficulte) + "</span>";
     if (q.statut === "brouillon") badges += '<span class="cvio-badge">Brouillon</span>';
     el.badges.innerHTML = badges;
-    el.enonce.textContent = q.enonce;
+    el.termesBloc.hidden = !RE_TERMES;
+    el.termes.checked = termesActifs();
+    el.enonce.innerHTML = annoter(q.enonce, false);
+    el.enonce.setAttribute("data-id", q.id);
 
     var html = "";
     it.ordre.forEach(function (orig, i) {
@@ -370,7 +460,7 @@
         '<input type="radio" name="sr-reponse" id="' + id + '" value="' + orig + '"' +
         (it.choix === orig ? " checked" : "") + ">" +
         '<span class="sr-choix__lettre" aria-hidden="true">' + LETTRES[i] + "</span>" +
-        '<span class="sr-choix__texte"><span class="sr-visuel-masque">' + LETTRES[i] + " : </span>" + texte(q.choix[orig]) + "</span>" +
+        '<span class="sr-choix__texte"><span class="sr-visuel-masque">' + LETTRES[i] + " : </span>" + texteChoix(q, orig) + "</span>" +
         '<span class="sr-choix__etat"></span></label>';
     });
     el.liste.innerHTML = html;
@@ -454,12 +544,12 @@
     var h = bon
       ? '<p class="sr-verdict-q sr-verdict-q--ok"><i class="fas fa-check-circle" aria-hidden="true"></i> Bonne réponse.</p>'
       : '<p class="sr-verdict-q sr-verdict-q--ko"><i class="fas fa-times-circle" aria-hidden="true"></i> Mauvaise réponse. La bonne réponse est ' + lettreBonne + ".</p>";
-    h += "<p><strong>Explication :</strong> " + texte(q.explication) + "</p>";
+    h += "<p><strong>Explication :</strong> " + annoter(q.explication, true) + "</p>";
     if (!bon && q.pourquoi_faux && q.pourquoi_faux[String(it.choix)]) {
-      h += "<p><strong>Pourquoi " + lettreChoix + " est faux :</strong> " + texte(q.pourquoi_faux[String(it.choix)]) + "</p>";
+      h += "<p><strong>Pourquoi " + lettreChoix + " est faux :</strong> " + annoter(q.pourquoi_faux[String(it.choix)], true) + "</p>";
     }
     if (q.astuce) {
-      h += '<p class="sr-astuce"><i class="fas fa-lightbulb" aria-hidden="true"></i> <strong>Astuce :</strong> ' + texte(q.astuce) + "</p>";
+      h += '<p class="sr-astuce"><i class="fas fa-lightbulb" aria-hidden="true"></i> <strong>Astuce :</strong> ' + annoter(q.astuce, true) + "</p>";
     }
     if (q.source) h += '<p class="sr-source">Source : ' + texte(q.source) + "</p>";
     el.correction.innerHTML = h;
@@ -565,16 +655,16 @@
       ratees.forEach(function (it) {
         var q = QUESTIONS[it.id];
         var lb = LETTRES[it.ordre.indexOf(q.reponse)];
-        h += '<div class="sr-ratee"><p class="sr-ratee__enonce">' + texte(q.enonce) + "</p>";
+        h += '<div class="sr-ratee"><p class="sr-ratee__enonce">' + annoter(q.enonce, false) + "</p>";
         if (it.choix === null) {
           h += '<p class="sr-ratee__ko"><i class="fas fa-times-circle" aria-hidden="true"></i> Sans réponse.</p>';
         } else {
           h += '<p class="sr-ratee__ko"><i class="fas fa-times-circle" aria-hidden="true"></i> Ton choix (' +
-            LETTRES[it.ordre.indexOf(it.choix)] + ") : " + texte(q.choix[it.choix]) + "</p>";
+            LETTRES[it.ordre.indexOf(it.choix)] + ") : " + texteChoix(q, it.choix) + "</p>";
         }
         h += '<p class="sr-ratee__ok"><i class="fas fa-check-circle" aria-hidden="true"></i> Bonne réponse (' + lb + ") : " +
-          texte(q.choix[q.reponse]) + "</p>";
-        h += "<p><strong>Explication :</strong> " + texte(q.explication) + "</p></div>";
+          texteChoix(q, q.reponse) + "</p>";
+        h += "<p><strong>Explication :</strong> " + annoter(q.explication, true) + "</p></div>";
       });
     } else {
       h += "<p>Aucune erreur sur cette série. Bravo.</p>";
@@ -607,6 +697,11 @@
     serie = null;
     afficher("accueil");
     majAccueil();
+  });
+  el.termes.addEventListener("change", function () {
+    changerTermes(el.termes.checked);
+    afficherQuestion(false);  // réaffiche la question en gardant la réponse et la correction
+    el.termes.focus();
   });
   el.reprendre.addEventListener("click", function () {
     if (!serieValide(ETAT.serie)) {

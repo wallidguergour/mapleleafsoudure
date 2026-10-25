@@ -3,6 +3,8 @@
   - En production (GitHub Pages, JEKYLL_ENV=production) : seules les questions « valide » sont publiées.
   - Ailleurs (jekyll serve, jekyll build en local) : les brouillons sont inclus pour la relecture ;
     les questions « retire » ne sont jamais incluses.
+  - Lexique (_data/lexique.json) : même règle de statut. lexique_page indique si /lexique-soudure/
+    existe : sans elle, aucun lien n'est créé vers le lexique.
 {%- endcomment -%}
 {%- assign sr_toutes = "" | split: "" -%}
 {%- assign sr_fichiers = "bloc_a,bloc_b,bloc_c,bloc_d" | split: "," -%}
@@ -17,7 +19,16 @@
     {%- assign sr_toutes = sr_toutes | concat: sr_lot -%}
   {%- endif -%}
 {%- endfor -%}
+{%- assign sr_lexique = "" | split: "" -%}
+{%- if site.data.lexique -%}
+  {%- if jekyll.environment == "production" -%}
+    {%- assign sr_lexique = site.data.lexique | where: "statut", "valide" -%}
+  {%- else -%}
+    {%- assign sr_lexique = site.data.lexique | where_exp: "t", "t.statut != 'retire'" -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign sr_page_lexique = site.pages | where: "url", "/lexique-soudure/" | first -%}
 {%- capture sr_json -%}
-{"meta": {{ site.data.sceau_rouge.meta | jsonify }}, "questions": {{ sr_toutes | jsonify }}, "brouillons": {% if jekyll.environment == "production" %}false{% else %}true{% endif %}, "contact": {{ include.contact | jsonify }}}
+{"meta": {{ site.data.sceau_rouge.meta | jsonify }}, "questions": {{ sr_toutes | jsonify }}, "brouillons": {% if jekyll.environment == "production" %}false{% else %}true{% endif %}, "contact": {{ include.contact | jsonify }}, "lexique": {{ sr_lexique | jsonify }}, "lexique_page": {% if sr_page_lexique %}true{% else %}false{% endif %}}
 {%- endcapture -%}
 <script type="application/json" id="sr-donnees">{{ sr_json | replace: "</", "<\/" }}</script>

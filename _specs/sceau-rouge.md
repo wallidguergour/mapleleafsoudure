@@ -176,6 +176,21 @@ Mesure d'audience (Google Analytics 4, via le Tag Manager du site) :
 
 - Événements : `quiz_start` (mode, bloc, nombre), `quiz_complete` (mode, score), `question_report` (id). Aucune donnée personnelle.
 
+Termes de chantier (lexique) :
+
+- Les fichiers de questions restent en français officiel, celui de l'examen. Le moteur ajoute à l'affichage, entre parenthèses, le terme de chantier québécois à côté de chaque terme officiel reconnu du lexique : « caniveau (undercut) ».
+- Seuls les termes du lexique au statut `valide` sont utilisés (comme pour les questions, les brouillons ne s'affichent qu'en local).
+- L'annotation s'applique aux énoncés, aux choix et aux explications, de façon uniforme : à tous les termes reconnus et à tous les choix, sans tenir compte de la bonne réponse, pour ne jamais donner d'indice.
+- Un interrupteur « Termes de chantier » contrôle cet affichage : activé par défaut en entraînement, désactivé par défaut en examen blanc (comme le jour de l'examen). Le choix du visiteur est mémorisé dans `localStorage` (dans la clé unique de l'outil).
+- Dans les explications, le terme annoté renvoie aussi à son ancre dans la page `/lexique-soudure/`. Pas de lien dans les énoncés ni dans les choix (pas d'interruption pendant la réponse).
+- Prérequis : le lexique (données) et la page `/lexique-soudure/` doivent exister avant l'activation. Tant que la page n'existe pas, aucun lien n'est créé (règle du site : jamais de lien vers une URL inexistante).
+- Décisions du 25 octobre 2026 :
+  - Lexique : `_data/lexique.json` (au niveau du site, il servira aussi à `/lexique-soudure/`). Champs : `id` (ancre, minuscules et tirets), `officiel`, `formes`, `chantier`, `definition`, `statut`, `source`, `maj`. Claude rédige les termes en `brouillon`, l'éditeur les valide.
+  - Variantes : chaque terme liste ses formes (singulier, pluriel). Le moteur gère seulement la majuscule initiale et l'élision. Une forme n'appartient qu'à un seul terme ; la forme la plus longue l'emporte (« cordon de finition » avant « cordon »).
+  - Première occurrence de chaque terme seulement, dans chaque champ (énoncé, chaque choix, explication, pourquoi_faux, astuce).
+  - Interrupteur mémorisé par mode (entraînement, examen blanc), dans `preferences.termes` de la clé unique.
+  - Choix : tout ou rien par question. Les choix ne sont annotés que si les quatre contiennent un terme du lexique ; sinon aucun ne l'est. Des parenthèses sur certains choix seulement pourraient désigner la bonne réponse. Le script de vérification liste les questions concernées.
+
 ## 9. Page pilier SEO
 
 `/sceau-rouge/` : « Examen Sceau rouge soudeur : le guide complet en français ».

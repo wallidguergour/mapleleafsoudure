@@ -140,6 +140,7 @@ Le projet d’outil Sceau rouge est décrit dans _specs/sceau-rouge.md.
 
 - Spécification : `_specs/sceau-rouge.md` (dossier ignoré par Jekyll, jamais publié).
 - Données : `_data/sceau_rouge/meta.json` (blocs, tâches, sous-tâches, pondération officielle) et `bloc_a.json` à `bloc_d.json` (questions).
+- Lexique : `_data/lexique.json` (termes de chantier québécois affichés entre parenthèses dans le quiz, mêmes statuts que les questions). Choix annotés en tout ou rien par question. Liens vers `/lexique-soudure/` seulement quand cette page existe.
 - Relecture locale : `/sceau-rouge/relecture/` (toutes les questions et le lexique ; rien n'est rendu en production).
 - Statuts : `brouillon` (rédigé par Claude), `valide` (relu et approuvé par l'éditeur), `retire` (masqué, id réservé). Claude ne passe jamais une question à `valide`. En production, seules les questions `valide` sont publiées ; les brouillons ne s'affichent qu'en local (`jekyll serve`).
 - Un `id` publié ne change jamais : la progression des visiteurs en dépend.

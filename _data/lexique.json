@@ -1,0 +1,247 @@
+[
+  {
+    "id": "chanfrein",
+    "officiel": "chanfrein",
+    "formes": [
+      "chanfrein",
+      "chanfreins"
+    ],
+    "chantier": "bevel",
+    "definition": "Bord de pièce taillé en biais pour former un joint sur chanfrein et permettre une pénétration complète.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "talon",
+    "officiel": "talon",
+    "formes": [
+      "talon",
+      "talons"
+    ],
+    "chantier": "land",
+    "definition": "Partie non chanfreinée au bas d'un chanfrein, qui soutient la passe de fond.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "ecartement-racine",
+    "officiel": "écartement à la racine",
+    "formes": [
+      "écartement à la racine",
+      "écartement"
+    ],
+    "chantier": "gap",
+    "definition": "Espace laissé entre les pièces à la racine du joint avant le soudage.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "cale-ecartement",
+    "officiel": "cale d'écartement",
+    "formes": [
+      "cale d'écartement",
+      "cales d'écartement"
+    ],
+    "chantier": "spacer",
+    "definition": "Pièce ou tige placée entre les bords pour maintenir l'écartement à la racine pendant le pointage.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "point-de-soudure",
+    "officiel": "point de soudure",
+    "formes": [
+      "point de soudure",
+      "points de soudure"
+    ],
+    "chantier": "tack",
+    "definition": "Courte soudure provisoire qui maintient les pièces en position avant le soudage.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "pointage",
+    "officiel": "pointage",
+    "formes": [
+      "pointage"
+    ],
+    "chantier": "tack",
+    "definition": "Action de poser des points de soudure pour maintenir un assemblage.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "calamine",
+    "officiel": "calamine",
+    "formes": [
+      "calamine"
+    ],
+    "chantier": "mill scale",
+    "definition": "Couche d'oxyde formée à la surface de l'acier pendant le laminage à chaud.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "joint-bout-a-bout",
+    "officiel": "joint bout à bout",
+    "formes": [
+      "joint bout à bout",
+      "joints bout à bout"
+    ],
+    "chantier": "butt joint",
+    "definition": "Joint de deux pièces placées dans le même plan, bord contre bord.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "joint-recouvrement",
+    "officiel": "joint à recouvrement",
+    "formes": [
+      "joint à recouvrement",
+      "joints à recouvrement"
+    ],
+    "chantier": "lap joint",
+    "definition": "Joint de deux pièces qui se chevauchent.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "joint-en-t",
+    "officiel": "joint en T",
+    "formes": [
+      "joint en T",
+      "joints en T"
+    ],
+    "chantier": "tee",
+    "definition": "Joint d'une pièce posée perpendiculairement sur une autre, en forme de T.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "bride",
+    "officiel": "bride",
+    "formes": [
+      "bride",
+      "brides"
+    ],
+    "chantier": "clamp",
+    "definition": "Outil de serrage qui maintient les pièces en position pendant l'assemblage et le soudage.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "montage-soudage",
+    "officiel": "montage de soudage",
+    "formes": [
+      "montage de soudage",
+      "montages de soudage"
+    ],
+    "chantier": "jig",
+    "definition": "Dispositif qui positionne et maintient les pièces de façon identique d'une pièce à l'autre.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "gabarit",
+    "officiel": "gabarit",
+    "formes": [
+      "gabarit",
+      "gabarits"
+    ],
+    "chantier": "template",
+    "definition": "Modèle qui sert à reporter des formes, des coupes ou des perçages sur plusieurs pièces.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "patte",
+    "officiel": "patte",
+    "formes": [
+      "patte",
+      "pattes"
+    ],
+    "chantier": "dog",
+    "definition": "Petite pièce pointée provisoirement, qui sert d'appui pour aligner les pièces avec un coin.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "marteau-a-piquer",
+    "officiel": "marteau à piquer",
+    "formes": [
+      "marteau à piquer",
+      "marteaux à piquer"
+    ],
+    "chantier": "chipping hammer",
+    "definition": "Marteau qui sert à enlever le laitier des cordons de soudure.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "passe-de-fond",
+    "officiel": "passe de fond",
+    "formes": [
+      "passe de fond",
+      "passes de fond"
+    ],
+    "chantier": "root pass",
+    "definition": "Première passe déposée à la racine d'un joint.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "cordon-de-finition",
+    "officiel": "cordon de finition",
+    "formes": [
+      "cordon de finition",
+      "cordons de finition"
+    ],
+    "chantier": "cap",
+    "definition": "Dernière passe, visible en surface, qui termine la soudure.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "cordon",
+    "officiel": "cordon",
+    "formes": [
+      "cordon",
+      "cordons"
+    ],
+    "chantier": "bead",
+    "definition": "Dépôt de métal fondu laissé par une passe de soudage.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "equerre-combinee",
+    "officiel": "équerre combinée",
+    "formes": [
+      "équerre combinée",
+      "équerres combinées"
+    ],
+    "chantier": "combination square",
+    "definition": "Équerre réglable à règle coulissante, qui sert à tracer et à vérifier les angles droits et à 45°.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  }
+]
