@@ -1,6 +1,18 @@
 {%- comment -%} Outil Sceau rouge : écran d'accueil (choix du mode et des filtres). Piloté par js/quiz.js. {%- endcomment -%}
 <section class="sr-vue" id="sr-accueil" aria-labelledby="sr-accueil-titre">
 
+  <div class="sr-reprise" id="sr-reprise" hidden>
+    <p><strong>Tu as une série en cours</strong> : <span id="sr-reprise-texte"></span>.</p>
+    <div class="sr-actions">
+      <button type="button" class="btn hover-animated sr-btn" id="sr-reprendre">
+        <span class="circle"></span><span class="lnk">Reprendre ma série</span>
+      </button>
+      <button type="button" class="btn hover-animated sr-btn sr-btn--secondaire" id="sr-oublier">
+        <span class="circle"></span><span class="lnk">Commencer une nouvelle série</span>
+      </button>
+    </div>
+  </div>
+
   <h2 id="sr-accueil-titre">Choisis ta série</h2>
   <p class="sr-dispo" id="sr-dispo"></p>
 
@@ -31,6 +43,14 @@
       </div>
     </fieldset>
     <fieldset class="sr-groupe">
+      <legend>Questions</legend>
+      <div class="sr-puces sr-puces--ligne">
+        <label class="sr-puce"><input type="radio" name="sr-type" value="toutes" checked><span>Toutes</span></label>
+        <label class="sr-puce"><input type="radio" name="sr-type" value="erreurs"><span>Mes erreurs à revoir</span></label>
+        <label class="sr-puce"><input type="radio" name="sr-type" value="jamais"><span>Jamais vues</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="sr-groupe">
       <legend>Nombre de questions</legend>
       <div class="sr-puces sr-puces--ligne">
         <label class="sr-puce"><input type="radio" name="sr-nombre" value="10" checked><span>10</span></label>
@@ -58,5 +78,21 @@
       <span class="lnk">Commencer la série</span>
     </button>
   </div>
+
+  <section class="sr-progres" id="sr-progres" aria-labelledby="sr-progres-titre">
+    <h2 id="sr-progres-titre">Ta progression</h2>
+    <p class="sr-note" id="sr-progres-note"></p>
+    <div class="mls-table-wrap">
+      <table class="sr-table">
+        <caption class="sr-visuel-masque">Progression par bloc</caption>
+        <thead>
+          <tr><th scope="col">Bloc</th><th scope="col">Vues</th><th scope="col">Maîtrisées</th><th scope="col">À revoir</th></tr>
+        </thead>
+        <tbody id="sr-progres-blocs"></tbody>
+      </table>
+    </div>
+    <p class="sr-legende">Une question est maîtrisée quand ta dernière réponse était bonne, et à revoir quand elle était fausse. Ta progression reste dans ce navigateur, sur cet appareil.</p>
+    <p class="sr-liens"><button type="button" class="sr-lien" id="sr-raz">Remettre ma progression à zéro</button></p>
+  </section>
 
 </section>

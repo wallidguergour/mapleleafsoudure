@@ -37,7 +37,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 DOSSIER = RACINE / "_data" / "sceau_rouge"  # remplaçable par --dossier (tests)
-TIRET = "—"  # tiret cadratin
+TIRET = "\u2014"  # tiret cadratin
 CHAMPS = ["id", "tache", "niveau", "difficulte", "statut", "enonce", "choix", "reponse", "explication",
           "pourquoi_faux", "astuce", "source", "maj"]
 FACULTATIFS = ["melanger_choix"]  # false : choix affichés dans l'ordre du fichier (choix chiffrés, ordre croissant)

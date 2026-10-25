@@ -5,6 +5,8 @@
    (pondération officielle de meta.json, correction à la fin).
    Mesure d'audience : événements poussés dans dataLayer (transmis seulement
    si les statistiques sont acceptées, Tag Manager ne se chargeant qu'après).
+   Progression : localStorage, une seule clé (mls-sceau-rouge-v1), lectures et
+   écritures dans des try/catch ; sans stockage, l'outil fonctionne sans mémoire.
 ================================================ */
 (function () {
   "use strict";
@@ -55,7 +57,10 @@
     signaler: $("sr-signaler"), abandonner: $("sr-abandonner"),
     titreResultats: $("sr-resultats-titre"), score: $("sr-score"), verdict: $("sr-verdict"),
     noteResultats: $("sr-note-resultats"), parBloc: $("sr-par-bloc"), ratees: $("sr-ratees"),
-    refaire: $("sr-refaire"), nouvelle: $("sr-nouvelle")
+    refaire: $("sr-refaire"), nouvelle: $("sr-nouvelle"),
+    reprise: $("sr-reprise"), repriseTexte: $("sr-reprise-texte"), reprendre: $("sr-reprendre"),
+    oublier: $("sr-oublier"), progres: $("sr-progres"), progresNote: $("sr-progres-note"),
+    progresBlocs: $("sr-progres-blocs"), raz: $("sr-raz")
   };
 
   // ---- Outils
@@ -112,8 +117,78 @@
     window.scrollTo(0, app.getBoundingClientRect().top + window.pageYOffset - 100);
   }
 
-  // ---- État de la série en cours (en mémoire ; sauvegarde : étape 4)
+  // ---- État de la série en cours
   var serie = null;
+
+  // ================================================ Sauvegarde (localStorage)
+  // Format : { format: 1, questions: { <id>: { vues, bonnes, dernier: 1|0 } }, serie: <série en cours> | null }
+  var CLE = "mls-sceau-rouge-v1";
+  var FORMAT = 1;
+  var stockageOk = true;
+
+  function etatVide() { return { format: FORMAT, questions: {}, serie: null }; }
+
+  // Point d'entrée des futures migrations de format (format 2, 3...)
+  function migrer(d) {
+    if (d && d.format === FORMAT && d.questions && typeof d.questions === "object") return d;
+    return etatVide();
+  }
+
+  function lire() {
+    try {
+      var brut = window.localStorage.getItem(CLE);
+      return brut ? migrer(JSON.parse(brut)) : etatVide();
+    } catch (e) {
+      stockageOk = false;
+      return etatVide();
+    }
+  }
+
+  function ecrire() {
+    try {
+      window.localStorage.setItem(CLE, JSON.stringify(ETAT));
+      stockageOk = true;
+    } catch (e) {
+      stockageOk = false;
+    }
+  }
+
+  var ETAT = lire();
+  try {
+    window.localStorage.setItem(CLE + "-test", "1");
+    window.localStorage.removeItem(CLE + "-test");
+  } catch (e) {
+    stockageOk = false;
+  }
+
+  function stats(id) { return ETAT.questions[id] || null; }
+
+  function noter(id, bon) {
+    var s = ETAT.questions[id] || { vues: 0, bonnes: 0, dernier: null };
+    s.vues += 1;
+    if (bon) s.bonnes += 1;
+    s.dernier = bon ? 1 : 0;
+    ETAT.questions[id] = s;
+  }
+
+  function sauverSerie() {
+    ETAT.serie = serie ? { mode: serie.mode, items: serie.items, pos: serie.pos, details: serie.details } : null;
+    ecrire();
+  }
+
+  // Une série sauvegardée n'est reprise que si toutes ses questions existent encore
+  function serieValide(s) {
+    if (!s || (s.mode !== "entrainement" && s.mode !== "examen") || !Array.isArray(s.items) || !s.items.length) return false;
+    if (typeof s.pos !== "number" || s.pos < 0 || s.pos >= s.items.length) return false;
+    return s.items.every(function (it) {
+      return it && QUESTIONS[it.id] && Array.isArray(it.ordre) && it.ordre.length === 4 &&
+        it.ordre.slice().sort().join() === "0,1,2,3" && (it.choix === null || [0, 1, 2, 3].indexOf(it.choix) >= 0);
+    });
+  }
+  if (ETAT.serie && !serieValide(ETAT.serie)) {
+    ETAT.serie = null;
+    ecrire();
+  }
 
   // ================================================ Accueil
   function majAccueil() {
@@ -134,12 +209,17 @@
         (D.brouillons && brouillons ? " (dont " + brouillons + " en brouillon, visibles seulement en local)." : ".")
       : "Les premières questions sont en cours de relecture. Reviens bientôt.";
     el.commencer.disabled = n === 0;
+    majReprise();
+    majProgres();
 
     if (mode === "entrainement") {
-      var pool = filtrerBloc(valeur("sr-bloc"));
+      var type = valeur("sr-type");
+      var pool = filtrer(valeur("sr-bloc"), type);
       var voulu = parseInt(valeur("sr-nombre"), 10);
       if (!pool.length) {
-        alerte("Aucune question disponible pour ce bloc pour l'instant.");
+        alerte(type === "erreurs" ? "Aucune erreur à revoir pour ce choix." :
+          type === "jamais" ? "Tu as déjà vu toutes les questions de ce choix." :
+          "Aucune question disponible pour ce bloc pour l'instant.");
         el.commencer.disabled = true;
       } else if (pool.length < voulu) {
         alerte("Seulement " + pluriel(pool.length, "question") + " pour ce choix : la série en comptera " + pool.length + ".");
@@ -154,14 +234,50 @@
     }
   }
 
+  function majReprise() {
+    var s = ETAT.serie;
+    el.reprise.hidden = !s;
+    if (s) {
+      el.repriseTexte.textContent = (s.mode === "examen" ? "examen blanc" : "entraînement") +
+        ", question " + (s.pos + 1) + " sur " + s.items.length;
+    }
+  }
+
+  function majProgres() {
+    el.progres.hidden = LISTE.length === 0;
+    var lignes = "";
+    META.blocs.forEach(function (b) {
+      var qs = LISTE.filter(function (q) { return SOUS_TACHES[q.tache].bloc === b.code; });
+      if (!qs.length) return;
+      var vuesN = 0, ok = 0, ko = 0;
+      qs.forEach(function (q) {
+        var s = stats(q.id);
+        if (!s) return;
+        vuesN += 1;
+        if (s.dernier === 1) ok += 1; else if (s.dernier === 0) ko += 1;
+      });
+      lignes += '<tr><th scope="row">Bloc ' + b.code + " : " + texte(b.intitule) + "</th><td>" + vuesN + " / " + qs.length +
+        "</td><td>" + ok + "</td><td>" + ko + "</td></tr>";
+    });
+    el.progresBlocs.innerHTML = lignes;
+    el.progresNote.textContent = stockageOk ? "" :
+      "Ton navigateur ne permet pas d'enregistrer ta progression (navigation privée ou stockage bloqué). L'outil fonctionne, mais rien ne sera gardé.";
+    el.raz.hidden = !stockageOk;
+  }
+
   function alerte(msg) {
     el.note.textContent = msg;
     el.note.classList.add("sr-note--alerte");
   }
 
-  function filtrerBloc(bloc) {
+  // type : toutes, erreurs (dernière réponse fausse), jamais (jamais vues)
+  function filtrer(bloc, type) {
     return LISTE.filter(function (q) {
-      return bloc === "tous" || SOUS_TACHES[q.tache].bloc === bloc;
+      if (bloc !== "tous" && SOUS_TACHES[q.tache].bloc !== bloc) return false;
+      var s = stats(q.id);
+      if (type === "erreurs") return !!s && s.dernier === 0;
+      if (type === "jamais") return !s;
+      return true;
     });
   }
 
@@ -203,6 +319,7 @@
       details: details
     };
     suivre("quiz_start", { quiz_mode: mode, quiz_bloc: details.bloc, quiz_nombre: ids.length });
+    sauverSerie();
     afficher("serie");
     afficherQuestion(true);
   }
@@ -211,10 +328,11 @@
     var mode = valeur("sr-mode");
     if (mode === "entrainement") {
       var bloc = valeur("sr-bloc");
-      var pool = melanger(filtrerBloc(bloc));
+      var type = valeur("sr-type");
+      var pool = melanger(filtrer(bloc, type));
       var nombre = Math.min(parseInt(valeur("sr-nombre"), 10), pool.length);
       if (!nombre) return;
-      nouvelleSerie("entrainement", pool.slice(0, nombre).map(function (q) { return q.id; }), { bloc: bloc });
+      nouvelleSerie("entrainement", pool.slice(0, nombre).map(function (q) { return q.id; }), { bloc: bloc, type: type });
     } else {
       var format = valeur("sr-format");
       var plan = planExamen(format);
@@ -296,6 +414,7 @@
     if (input) input.checked = true;
     marquerChoisi();
     el.noteSerie.textContent = "";
+    sauverSerie();
   }
 
   function valider() {
@@ -305,6 +424,8 @@
       return;
     }
     it.valide = true;
+    noter(it.id, it.choix === QUESTIONS[it.id].reponse);
+    sauverSerie();
     corriger(true);
   }
 
@@ -355,6 +476,7 @@
   function suivant() {
     if (serie.pos < serie.items.length - 1) {
       serie.pos += 1;
+      sauverSerie();
       afficherQuestion(true);
       window.scrollTo(0, app.getBoundingClientRect().top + window.pageYOffset - 100);
     } else {
@@ -365,6 +487,7 @@
   function precedent() {
     if (serie.pos > 0) {
       serie.pos -= 1;
+      sauverSerie();
       afficherQuestion(true);
     }
   }
@@ -378,8 +501,9 @@
   }
 
   function abandonner() {
-    if (!window.confirm("Abandonner cette série ? Tes réponses ne seront pas comptées.")) return;
+    if (!window.confirm("Abandonner cette série ? Elle ne pourra plus être reprise.")) return;
     serie = null;
+    sauverSerie();
     afficher("accueil");
     majAccueil();
   }
@@ -406,6 +530,15 @@
       if (it.choix === q.reponse) { bonnes += 1; parBloc[b].ok += 1; } else ratees.push(it);
     });
     var pct = Math.round(bonnes / total * 100);
+
+    // Examen blanc : les réponses données sont enregistrées à la fin (en entraînement, à chaque validation)
+    if (serie.mode === "examen") {
+      serie.items.forEach(function (it) {
+        if (it.choix !== null) noter(it.id, it.choix === QUESTIONS[it.id].reponse);
+      });
+    }
+    ETAT.serie = null;
+    ecrire();
 
     el.score.textContent = bonnes + " / " + total + " (" + pct + " %)";
     var reussi = pct >= NOTE;
@@ -473,6 +606,29 @@
   el.nouvelle.addEventListener("click", function () {
     serie = null;
     afficher("accueil");
+    majAccueil();
+  });
+  el.reprendre.addEventListener("click", function () {
+    if (!serieValide(ETAT.serie)) {
+      ETAT.serie = null;
+      ecrire();
+      majAccueil();
+      return;
+    }
+    serie = ETAT.serie;
+    afficher("serie");
+    afficherQuestion(true);
+  });
+  el.oublier.addEventListener("click", function () {
+    ETAT.serie = null;
+    ecrire();
+    majAccueil();
+    el.commencer.focus();
+  });
+  el.raz.addEventListener("click", function () {
+    if (!window.confirm("Remettre ta progression à zéro ? Les questions vues, tes erreurs et ta série en cours seront effacées de ce navigateur.")) return;
+    ETAT = etatVide();
+    try { window.localStorage.removeItem(CLE); } catch (e) { stockageOk = false; }
     majAccueil();
   });
 

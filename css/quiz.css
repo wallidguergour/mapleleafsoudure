@@ -339,7 +339,7 @@
 
 .sr-contexte {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--text);  /* --text-muted (3,4:1) est sous le seuil AA pour du petit texte */
 }
 
 .sr-progression {
@@ -566,7 +566,7 @@
 
 .sr-source {
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--text);  /* --text-muted (3,4:1) est sous le seuil AA pour du petit texte */
 }
 
 /* ---- Résultats ---- */
@@ -642,6 +642,34 @@
 
 .sr-optin:empty {
   display: none;
+}
+
+/* ---- Reprise d'une série et progression (même esprit que .cvio-callout) ---- */
+.sr-reprise {
+  margin: 0 0 32px;
+  padding: 18px 20px;
+  background: var(--teal-dim);
+  border-left: 4px solid var(--teal);
+}
+
+.sr-reprise p {
+  margin: 0;
+}
+
+.sr-reprise .sr-actions {
+  margin: 14px 0 0;
+}
+
+.sr-progres {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--teal-dim);
+}
+
+.sr-legende {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);  /* --text-muted (3,4:1) est sous le seuil AA pour du petit texte */
 }
 
 /* ---- Mobile ---- */

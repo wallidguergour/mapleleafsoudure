@@ -16,7 +16,8 @@ Contrôles :
   3. Refus, acceptation (GTM chargé, analytics_storage granted) et retrait du consentement.
   4. Page de vente : 99 € par défaut, 69 € et code AERO avec ?src=yt-module33.
   5. Avec --article : position du lecteur vidéo (visible sans défiler), sur ordinateur et sur mobile.
-  6. Outil Sceau rouge (/sceau-rouge/entrainement/) : série d'entraînement complète, correction et résultats.
+  6. Outil Sceau rouge (/sceau-rouge/entrainement/) : série complète, reprise après rechargement,
+     progression enregistrée, filtre « Mes erreurs », fonctionnement sans stockage du navigateur.
 Code de sortie 1 en cas de problème.
 """
 
@@ -125,8 +126,11 @@ def main():
         # 2. Bandeau sur chaque page
         for page in pages:
             c = contexte(viewport={"width": 1366, "height": 850})
-            requetes, erreurs = [], []
+            requetes, erreurs, echecs = [], [], []
             c.on("request", lambda r: requetes.append(r.url))
+            # Ressources du site qui échouent (réseau ou statut HTTP) : expliquent une erreur JavaScript éventuelle
+            c.on("requestfailed", lambda r: echecs.append(f"{r.url.rsplit('/', 1)[-1]} ({r.failure})") if r.url.startswith(base) else None)
+            c.on("response", lambda r: echecs.append(f"{r.url.rsplit('/', 1)[-1]} (HTTP {r.status})") if r.url.startswith(base) and r.status >= 400 else None)
             pg = c.new_page()
             pg.on("pageerror", lambda e: erreurs.append(str(e)[:80]))
             pg.goto(base + page, wait_until="load")
@@ -142,7 +146,10 @@ def main():
             if google:
                 problemes.append(f"requête Google avant consentement : {page} ({google[0][:60]})")
             if erreurs:
-                problemes.append(f"erreur JavaScript : {page} ({erreurs[0]})")
+                cause = f" ; ressources non chargées : {', '.join(echecs)}" if echecs else ""
+                problemes.append(f"erreur JavaScript : {page} ({erreurs[0]}){cause}")
+            elif echecs:
+                problemes.append(f"ressources non chargées : {page} ({', '.join(echecs)})")
             c.close()
 
         # 3. Refus, acceptation, retrait
@@ -218,13 +225,13 @@ def main():
                     if bx["y"] >= hauteur:
                         problemes.append(f"article {a.article} ({largeur}x{hauteur}) : lecteur hors du premier écran")
                 c.close()
-        # 6. Outil Sceau rouge : une série d'entraînement complète (build local : les brouillons sont inclus)
+        # 6. Outil Sceau rouge (build local : les brouillons sont inclus)
+        #    série d'entraînement complète, reprise après rechargement, progression enregistrée,
+        #    filtre « Mes erreurs », puis fonctionnement sans stockage du navigateur
         quiz = "/sceau-rouge/entrainement/"
         if quiz in pages:
-            for largeur, hauteur in ((1366, 850), (390, 844)):
-                c = contexte(viewport={"width": largeur, "height": hauteur})
+            def ouvrir_quiz(c, erreurs):
                 pg = c.new_page()
-                erreurs = []
                 pg.on("pageerror", lambda e: erreurs.append(str(e)[:80]))
                 pg.on("dialog", lambda d: d.accept())
                 pg.goto(base + quiz, wait_until="load")
@@ -232,6 +239,23 @@ def main():
                 if pg.locator("#cc-main .cm").is_visible():
                     pg.get_by_role("button", name="Tout refuser").first.click()
                     pg.wait_for_timeout(500)
+                return pg
+
+            def repondre(pg, juste):
+                """Choisit la bonne réponse (juste=True) ou une mauvaise, d'après les données de la page."""
+                rep = pg.evaluate("""() => {
+                    const d = JSON.parse(document.getElementById('sr-donnees').textContent);
+                    const e = document.getElementById('sr-enonce').textContent;
+                    return d.questions.find(q => q.enonce === e).reponse; }""")
+                origs = [int(x) for x in pg.eval_on_selector_all(".sr-choix__item", "els => els.map(e => e.dataset.orig)")]
+                i = origs.index(rep) if juste else next(k for k, o in enumerate(origs) if o != rep)
+                pg.locator(".sr-choix__item").nth(i).click()
+
+            for largeur, hauteur in ((1366, 850), (390, 844)):
+                nom = f"quiz ({largeur}x{hauteur})"
+                c = contexte(viewport={"width": largeur, "height": hauteur})
+                erreurs = []
+                pg = ouvrir_quiz(c, erreurs)
                 if pg.locator("#sr-commencer").is_disabled():
                     print(f"Quiz {largeur}x{hauteur} : aucune question disponible, test sauté")
                     c.close()
@@ -239,23 +263,76 @@ def main():
                 pg.click("#sr-commencer")
                 pg.wait_for_timeout(300)
                 total = int(pg.locator("#sr-compteur").inner_text().split()[-1])
-                for _ in range(total):
-                    pg.locator(".sr-choix__item").first.click()
+                # Question 1 fausse, puis rechargement : la série doit pouvoir reprendre à la question 2
+                repondre(pg, juste=False)
+                pg.click("#sr-valider")
+                pg.click("#sr-suivant")
+                pg.wait_for_timeout(200)
+                pg.reload(wait_until="load")
+                pg.wait_for_timeout(1500)
+                if not pg.locator("#sr-reprise").is_visible() or f"question 2 sur {total}" not in pg.locator("#sr-reprise-texte").inner_text():
+                    problemes.append(f"{nom} : reprise de la série non proposée après rechargement")
+                else:
+                    pg.click("#sr-reprendre")
+                    pg.wait_for_timeout(300)
+                    if not pg.locator("#sr-compteur").inner_text().lower().startswith(f"question 2 sur {total}"):
+                        problemes.append(f"{nom} : la série ne reprend pas à la question 2")
+                # Fin de la série, réponses justes
+                for _ in range(total - 1):
+                    repondre(pg, juste=True)
                     pg.click("#sr-valider")
                     if not pg.locator("#sr-correction").is_visible() or pg.locator(".est-correct").count() != 1:
-                        problemes.append(f"quiz ({largeur}x{hauteur}) : correction absente après validation")
+                        problemes.append(f"{nom} : correction absente après validation")
                         break
                     pg.click("#sr-suivant")
                     pg.wait_for_timeout(150)
                 if pg.url != base + quiz:
-                    problemes.append(f"quiz ({largeur}x{hauteur}) : navigation inattendue vers {pg.url}")
-                elif not pg.locator("#sr-resultats").is_visible() or "/" not in pg.locator("#sr-score").inner_text():
-                    problemes.append(f"quiz ({largeur}x{hauteur}) : résultats non affichés")
+                    problemes.append(f"{nom} : navigation inattendue vers {pg.url}")
+                elif not pg.locator("#sr-resultats").is_visible():
+                    problemes.append(f"{nom} : résultats non affichés")
                 else:
-                    print(f"Quiz {largeur}x{hauteur} : série de {total} questions, score {pg.locator('#sr-score').inner_text()}")
+                    score = pg.locator("#sr-score").inner_text()
+                    # Progression enregistrée et filtre « Mes erreurs » : une seule erreur à revoir
+                    pg.click("#sr-nouvelle")
+                    pg.wait_for_timeout(300)
+                    progres = pg.locator("#sr-progres-blocs").inner_text()
+                    pg.locator("label.sr-puce", has_text="Mes erreurs").click()
+                    pg.wait_for_timeout(200)
+                    pg.click("#sr-commencer")
+                    pg.wait_for_timeout(300)
+                    compteur = pg.locator("#sr-compteur").inner_text().lower()
+                    if f"{total} / {total}" not in progres.replace("\u00a0", " "):
+                        problemes.append(f"{nom} : progression non enregistrée ({progres!r})")
+                    elif compteur != "question 1 sur 1":
+                        problemes.append(f"{nom} : filtre « Mes erreurs » incorrect ({compteur})")
+                    else:
+                        print(f"Quiz {largeur}x{hauteur} : série de {total} questions ({score}), reprise, progression et filtre « Mes erreurs » conformes")
                 if erreurs:
-                    problemes.append(f"quiz ({largeur}x{hauteur}) : erreur JavaScript ({erreurs[0]})")
+                    problemes.append(f"{nom} : erreur JavaScript ({erreurs[0]})")
                 c.close()
+
+            # Stockage du navigateur indisponible : l'outil doit fonctionner et le signaler
+            c = contexte()
+            c.add_init_script("Storage.prototype.setItem = function () { throw new Error('bloqué'); };"
+                              "Storage.prototype.getItem = function () { throw new Error('bloqué'); };")
+            erreurs = []
+            pg = ouvrir_quiz(c, erreurs)
+            if not pg.locator("#sr-commencer").is_disabled():
+                pg.click("#sr-commencer")
+                pg.wait_for_timeout(300)
+                repondre(pg, juste=True)
+                pg.click("#sr-valider")
+                if not pg.locator("#sr-correction").is_visible():
+                    problemes.append("quiz sans stockage : la série ne fonctionne pas")
+                pg.click("#sr-abandonner")
+                pg.wait_for_timeout(300)
+                if "ne permet pas d'enregistrer" not in pg.locator("#sr-progres-note").inner_text():
+                    problemes.append("quiz sans stockage : avertissement absent")
+                else:
+                    print("Quiz sans stockage : fonctionne, avertissement affiché")
+            if erreurs:
+                problemes.append(f"quiz sans stockage : erreur JavaScript ({erreurs[0]})")
+            c.close()
         navigateur.close()
     serveur.shutdown()
 
