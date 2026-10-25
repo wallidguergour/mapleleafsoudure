@@ -1,0 +1,23 @@
+{%- comment -%}
+  Données de l'outil Sceau rouge, injectées en JSON pour js/quiz.js.
+  - En production (GitHub Pages, JEKYLL_ENV=production) : seules les questions « valide » sont publiées.
+  - Ailleurs (jekyll serve, jekyll build en local) : les brouillons sont inclus pour la relecture ;
+    les questions « retire » ne sont jamais incluses.
+{%- endcomment -%}
+{%- assign sr_toutes = "" | split: "" -%}
+{%- assign sr_fichiers = "bloc_a,bloc_b,bloc_c,bloc_d" | split: "," -%}
+{%- for sr_fichier in sr_fichiers -%}
+  {%- assign sr_lot = site.data.sceau_rouge[sr_fichier] -%}
+  {%- if sr_lot -%}
+    {%- if jekyll.environment == "production" -%}
+      {%- assign sr_lot = sr_lot | where: "statut", "valide" -%}
+    {%- else -%}
+      {%- assign sr_lot = sr_lot | where_exp: "q", "q.statut != 'retire'" -%}
+    {%- endif -%}
+    {%- assign sr_toutes = sr_toutes | concat: sr_lot -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- capture sr_json -%}
+{"meta": {{ site.data.sceau_rouge.meta | jsonify }}, "questions": {{ sr_toutes | jsonify }}, "brouillons": {% if jekyll.environment == "production" %}false{% else %}true{% endif %}, "contact": {{ include.contact | jsonify }}}
+{%- endcapture -%}
+<script type="application/json" id="sr-donnees">{{ sr_json | replace: "</", "<\/" }}</script>

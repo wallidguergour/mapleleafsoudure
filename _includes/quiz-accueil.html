@@ -1,0 +1,62 @@
+{%- comment -%} Outil Sceau rouge : écran d'accueil (choix du mode et des filtres). Piloté par js/quiz.js. {%- endcomment -%}
+<section class="sr-vue" id="sr-accueil" aria-labelledby="sr-accueil-titre">
+
+  <h2 id="sr-accueil-titre">Choisis ta série</h2>
+  <p class="sr-dispo" id="sr-dispo"></p>
+
+  <fieldset class="sr-groupe">
+    <legend>Mode</legend>
+    <div class="sr-cartes">
+      <label class="sr-carte">
+        <input type="radio" name="sr-mode" value="entrainement" checked>
+        <span class="sr-carte__titre">Entraînement</span>
+        <span class="sr-carte__texte">La correction et l'explication s'affichent après chaque question.</span>
+      </label>
+      <label class="sr-carte">
+        <input type="radio" name="sr-mode" value="examen">
+        <span class="sr-carte__titre">Examen blanc</span>
+        <span class="sr-carte__texte">Les questions suivent la pondération officielle. La correction arrive à la fin, avec le seuil de réussite de {{ site.data.sceau_rouge.meta.examen.note_passage }} %.</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <div class="sr-options" data-mode="entrainement">
+    <fieldset class="sr-groupe">
+      <legend>Bloc</legend>
+      <div class="sr-puces">
+        <label class="sr-puce"><input type="radio" name="sr-bloc" value="tous" checked><span>Tous les blocs</span></label>
+        {%- for bloc in site.data.sceau_rouge.meta.blocs %}
+        <label class="sr-puce"><input type="radio" name="sr-bloc" value="{{ bloc.code }}"><span>Bloc {{ bloc.code }} : {{ bloc.intitule }}</span></label>
+        {%- endfor %}
+      </div>
+    </fieldset>
+    <fieldset class="sr-groupe">
+      <legend>Nombre de questions</legend>
+      <div class="sr-puces sr-puces--ligne">
+        <label class="sr-puce"><input type="radio" name="sr-nombre" value="10" checked><span>10</span></label>
+        <label class="sr-puce"><input type="radio" name="sr-nombre" value="25"><span>25</span></label>
+        <label class="sr-puce"><input type="radio" name="sr-nombre" value="50"><span>50</span></label>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="sr-options" data-mode="examen" hidden>
+    <fieldset class="sr-groupe">
+      <legend>Format</legend>
+      <div class="sr-puces">
+        <label class="sr-puce"><input type="radio" name="sr-format" value="complet" checked><span>Complet : {{ site.data.sceau_rouge.meta.examen.questions }} questions, comme le vrai examen</span></label>
+        <label class="sr-puce"><input type="radio" name="sr-format" value="court"><span>Court : {{ site.data.sceau_rouge.meta.examen.questions_version_courte }} questions, au prorata des blocs</span></label>
+      </div>
+    </fieldset>
+  </div>
+
+  <p class="sr-note" id="sr-note" aria-live="polite"></p>
+
+  <div class="sr-actions">
+    <button type="button" class="btn hover-animated sr-btn" id="sr-commencer">
+      <span class="circle"></span>
+      <span class="lnk">Commencer la série</span>
+    </button>
+  </div>
+
+</section>

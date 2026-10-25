@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/css/solid.css">
   <link rel="stylesheet" href="/css/theme-colors/teal.css">
   <link rel="stylesheet" href="/css/custom.css">
+  {% if page.quiz %}<link rel="stylesheet" href="/css/quiz.css">{% endif %}
 
 </head>
 
@@ -118,6 +119,7 @@
   <script src="/js/scripts.js"></script>
   <script src="/js/sales.js"></script>
   {% if page.youtube_id %}<script src="/js/video.js" defer></script>{% endif %}
+  {% if page.quiz %}<script src="/js/quiz.js" defer></script>{% endif %}
 
 {% include cookie-consent.html %}
 

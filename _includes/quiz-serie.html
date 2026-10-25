@@ -1,0 +1,43 @@
+{%- comment -%} Outil Sceau rouge : déroulement d'une série (une question à la fois). Piloté par js/quiz.js. {%- endcomment -%}
+<section class="sr-vue" id="sr-serie" aria-label="Série de questions" hidden>
+
+  <div class="sr-entete">
+    <p class="sr-compteur" id="sr-compteur"></p>
+    <p class="sr-contexte" id="sr-contexte"></p>
+  </div>
+  <div class="sr-progression" id="sr-progression" role="progressbar" aria-labelledby="sr-compteur" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+    <span class="sr-progression__barre" id="sr-progression-barre"></span>
+  </div>
+
+  <p class="sr-badges" id="sr-badges"></p>
+  <h2 class="sr-enonce" id="sr-enonce" tabindex="-1"></h2>
+
+  <fieldset class="sr-choix" id="sr-choix">
+    <legend class="sr-visuel-masque">Choisis une réponse (touches 1 à 4)</legend>
+    <div id="sr-choix-liste"></div>
+  </fieldset>
+
+  <div class="sr-correction" id="sr-correction" tabindex="-1" hidden></div>
+  <p class="sr-note" id="sr-note-serie" aria-live="polite"></p>
+
+  <div class="sr-actions">
+    <button type="button" class="btn hover-animated sr-btn sr-btn--secondaire" id="sr-precedent" hidden>
+      <span class="circle"></span><span class="lnk">Question précédente</span>
+    </button>
+    <button type="button" class="btn hover-animated sr-btn" id="sr-valider">
+      <span class="circle"></span><span class="lnk">Valider</span>
+    </button>
+    <button type="button" class="btn hover-animated sr-btn" id="sr-suivant" hidden>
+      <span class="circle"></span><span class="lnk" id="sr-suivant-texte">Question suivante</span>
+    </button>
+    <button type="button" class="btn hover-animated sr-btn" id="sr-terminer" hidden>
+      <span class="circle"></span><span class="lnk">Terminer l'examen</span>
+    </button>
+  </div>
+
+  <p class="sr-liens">
+    <a href="#" id="sr-signaler"><i class="fas fa-flag" aria-hidden="true"></i> Signaler une erreur dans cette question</a>
+    <button type="button" class="sr-lien" id="sr-abandonner">Abandonner la série</button>
+  </p>
+
+</section>

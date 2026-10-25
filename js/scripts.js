@@ -330,7 +330,10 @@
 		Download CV on Mobile
 	*/
 	$('.section.about').on('click touchstart', '.btn', function(){
-		location.href = $(this).attr('href');
+		// Sans href (ex. <button class="btn"> de l'outil Sceau rouge), ne rien faire : sinon navigation vers « undefined »
+		var href = $(this).attr('href');
+		if (!href) return;
+		location.href = href;
 	});
 	
 	/*

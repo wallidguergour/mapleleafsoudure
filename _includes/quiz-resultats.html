@@ -1,0 +1,41 @@
+{%- comment -%} Outil Sceau rouge : résultats d'une série. Piloté par js/quiz.js. {%- endcomment -%}
+<section class="sr-vue" id="sr-resultats" aria-labelledby="sr-resultats-titre" hidden>
+
+  <h2 id="sr-resultats-titre" tabindex="-1">Tes résultats</h2>
+
+  <div class="sr-score">
+    <p class="sr-score__valeur" id="sr-score"></p>
+    <p class="sr-score__verdict" id="sr-verdict"></p>
+  </div>
+  <p class="sr-note" id="sr-note-resultats"></p>
+
+  <div class="mls-table-wrap">
+    <table class="sr-table">
+      <caption class="sr-visuel-masque">Résultat par bloc</caption>
+      <thead>
+        <tr><th scope="col">Bloc</th><th scope="col">Bonnes réponses</th><th scope="col">Score</th></tr>
+      </thead>
+      <tbody id="sr-par-bloc"></tbody>
+    </table>
+  </div>
+
+  <div id="sr-ratees"></div>
+
+  <div class="sr-actions">
+    <button type="button" class="btn hover-animated sr-btn" id="sr-refaire" hidden>
+      <span class="circle"></span><span class="lnk">Refaire les questions ratées</span>
+    </button>
+    <button type="button" class="btn hover-animated sr-btn sr-btn--secondaire" id="sr-nouvelle">
+      <span class="circle"></span><span class="lnk">Nouvelle série</span>
+    </button>
+  </div>
+
+  <aside class="cvio-callout sr-encart">
+    <p>Le Sceau rouge n'est qu'une étape. Pour piloter ta carrière de soudeur, en France ou à l'étranger, regarde aussi <a href="/soudeur-a-coup-sur/">Soudeur à Coup Sûr</a>.</p>
+  </aside>
+
+  <div class="sr-optin" id="sr-optin">
+    <!-- Formulaire Brevo dédié au Sceau rouge : à insérer ici quand le code du formulaire sera fourni. -->
+  </div>
+
+</section>

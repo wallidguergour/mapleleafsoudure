@@ -1,0 +1,45 @@
+---
+layout: default
+title: "Entraînement à l'examen Sceau rouge soudeur"
+description: "Entraîne-toi gratuitement à l'examen Sceau rouge Soudeur/soudeuse, en français : séries d'entraînement corrigées et examens blancs selon la pondération officielle."
+permalink: /sceau-rouge/entrainement/
+quiz: true
+contact_email: "mapleleaf.soudure@gmail.com"
+# ============================================================
+# OUTIL EN COURS : il reste hors index tant qu'il n'a pas assez de questions validées.
+# Une fois prêt, RETIRER les trois lignes suivantes (robots, sitemap, llms),
+# et ajouter sa carte dans _data/outils.yml.
+robots: "noindex, follow"
+sitemap: false
+llms: false
+# ============================================================
+---
+<div class="section about mls-page sr-page">
+  <div class="content content-box">
+    <div class="desc">
+
+      <h1 class="title_inner">Entraînement à l'examen Sceau rouge soudeur</h1>
+
+      <div class="mls-intro">
+        <p>Entraîne-toi à l'examen interprovincial du Sceau rouge Soudeur/soudeuse, en français. Les séries suivent la structure officielle de l'examen : {{ site.data.sceau_rouge.meta.examen.questions }} questions réparties en quatre blocs, avec une note de passage de {{ site.data.sceau_rouge.meta.examen.note_passage }} %. Toutes les questions sont originales, relues et validées par Maple Leaf Soudure.</p>
+      </div>
+
+      <div class="cvio-callout">
+        <p>Outil indépendant, non affilié au programme Sceau rouge ni au gouvernement du Canada.</p>
+      </div>
+
+      <noscript>
+        <p class="sr-note">L'outil d'entraînement a besoin de JavaScript. Active-le dans ton navigateur pour commencer une série.</p>
+      </noscript>
+
+      <div class="sr-app" id="sr-app">
+        {% include quiz-accueil.html %}
+        {% include quiz-serie.html %}
+        {% include quiz-resultats.html %}
+      </div>
+
+      {% include quiz-donnees.html contact=page.contact_email %}
+
+    </div>
+  </div>
+</div>

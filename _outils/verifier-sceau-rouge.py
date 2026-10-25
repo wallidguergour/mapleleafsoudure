@@ -21,7 +21,9 @@ bloc_a.json à bloc_d.json (liste de questions, format de _specs/sceau-rouge.md,
   - « pourquoi_faux » renseigné pour chaque mauvais choix, et seulement pour eux ;
   - pas de « toutes ces réponses » ni « aucune de ces réponses », aucun tiret cadratin ;
   - aucun id déjà commité ne disparaît (un id publié est réservé à vie : passer la question à « retire ») ;
-  - répartition des bonnes réponses entre A, B, C et D ;
+  - champ « niveau » (1, 2 ou 3) et répartition des niveaux, au total et par bloc (cible : un tiers chacun) ;
+  - « melanger_choix » facultatif : false pour des choix chiffrés, qui doivent alors être dans l'ordre croissant ;
+  - répartition des bonnes réponses entre A, B, C et D, au total et pour les questions à choix non mélangés ;
   - nombre de questions valides par tâche comparé à la pondération officielle.
 """
 
@@ -35,9 +37,11 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 DOSSIER = RACINE / "_data" / "sceau_rouge"  # remplaçable par --dossier (tests)
-TIRET = "—"
-CHAMPS = ["id", "tache", "difficulte", "statut", "enonce", "choix", "reponse", "explication",
+TIRET = "—"  # tiret cadratin
+CHAMPS = ["id", "tache", "niveau", "difficulte", "statut", "enonce", "choix", "reponse", "explication",
           "pourquoi_faux", "astuce", "source", "maj"]
+FACULTATIFS = ["melanger_choix"]  # false : choix affichés dans l'ordre du fichier (choix chiffrés, ordre croissant)
+NIVEAUX = {1, 2, 3}
 DIFFICULTES = {"facile", "moyen", "difficile"}
 STATUTS = {"brouillon", "valide", "retire"}
 INTERDITS = re.compile(r"(?i)\b(toutes|aucune) (de )?(ces|les|des) (réponses|choix|propositions)\b")
@@ -223,7 +227,7 @@ def verifier_questions(sous_taches, taches):
             for c in CHAMPS:
                 if c not in q:
                     erreur(f"{ref} : champ « {c} » manquant")
-            for c in set(q) - set(CHAMPS):
+            for c in set(q) - set(CHAMPS) - set(FACULTATIFS):
                 avert(f"{ref} : champ inconnu « {c} »")
             for chemin, s in chaines(q):
                 if TIRET in s:
@@ -247,6 +251,18 @@ def verifier_questions(sous_taches, taches):
                 if taches[tc]["questions"] == 0:
                     avert(f"{ref} : la tâche {tc} ne compte aucune question à l'examen")
             # valeurs
+            niveau = q.get("niveau")
+            if not isinstance(niveau, int) or isinstance(niveau, bool) or niveau not in NIVEAUX:
+                erreur(f"{ref} : niveau « {niveau} » invalide (1, 2 ou 3)")
+            if "melanger_choix" in q:
+                if not isinstance(q["melanger_choix"], bool):
+                    erreur(f"{ref} : « melanger_choix » doit valoir true ou false")
+                elif q["melanger_choix"] is False and isinstance(q.get("choix"), list):
+                    valeurs = [premier_nombre(c) for c in q["choix"]]
+                    if None in valeurs:
+                        avert(f"{ref} : choix non mélangés, mais tous ne commencent pas par une valeur chiffrée")
+                    elif valeurs != sorted(valeurs):
+                        erreur(f"{ref} : choix non mélangés qui ne sont pas dans l'ordre croissant")
             if q.get("difficulte") not in DIFFICULTES:
                 erreur(f"{ref} : difficulte « {q.get('difficulte')} » invalide")
             if q.get("statut") not in STATUTS:
@@ -291,6 +307,32 @@ def verifier_questions(sous_taches, taches):
     return fichiers, toutes
 
 
+def premier_nombre(texte):
+    """Valeur de la première mesure d'un choix : « 6 pi 2 1/4 po (1 885 mm) » -> 74,25 (pouces) ; « 1 885 mm » -> 1885."""
+    s = str(texte).replace(" ", " ")
+    m = re.match(r"\s*(\d+)\s*pi(?:\s+(\d+))?(?:\s+(\d+)/(\d+))?\s*po", s)
+    if m:
+        return int(m.group(1)) * 12 + int(m.group(2) or 0) + (int(m.group(3)) / int(m.group(4)) if m.group(3) else 0)
+    m = re.match(r"\s*(\d+)?(?:\s+)?(\d+)/(\d+)\s*po", s)
+    if m:
+        return int(m.group(1) or 0) + int(m.group(2)) / int(m.group(3))
+    m = re.match(r"\s*(\d{1,3}(?: \d{3})*(?:,\d+)?|\d+(?:,\d+)?)", s)
+    if m:
+        return float(m.group(1).replace(" ", "").replace(",", "."))
+    return None
+
+
+def repartition(questions, titre, seuil_n, ecart):
+    """Affiche la répartition des bonnes réponses A/B/C/D et avertit si une position domine."""
+    compte = [sum(q["reponse"] == i for q in questions) for i in range(4)]
+    print(f"{titre} : " + ", ".join(f"{LETTRES[i]} {compte[i]}" for i in range(4)))
+    if len(questions) >= seuil_n:
+        for i, c in enumerate(compte):
+            part = c / len(questions) * 100
+            if part - 25 > ecart:
+                avert(f"{titre.lower()} : la position {LETTRES[i]} domine ({part:.0f} % des bonnes réponses, cible 25 %)")
+
+
 def rapport_questions(toutes, taches):
     actives = [q for q in toutes if q.get("statut") != "retire" and isinstance(q.get("reponse"), int)]
     par_statut = {s: sum(q.get("statut") == s for q in toutes) for s in sorted(STATUTS)}
@@ -304,6 +346,24 @@ def rapport_questions(toutes, taches):
                 part = c / len(actives) * 100
                 if abs(part - 25) > 7:
                     avert(f"répartition déséquilibrée : {LETTRES[i]} = {part:.0f} % des bonnes réponses (cible 25 %)")
+    # Bonnes réponses des questions à choix non mélangés (ordre croissant) : la position ne doit pas trahir la réponse
+    fixes = [q for q in actives if q.get("melanger_choix") is False]
+    if fixes:
+        repartition(fixes, f"Choix non mélangés ({len(fixes)} questions)", seuil_n=8, ecart=15)
+    # Niveaux : environ un tiers de chaque, sur la banque et par bloc
+    avec_niveau = [q for q in actives if q.get("niveau") in NIVEAUX]
+    if avec_niveau:
+        def ligne(qs):
+            return ", ".join(f"niveau {n} : {sum(q['niveau'] == n for q in qs)}" for n in sorted(NIVEAUX))
+        print("Niveaux (hors retirées) : " + ligne(avec_niveau))
+        for b in sorted({q["_bloc"] for q in avec_niveau}):
+            qs = [q for q in avec_niveau if q["_bloc"] == b]
+            print(f"  bloc {b} ({len(qs)}) : " + ligne(qs))
+            if len(qs) >= 15:
+                for n in sorted(NIVEAUX):
+                    part = sum(q["niveau"] == n for q in qs) / len(qs) * 100
+                    if abs(part - 100 / 3) > 15:
+                        avert(f"bloc {b} : niveau {n} = {part:.0f} % des questions (cible environ 33 %)")
     # Couverture par tâche (questions valides)
     print(f"\n{'Tâche':<7}{'Examen':>7}{'Valides':>9}{'Brouillons':>12}")
     for tc, t in taches.items():

@@ -1,0 +1,682 @@
+/* ================================================
+   quiz.css : outil d'entraînement Sceau rouge (/sceau-rouge/entrainement/)
+   Chargé seulement sur les pages qui déclarent « quiz: true ».
+   S'appuie sur les variables de custom.css (--teal, --teal-dim, --teal-border,
+   --bg, --bg-box, --text, --text-muted, --text-dark).
+   Seules couleurs ajoutées : vert et rouge des états de réponse, toujours
+   doublés d'une icône et d'un libellé. Contrastes vérifiés (WCAG AA) :
+   vert #1E6B37 : 6,5:1 sur blanc, 5,8:1 sur son fond ; rouge #A32A22 : 7,2:1 et 6,3:1.
+================================================ */
+
+:root {
+  --quiz-ok:      #1E6B37;
+  --quiz-ok-bg:   #EAF3EC;
+  --quiz-ko:      #A32A22;
+  --quiz-ko-bg:   #F9ECEA;
+  --quiz-focus:   var(--teal);
+}
+
+.sr-vue[hidden],
+.sr-options[hidden],
+.sr-app [hidden] {
+  display: none !important;
+}
+
+.sr-visuel-masque {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sr-app {
+  margin-top: 32px;
+}
+
+.sr-app h2 {
+  margin-top: 0;
+}
+
+/* ---- Groupes de champs ---- */
+.sr-groupe {
+  border: 0;
+  padding: 0;
+  margin: 0 0 28px;
+  min-width: 0;
+}
+
+.sr-groupe legend {
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+/* ---- Cartes de mode (même esprit que .cvio-card) ---- */
+.sr-cartes {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sr-carte {
+  position: relative;
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 20px 20px 20px 52px;
+  background: var(--bg-box);
+  border: 1px solid var(--teal-dim);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Les champs radio restent accessibles mais invisibles (le thème leur donne 50 px de haut et une marge) */
+.sr-carte input,
+.sr-puce input,
+.sr-choix__item input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Le thème ajoute 10 px sous chaque label (les cartes et les choix ont leur propre padding) */
+.sr-puce {
+  padding-bottom: 0;
+}
+
+.sr-carte::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 22px;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--teal-border);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.sr-carte:hover {
+  border-color: var(--teal-border);
+}
+
+.sr-carte:has(input:checked) {
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+
+.sr-carte:has(input:checked)::before {
+  border-color: var(--teal);
+  background: radial-gradient(circle, var(--teal) 0 4px, #fff 5px);
+}
+
+/* Même rendu sans :has() (classe posée par quiz.js) : règles séparées, sinon un
+   navigateur sans :has() ignorerait toute la règle */
+.sr-carte.est-choisi {
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+
+.sr-carte.est-choisi::before {
+  border-color: var(--teal);
+  background: radial-gradient(circle, var(--teal) 0 4px, #fff 5px);
+}
+
+.sr-carte:has(input:focus-visible),
+.sr-puce:has(input:focus-visible) {
+  outline: 3px solid var(--quiz-focus);
+  outline-offset: 2px;
+}
+
+.sr-carte__titre {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.sr-carte__texte {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* ---- Puces (bloc, nombre, format) ---- */
+.sr-puces {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sr-puces--ligne {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.sr-puce {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+
+.sr-puce span {
+  display: block;
+  padding: 10px 16px;
+  min-height: 44px;
+  line-height: 1.5;
+  font-size: 15px;
+  background: var(--bg-box);
+  border: 1px solid var(--teal-dim);
+  color: var(--text);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.sr-puces--ligne .sr-puce span {
+  min-width: 64px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.sr-puce:hover span {
+  border-color: var(--teal-border);
+}
+
+.sr-puce input:checked + span {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+/* ---- Notes et disponibilité ---- */
+.sr-dispo,
+.sr-note {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.sr-note:empty {
+  display: none;
+}
+
+.sr-note--alerte {
+  border-left: 4px solid var(--teal);
+  background: var(--teal-dim);
+  padding: 10px 14px;
+}
+
+/* ---- Boutons (réutilisent .btn hover-animated du site) ---- */
+.sr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 8px;
+}
+
+.sr-app .sr-btn {
+  margin: 0;
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+  border-radius: 4px;
+}
+
+.sr-app .sr-btn:hover {
+  background: #1c3f50;
+  border-color: #1c3f50;
+  color: #fff;
+}
+
+.sr-app .sr-btn--secondaire {
+  background: transparent;
+  color: var(--teal);
+}
+
+.sr-app .sr-btn--secondaire:hover {
+  background: var(--teal);
+  color: #fff;
+}
+
+/* Le thème (basic.css) impose « background: none !important » et un texte #eee au focus
+   à tous les <button> : on rétablit ici les couleurs du site, pour l'outil seulement. */
+.sr-app .sr-btn {
+  background: var(--teal) !important;
+  text-align: center;
+}
+
+.sr-app .sr-btn:hover,
+.sr-app .sr-btn:focus {
+  background: #1c3f50 !important;
+  border-color: #1c3f50;
+  color: #fff;
+}
+
+.sr-app .sr-btn--secondaire {
+  background: transparent !important;
+}
+
+.sr-app .sr-btn--secondaire:focus {
+  background: transparent !important;
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.sr-app .sr-btn--secondaire:hover {
+  background: var(--teal) !important;
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.sr-app .sr-lien:focus,
+.sr-app .sr-lien:hover {
+  color: var(--teal);
+  border: 0;
+}
+
+.sr-app .sr-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sr-app .sr-btn:focus-visible,
+.sr-app .sr-lien:focus-visible,
+.sr-app a:focus-visible {
+  outline: 3px solid var(--quiz-focus);
+  outline-offset: 3px;
+}
+
+.sr-liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.sr-lien {
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* ---- En-tête de question et progression ---- */
+.sr-entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  font-size: 13px;
+}
+
+.sr-compteur {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-contexte {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.sr-progression {
+  height: 6px;
+  margin: 10px 0 20px;
+  background: var(--teal-dim);
+  overflow: hidden;
+}
+
+.sr-progression__barre {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--teal);
+  transition: width 0.3s ease;
+}
+
+.sr-badges {
+  margin: 0 0 8px;
+}
+
+.sr-badges:empty {
+  display: none;
+}
+
+.sr-badges .cvio-badge {
+  margin: 0 8px 0 0;
+}
+
+.mls-page .sr-enonce {
+  margin: 0 0 20px;
+  font-size: 19px;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.sr-enonce:focus {
+  outline: none;
+}
+
+/* ---- Choix de réponse ---- */
+.sr-choix {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.sr-choix__item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 0 10px;
+  padding: 14px 16px;
+  min-height: 52px;
+  background: var(--bg-box);
+  border: 1px solid var(--teal-border);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.sr-choix__lettre {
+  flex: 0 0 28px;
+  height: 28px;
+  line-height: 24px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  border: 2px solid var(--teal-border);
+  border-radius: 50%;
+  color: var(--teal);
+}
+
+.sr-choix__texte {
+  flex: 1;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-dark);
+  padding-top: 2px;
+}
+
+.sr-choix__etat {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 700;
+  padding-top: 4px;
+  white-space: nowrap;
+}
+
+.sr-choix__etat:empty {
+  display: none;
+}
+
+.sr-choix__item:hover {
+  border-color: var(--teal);
+}
+
+.sr-choix__item:has(input:focus-visible) {
+  outline: 3px solid var(--quiz-focus);
+  outline-offset: 2px;
+}
+
+.sr-choix__item:has(input:checked) {
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 1px var(--teal);
+  background: var(--teal-dim);
+}
+
+.sr-choix__item:has(input:checked) .sr-choix__lettre {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.sr-choix__item.est-choisi {
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 1px var(--teal);
+  background: var(--teal-dim);
+}
+
+.sr-choix__item.est-choisi .sr-choix__lettre {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+/* Choix verrouillés après validation */
+.sr-choix--verrouille .sr-choix__item {
+  cursor: default;
+}
+
+.sr-choix--verrouille .sr-choix__item:hover {
+  border-color: var(--teal-border);
+}
+
+/* Bonne réponse */
+.sr-choix .sr-choix__item.est-correct,
+.sr-choix .sr-choix__item.est-correct:hover {
+  background: var(--quiz-ok-bg);
+  border-color: var(--quiz-ok);
+  box-shadow: inset 0 0 0 1px var(--quiz-ok);
+}
+
+.sr-choix .sr-choix__item.est-correct .sr-choix__lettre {
+  background: var(--quiz-ok);
+  border-color: var(--quiz-ok);
+  color: #fff;
+}
+
+.sr-choix .sr-choix__item.est-correct .sr-choix__etat {
+  color: var(--quiz-ok);
+}
+
+/* Mauvaise réponse choisie */
+.sr-choix .sr-choix__item.est-incorrect,
+.sr-choix .sr-choix__item.est-incorrect:hover {
+  background: var(--quiz-ko-bg);
+  border-color: var(--quiz-ko);
+  box-shadow: inset 0 0 0 1px var(--quiz-ko);
+}
+
+.sr-choix .sr-choix__item.est-incorrect .sr-choix__lettre {
+  background: var(--quiz-ko);
+  border-color: var(--quiz-ko);
+  color: #fff;
+}
+
+.sr-choix .sr-choix__item.est-incorrect .sr-choix__etat {
+  color: var(--quiz-ko);
+}
+
+/* ---- Correction ---- */
+.sr-correction {
+  margin-top: 20px;
+  padding: 18px 20px;
+  background: var(--bg-box);
+  border-left: 4px solid var(--teal);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.sr-correction:focus {
+  outline: none;
+}
+
+.sr-correction p {
+  margin: 0 0 10px;
+}
+
+.sr-correction p:last-child {
+  margin-bottom: 0;
+}
+
+.sr-correction--ok {
+  border-left-color: var(--quiz-ok);
+}
+
+.sr-correction--ko {
+  border-left-color: var(--quiz-ko);
+}
+
+.sr-verdict-q {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sr-verdict-q--ok {
+  color: var(--quiz-ok);
+}
+
+.sr-verdict-q--ko {
+  color: var(--quiz-ko);
+}
+
+.sr-astuce {
+  padding-top: 10px;
+  border-top: 1px solid var(--teal-dim);
+}
+
+.sr-astuce .fas {
+  color: var(--teal);
+}
+
+.sr-source {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ---- Résultats ---- */
+.sr-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  margin: 8px 0 16px;
+}
+
+.sr-score__valeur {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-score__verdict {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sr-score__verdict--ok {
+  color: var(--quiz-ok);
+}
+
+.sr-score__verdict--ko {
+  color: var(--quiz-ko);
+}
+
+.sr-table td,
+.sr-table th {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-ratee {
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  background: var(--bg-box);
+  border: 1px solid var(--teal-dim);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.sr-ratee p {
+  margin: 0 0 8px;
+}
+
+.sr-ratee p:last-child {
+  margin-bottom: 0;
+}
+
+.sr-ratee__enonce {
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.sr-ratee__ko {
+  color: var(--quiz-ko);
+}
+
+.sr-ratee__ok {
+  color: var(--quiz-ok);
+}
+
+.sr-encart {
+  margin-top: 40px;
+}
+
+.sr-optin:empty {
+  display: none;
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 600px) {
+  .sr-carte {
+    flex-basis: 100%;
+  }
+
+  .mls-page .sr-enonce {
+    font-size: 17px;
+  }
+
+  .sr-choix__item {
+    padding: 12px 14px;
+  }
+
+  .sr-actions .sr-btn {
+    flex: 1 1 100%;
+  }
+
+  .sr-choix__etat {
+    position: absolute;
+    right: 12px;
+    top: -10px;
+    padding: 0 6px;
+    background: var(--bg-box);
+  }
+}
+
+/* ---- Animations réduites ---- */
+@media (prefers-reduced-motion: reduce) {
+  .sr-app *,
+  .sr-app *::before,
+  .sr-app *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

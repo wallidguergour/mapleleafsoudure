@@ -76,6 +76,7 @@ On utilise la structure (codes et intitulés de tâches, pondération). On ne re
 {
   "id": "B7-012",
   "tache": "B-7.02",
+  "niveau": 2,
   "difficulte": "moyen",
   "statut": "brouillon",
   "enonce": "Texte de la question.",
@@ -94,9 +95,15 @@ On utilise la structure (codes et intitulés de tâches, pondération). On ne re
 ```
 
 - `id` : stable et unique, ne change jamais une fois publié (la progression des visiteurs en dépend). Format `<bloc><tâche>-<numéro>`.
-- `difficulte` : `facile`, `moyen` ou `difficile`.
+- `niveau` : niveau de la question au sens des examens Sceau rouge, `1`, `2` ou `3` (critères détaillés dans `_specs/calibrage.md`, section 4) :
+  - `1` connaissances et rappel : la réponse est un fait, un terme, une valeur ou une définition à connaître ;
+  - `2` procédures et application : choisir ou ordonner une procédure, un réglage ou une méthode dans une situation donnée ;
+  - `3` pensée critique : diagnostiquer une cause, interpréter un dessin ou une donnée, ou faire un calcul en plusieurs étapes.
+  Cible : environ un tiers de chaque niveau sur l'ensemble de la banque, et à peu près dans chaque bloc.
+- `difficulte` : `facile`, `moyen` ou `difficile` (difficulté ressentie, indépendante du niveau).
 - `statut` : `brouillon` (rédigé, pas relu), `valide` (relu et approuvé par Maple Leaf), `retire` (ne plus afficher, mais ne pas supprimer pour garder l'id réservé). Seules les questions `valide` sont publiées.
 - `reponse` : index (0 à 3) dans `choix`. Les choix sont mélangés à l'affichage, mais on stocke l'ordre d'origine.
+- `melanger_choix` (facultatif) : `false` pour des choix chiffrés, qui sont alors affichés dans l'ordre du fichier, rangés dans l'ordre croissant comme à l'examen. Le script vérifie cet ordre et la répartition des bonnes réponses de ces questions entre A, B, C et D, pour qu'aucune position ne domine.
 
 ## 7. Règles de rédaction des questions
 
@@ -104,8 +111,13 @@ Contenu :
 
 - 100 % original. Ne jamais reprendre, traduire ou reformuler de près des questions de banques existantes (sites de préparation, livres, examens). S'inspirer d'un sujet est permis, copier une question ne l'est pas.
 - Chaque question est rattachée à une sous-tâche de la NPSR.
-- Privilégier les mises en situation de chantier ou d'atelier (« Tu dois... Que fais-tu en premier ? ») plutôt que les définitions de manuel. Le vrai examen pose beaucoup de questions de ce type.
+- Privilégier les mises en situation de chantier ou d'atelier (« Tu dois... Que fais-tu en premier ? ») plutôt que les définitions de manuel, mais en une phrase courte.
+- Énoncés courts et directs, comme à l'examen : une question, ou une phrase de contexte suivie de la question. Environ 25 mots, 35 pour un calcul ; c'est un repère (le calibrage est une boussole), dépassable exceptionnellement si la question l'exige. L'énoncé contient toutes les données nécessaires, et aucune donnée inutile.
+- Choix courts (une dizaine de mots au plus), de même famille et de même construction grammaticale. Les choix chiffrés sont présentés dans l'ordre croissant.
 - Inclure des questions de calcul pour le traçage et la fabrication (développés, conversions, poids, angles, gabarits).
+- Dosage du calcul : dans le bloc B, environ un tiers de questions de calcul et deux tiers de questions de méthode et de jugement d'atelier. Dans les blocs A, C et D, très peu de calcul.
+- Quand il y a un calcul, privilégier les questions en deux étapes (par exemple convertir, puis en déduire un jeu, une épaisseur ou une surépaisseur) plutôt qu'une simple conversion.
+- Calculs : données et choix donnés en impérial et en métrique. L'impérial s'exprime en pieds et pouces au 1/16 po près (ex. 6 pi 2 1/4 po), le métrique en millimètres. Le calcul doit pouvoir se faire avec une calculatrice scientifique de base (celle fournie à l'examen).
 - Les quatre choix sont plausibles pour quelqu'un qui hésite. Aucun choix absurde ou hors sujet.
 - La bonne réponse doit être répartie équitablement entre A, B, C et D dans les données (vérifier par un script).
 - Une seule bonne réponse défendable. Éviter « toutes ces réponses » et « aucune de ces réponses ».
@@ -115,7 +127,7 @@ Langue :
 
 - Français standard, terminologie canadienne du métier, celle de l'examen en français : SIMDUT, FDS, DMOS (WPS), ZAT, caniveau, débordement, magnétoscopie, ressuage, gougeage arc-air, antiretour de flamme, etc.
 - On garde les sigles des procédés (SMAW, GMAW, FCAW, MCAW, GTAW, SAW, OFC, PAC, CAC-A) et des polarités (DCEP, DCEN), comme dans les documents Sceau rouge.
-- Unités : métriques avec l'équivalent impérial entre parenthèses quand le métier utilise couramment l'impérial (po, pi³/h, psi).
+- Unités : métriques avec l'équivalent impérial entre parenthèses quand le métier utilise couramment l'impérial (po, pi³/h, psi) ; températures sous la forme « °C / °F ». Pour les calculs, voir la règle ci-dessus (impérial au 1/16 po et métrique).
 - Tutoiement dans les énoncés.
 - Jamais de tiret cadratin (—). Utiliser des virgules, des deux-points ou des parenthèses.
 
@@ -125,7 +137,9 @@ Processus :
 2. Maple Leaf relit, corrige et passe chaque question à `valide`.
 3. Claude Code ne passe JAMAIS une question à `valide` lui-même.
 
-Prévoir un petit script (Python) qui vérifie les fichiers : ids uniques, `reponse` entre 0 et 3, `pourquoi_faux` présent pour chaque mauvais choix, répartition des bonnes réponses, nombre de questions valides par tâche comparé à la pondération, absence de tiret cadratin.
+Prévoir un petit script (Python) qui vérifie les fichiers : ids uniques, `reponse` entre 0 et 3, `pourquoi_faux` présent pour chaque mauvais choix, répartition des bonnes réponses, nombre de questions valides par tâche comparé à la pondération, absence de tiret cadratin, `niveau` renseigné (1, 2 ou 3) et répartition des niveaux.
+
+Calibrage et couverture : `_specs/calibrage.md` (forme des questions officielles, niveaux, calculs, distracteurs) et `_specs/couverture.md` (liste de contrôle des sujets par sous-tâche).
 
 ## 8. Fonctionnement du quiz
 

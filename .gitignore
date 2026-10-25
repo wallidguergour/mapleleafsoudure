@@ -27,3 +27,6 @@ REFERENCE-ancienne-page.html
 # Outils : glossaire sensible et caches Python (jamais versionnés)
 _outils/glossaire-local.txt
 __pycache__/
+
+# Copies de travail de documents officiels (droits du gouvernement du Canada et des provinces) : jamais versionnées
+_specs/references-privees/

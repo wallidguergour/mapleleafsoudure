@@ -1,0 +1,502 @@
+/* ================================================
+   quiz.js : outil d'entraînement Sceau rouge (/sceau-rouge/entrainement/)
+   JavaScript sans dépendance. Données : <script id="sr-donnees"> (_includes/quiz-donnees.html).
+   Modes : entraînement (correction après chaque question) et examen blanc
+   (pondération officielle de meta.json, correction à la fin).
+   Mesure d'audience : événements poussés dans dataLayer (transmis seulement
+   si les statistiques sont acceptées, Tag Manager ne se chargeant qu'après).
+================================================ */
+(function () {
+  "use strict";
+
+  var source = document.getElementById("sr-donnees");
+  var app = document.getElementById("sr-app");
+  if (!source || !app) return;
+
+  var D;
+  try {
+    D = JSON.parse(source.textContent);
+  } catch (e) {
+    app.innerHTML = '<p class="sr-note sr-note--alerte">Les questions n\'ont pas pu être chargées. Recharge la page.</p>';
+    return;
+  }
+
+  var META = D.meta;
+  var LETTRES = ["A", "B", "C", "D"];
+  var NOTE = META.examen.note_passage;
+
+  // ---- Index : sous-tâche -> tâche et bloc ; id -> question
+  var SOUS_TACHES = {}, TACHES = {}, BLOCS = {};
+  META.blocs.forEach(function (b) {
+    BLOCS[b.code] = b;
+    b.taches.forEach(function (t) {
+      TACHES[t.code] = { bloc: b.code, intitule: t.intitule, questions: t.questions };
+      t.sous_taches.forEach(function (st) {
+        SOUS_TACHES[st.code] = { tache: t.code, bloc: b.code, intitule: st.intitule };
+      });
+    });
+  });
+  var QUESTIONS = {};
+  var LISTE = D.questions.filter(function (q) {
+    return SOUS_TACHES[q.tache] && Array.isArray(q.choix) && q.choix.length === 4;
+  });
+  LISTE.forEach(function (q) { QUESTIONS[q.id] = q; });
+
+  // ---- Éléments
+  function $(id) { return document.getElementById(id); }
+  var vues = { accueil: $("sr-accueil"), serie: $("sr-serie"), resultats: $("sr-resultats") };
+  var el = {
+    dispo: $("sr-dispo"), note: $("sr-note"), commencer: $("sr-commencer"),
+    compteur: $("sr-compteur"), contexte: $("sr-contexte"), progression: $("sr-progression"),
+    barre: $("sr-progression-barre"), badges: $("sr-badges"), enonce: $("sr-enonce"),
+    choix: $("sr-choix"), liste: $("sr-choix-liste"), correction: $("sr-correction"),
+    noteSerie: $("sr-note-serie"), precedent: $("sr-precedent"), valider: $("sr-valider"),
+    suivant: $("sr-suivant"), suivantTexte: $("sr-suivant-texte"), terminer: $("sr-terminer"),
+    signaler: $("sr-signaler"), abandonner: $("sr-abandonner"),
+    titreResultats: $("sr-resultats-titre"), score: $("sr-score"), verdict: $("sr-verdict"),
+    noteResultats: $("sr-note-resultats"), parBloc: $("sr-par-bloc"), ratees: $("sr-ratees"),
+    refaire: $("sr-refaire"), nouvelle: $("sr-nouvelle")
+  };
+
+  // ---- Outils
+  function melanger(t) {
+    var a = t.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var x = a[i]; a[i] = a[j]; a[j] = x;
+    }
+    return a;
+  }
+
+  function texte(s) {
+    var d = document.createElement("div");
+    d.textContent = s == null ? "" : String(s);
+    return d.innerHTML;
+  }
+
+  function valeur(nom) {
+    var c = app.querySelector('input[name="' + nom + '"]:checked');
+    return c ? c.value : null;
+  }
+
+  function suivre(evenement, donnees) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      var o = { event: evenement };
+      for (var k in donnees) o[k] = donnees[k];
+      window.dataLayer.push(o);
+    } catch (e) { /* mesure facultative */ }
+  }
+
+  function pluriel(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
+
+  // Répartition entière au prorata (plus forts restes), comme _outils/verifier-sceau-rouge.py
+  function prorata(poids, total) {
+    var somme = 0, k, parts = {}, restes = [];
+    for (k in poids) somme += poids[k];
+    if (!somme) return parts;
+    for (k in poids) {
+      var brut = poids[k] * total / somme;
+      parts[k] = Math.floor(brut);
+      restes.push({ k: k, r: brut - parts[k], p: poids[k] });
+    }
+    var reste = total;
+    for (k in parts) reste -= parts[k];
+    restes.sort(function (a, b) { return b.r - a.r || b.p - a.p; });
+    for (var i = 0; i < reste; i++) parts[restes[i].k] += 1;
+    return parts;
+  }
+
+  function afficher(nom) {
+    for (var v in vues) vues[v].hidden = v !== nom;
+    window.scrollTo(0, app.getBoundingClientRect().top + window.pageYOffset - 100);
+  }
+
+  // ---- État de la série en cours (en mémoire ; sauvegarde : étape 4)
+  var serie = null;
+
+  // ================================================ Accueil
+  function majAccueil() {
+    var mode = valeur("sr-mode");
+    app.querySelectorAll(".sr-options").forEach(function (o) {
+      o.hidden = o.getAttribute("data-mode") !== mode;
+    });
+    app.querySelectorAll(".sr-carte").forEach(function (c) {
+      c.classList.toggle("est-choisi", c.querySelector("input").checked);
+    });
+    el.note.textContent = "";
+    el.note.classList.remove("sr-note--alerte");
+
+    var n = LISTE.length;
+    var brouillons = LISTE.filter(function (q) { return q.statut === "brouillon"; }).length;
+    el.dispo.textContent = n
+      ? pluriel(n, "question") + " disponible" + (n > 1 ? "s" : "") +
+        (D.brouillons && brouillons ? " (dont " + brouillons + " en brouillon, visibles seulement en local)." : ".")
+      : "Les premières questions sont en cours de relecture. Reviens bientôt.";
+    el.commencer.disabled = n === 0;
+
+    if (mode === "entrainement") {
+      var pool = filtrerBloc(valeur("sr-bloc"));
+      var voulu = parseInt(valeur("sr-nombre"), 10);
+      if (!pool.length) {
+        alerte("Aucune question disponible pour ce bloc pour l'instant.");
+        el.commencer.disabled = true;
+      } else if (pool.length < voulu) {
+        alerte("Seulement " + pluriel(pool.length, "question") + " pour ce choix : la série en comptera " + pool.length + ".");
+      }
+    } else {
+      var plan = planExamen(valeur("sr-format"));
+      if (plan.ids.length < plan.voulu) {
+        alerte("Examen incomplet : " + pluriel(plan.ids.length, "question") + " disponible" +
+          (plan.ids.length > 1 ? "s" : "") + " sur " + plan.voulu + " prévues par la pondération officielle.");
+      }
+      if (!plan.ids.length) el.commencer.disabled = true;
+    }
+  }
+
+  function alerte(msg) {
+    el.note.textContent = msg;
+    el.note.classList.add("sr-note--alerte");
+  }
+
+  function filtrerBloc(bloc) {
+    return LISTE.filter(function (q) {
+      return bloc === "tous" || SOUS_TACHES[q.tache].bloc === bloc;
+    });
+  }
+
+  // Examen blanc : quotas par tâche (complet = pondération ; court = prorata des blocs, puis des tâches)
+  function planExamen(format) {
+    var quotas = {}, voulu;
+    if (format === "court") {
+      voulu = META.examen.questions_version_courte;
+      var parBloc = {};
+      META.blocs.forEach(function (b) { parBloc[b.code] = b.questions; });
+      var quotaBlocs = prorata(parBloc, voulu);
+      META.blocs.forEach(function (b) {
+        var poids = {};
+        b.taches.forEach(function (t) { if (t.questions > 0) poids[t.code] = t.questions; });
+        var q = prorata(poids, quotaBlocs[b.code]);
+        for (var k in q) quotas[k] = q[k];
+      });
+    } else {
+      voulu = META.examen.questions;
+      for (var t in TACHES) quotas[t] = TACHES[t].questions;
+    }
+    var ids = [];
+    for (var tc in quotas) {
+      var dispo = melanger(LISTE.filter(function (q) { return SOUS_TACHES[q.tache].tache === tc; }));
+      dispo.slice(0, quotas[tc]).forEach(function (q) { ids.push(q.id); });
+    }
+    return { ids: melanger(ids), voulu: voulu };
+  }
+
+  function nouvelleSerie(mode, ids, details) {
+    serie = {
+      mode: mode,
+      items: ids.map(function (id) {
+        // melanger_choix: false (choix chiffrés) : ordre du fichier, croissant comme à l'examen
+        var ordre = QUESTIONS[id].melanger_choix === false ? [0, 1, 2, 3] : melanger([0, 1, 2, 3]);
+        return { id: id, ordre: ordre, choix: null, valide: false };
+      }),
+      pos: 0,
+      details: details
+    };
+    suivre("quiz_start", { quiz_mode: mode, quiz_bloc: details.bloc, quiz_nombre: ids.length });
+    afficher("serie");
+    afficherQuestion(true);
+  }
+
+  function commencer() {
+    var mode = valeur("sr-mode");
+    if (mode === "entrainement") {
+      var bloc = valeur("sr-bloc");
+      var pool = melanger(filtrerBloc(bloc));
+      var nombre = Math.min(parseInt(valeur("sr-nombre"), 10), pool.length);
+      if (!nombre) return;
+      nouvelleSerie("entrainement", pool.slice(0, nombre).map(function (q) { return q.id; }), { bloc: bloc });
+    } else {
+      var format = valeur("sr-format");
+      var plan = planExamen(format);
+      if (!plan.ids.length) return;
+      nouvelleSerie("examen", plan.ids, { bloc: "tous", format: format, voulu: plan.voulu });
+    }
+  }
+
+  // ================================================ Série
+  function itemCourant() { return serie.items[serie.pos]; }
+
+  function afficherQuestion(focus) {
+    var it = itemCourant();
+    var q = QUESTIONS[it.id];
+    var st = SOUS_TACHES[q.tache];
+    var total = serie.items.length;
+
+    el.compteur.textContent = "Question " + (serie.pos + 1) + " sur " + total;
+    el.contexte.textContent = "Bloc " + st.bloc + ", tâche " + st.tache.split("-")[1] + " : " +
+      TACHES[st.tache].intitule + " (" + q.tache + ")";
+    el.progression.setAttribute("aria-valuemax", total);
+    el.progression.setAttribute("aria-valuenow", serie.pos + 1);
+    el.progression.setAttribute("aria-valuetext", "Question " + (serie.pos + 1) + " sur " + total);
+    el.barre.style.width = ((serie.pos + 1) / total * 100) + "%";
+
+    var badges = '<span class="cvio-badge cvio-badge--pending">Niveau : ' + texte(q.difficulte) + "</span>";
+    if (q.statut === "brouillon") badges += '<span class="cvio-badge">Brouillon</span>';
+    el.badges.innerHTML = badges;
+    el.enonce.textContent = q.enonce;
+
+    var html = "";
+    it.ordre.forEach(function (orig, i) {
+      var id = "sr-rep-" + i;
+      html += '<label class="sr-choix__item" for="' + id + '" data-orig="' + orig + '">' +
+        '<input type="radio" name="sr-reponse" id="' + id + '" value="' + orig + '"' +
+        (it.choix === orig ? " checked" : "") + ">" +
+        '<span class="sr-choix__lettre" aria-hidden="true">' + LETTRES[i] + "</span>" +
+        '<span class="sr-choix__texte"><span class="sr-visuel-masque">' + LETTRES[i] + " : </span>" + texte(q.choix[orig]) + "</span>" +
+        '<span class="sr-choix__etat"></span></label>';
+    });
+    el.liste.innerHTML = html;
+    el.choix.classList.remove("sr-choix--verrouille");
+    el.correction.hidden = true;
+    el.correction.innerHTML = "";
+    el.noteSerie.textContent = "";
+    marquerChoisi();
+
+    var dernier = serie.pos === total - 1;
+    if (serie.mode === "entrainement") {
+      el.precedent.hidden = true;
+      el.terminer.hidden = true;
+      if (it.valide) {
+        corriger(false);
+      } else {
+        el.valider.hidden = false;
+        el.suivant.hidden = true;
+      }
+    } else {
+      el.valider.hidden = true;
+      el.precedent.hidden = serie.pos === 0;
+      el.suivant.hidden = dernier;
+      el.suivantTexte.textContent = "Question suivante";
+      el.terminer.hidden = !dernier;
+    }
+    if (focus) el.enonce.focus({ preventScroll: true });
+  }
+
+  function marquerChoisi() {
+    el.liste.querySelectorAll(".sr-choix__item").forEach(function (l) {
+      l.classList.toggle("est-choisi", l.querySelector("input").checked);
+    });
+  }
+
+  function choisir(orig) {
+    var it = itemCourant();
+    if (serie.mode === "entrainement" && it.valide) return;
+    it.choix = orig;
+    var input = el.liste.querySelector('input[value="' + orig + '"]');
+    if (input) input.checked = true;
+    marquerChoisi();
+    el.noteSerie.textContent = "";
+  }
+
+  function valider() {
+    var it = itemCourant();
+    if (it.choix === null) {
+      el.noteSerie.textContent = "Choisis une réponse avant de valider.";
+      return;
+    }
+    it.valide = true;
+    corriger(true);
+  }
+
+  // Entraînement : états des choix + explication
+  function corriger(focus) {
+    var it = itemCourant();
+    var q = QUESTIONS[it.id];
+    var bon = it.choix === q.reponse;
+    var lettreBonne = LETTRES[it.ordre.indexOf(q.reponse)];
+    var lettreChoix = LETTRES[it.ordre.indexOf(it.choix)];
+
+    el.choix.classList.add("sr-choix--verrouille");
+    el.liste.querySelectorAll(".sr-choix__item").forEach(function (l) {
+      var orig = parseInt(l.getAttribute("data-orig"), 10);
+      var etat = l.querySelector(".sr-choix__etat");
+      l.querySelector("input").disabled = true;
+      if (orig === q.reponse) {
+        l.classList.add("est-correct");
+        etat.innerHTML = '<i class="fas fa-check-circle" aria-hidden="true"></i> Bonne réponse';
+      } else if (orig === it.choix) {
+        l.classList.add("est-incorrect");
+        etat.innerHTML = '<i class="fas fa-times-circle" aria-hidden="true"></i> Ton choix';
+      }
+    });
+
+    var h = bon
+      ? '<p class="sr-verdict-q sr-verdict-q--ok"><i class="fas fa-check-circle" aria-hidden="true"></i> Bonne réponse.</p>'
+      : '<p class="sr-verdict-q sr-verdict-q--ko"><i class="fas fa-times-circle" aria-hidden="true"></i> Mauvaise réponse. La bonne réponse est ' + lettreBonne + ".</p>";
+    h += "<p><strong>Explication :</strong> " + texte(q.explication) + "</p>";
+    if (!bon && q.pourquoi_faux && q.pourquoi_faux[String(it.choix)]) {
+      h += "<p><strong>Pourquoi " + lettreChoix + " est faux :</strong> " + texte(q.pourquoi_faux[String(it.choix)]) + "</p>";
+    }
+    if (q.astuce) {
+      h += '<p class="sr-astuce"><i class="fas fa-lightbulb" aria-hidden="true"></i> <strong>Astuce :</strong> ' + texte(q.astuce) + "</p>";
+    }
+    if (q.source) h += '<p class="sr-source">Source : ' + texte(q.source) + "</p>";
+    el.correction.innerHTML = h;
+    el.correction.className = "sr-correction " + (bon ? "sr-correction--ok" : "sr-correction--ko");
+    el.correction.hidden = false;
+
+    var dernier = serie.pos === serie.items.length - 1;
+    el.valider.hidden = true;
+    el.suivant.hidden = false;
+    el.suivantTexte.textContent = dernier ? "Voir mes résultats" : "Question suivante";
+    if (focus) el.correction.focus({ preventScroll: false });
+  }
+
+  function suivant() {
+    if (serie.pos < serie.items.length - 1) {
+      serie.pos += 1;
+      afficherQuestion(true);
+      window.scrollTo(0, app.getBoundingClientRect().top + window.pageYOffset - 100);
+    } else {
+      terminer();
+    }
+  }
+
+  function precedent() {
+    if (serie.pos > 0) {
+      serie.pos -= 1;
+      afficherQuestion(true);
+    }
+  }
+
+  function terminer() {
+    if (serie.mode === "examen") {
+      var vides = serie.items.filter(function (it) { return it.choix === null; }).length;
+      if (vides && !window.confirm("Il reste " + pluriel(vides, "question") + " sans réponse. Terminer l'examen quand même ?")) return;
+    }
+    afficherResultats();
+  }
+
+  function abandonner() {
+    if (!window.confirm("Abandonner cette série ? Tes réponses ne seront pas comptées.")) return;
+    serie = null;
+    afficher("accueil");
+    majAccueil();
+  }
+
+  function signaler(e) {
+    e.preventDefault();
+    if (!serie) return;
+    var id = itemCourant().id;
+    suivre("question_report", { quiz_question: id });
+    var sujet = "Sceau rouge : erreur dans la question " + id;
+    var corps = "Question " + id + "\n\nDécris l'erreur que tu as repérée :\n\n";
+    window.location.href = "mailto:" + (D.contact || "") + "?subject=" + encodeURIComponent(sujet) +
+      "&body=" + encodeURIComponent(corps);
+  }
+
+  // ================================================ Résultats
+  function afficherResultats() {
+    var total = serie.items.length, bonnes = 0, parBloc = {}, ratees = [];
+    serie.items.forEach(function (it) {
+      var q = QUESTIONS[it.id];
+      var b = SOUS_TACHES[q.tache].bloc;
+      parBloc[b] = parBloc[b] || { n: 0, ok: 0 };
+      parBloc[b].n += 1;
+      if (it.choix === q.reponse) { bonnes += 1; parBloc[b].ok += 1; } else ratees.push(it);
+    });
+    var pct = Math.round(bonnes / total * 100);
+
+    el.score.textContent = bonnes + " / " + total + " (" + pct + " %)";
+    var reussi = pct >= NOTE;
+    el.verdict.className = "sr-score__verdict " + (reussi ? "sr-score__verdict--ok" : "sr-score__verdict--ko");
+    el.verdict.innerHTML = reussi
+      ? '<i class="fas fa-check-circle" aria-hidden="true"></i> Au-dessus du seuil de réussite de ' + NOTE + " %."
+      : '<i class="fas fa-times-circle" aria-hidden="true"></i> Sous le seuil de réussite de ' + NOTE + " % : revois les questions ratées.";
+    el.noteResultats.textContent = serie.mode === "examen" && serie.details.voulu > total
+      ? "Examen incomplet : score calculé sur " + pluriel(total, "question") + " au lieu de " + serie.details.voulu + "."
+      : "";
+
+    var lignes = "";
+    META.blocs.forEach(function (b) {
+      var r = parBloc[b.code];
+      if (!r) return;
+      lignes += '<tr><th scope="row">Bloc ' + b.code + " : " + texte(b.intitule) + "</th><td>" + r.ok + " / " + r.n +
+        "</td><td>" + Math.round(r.ok / r.n * 100) + " %</td></tr>";
+    });
+    el.parBloc.innerHTML = lignes;
+
+    var h = "";
+    if (ratees.length) {
+      h += "<h3>" + (ratees.length > 1 ? "Les " + ratees.length + " questions à revoir" : "La question à revoir") + "</h3>";
+      ratees.forEach(function (it) {
+        var q = QUESTIONS[it.id];
+        var lb = LETTRES[it.ordre.indexOf(q.reponse)];
+        h += '<div class="sr-ratee"><p class="sr-ratee__enonce">' + texte(q.enonce) + "</p>";
+        if (it.choix === null) {
+          h += '<p class="sr-ratee__ko"><i class="fas fa-times-circle" aria-hidden="true"></i> Sans réponse.</p>';
+        } else {
+          h += '<p class="sr-ratee__ko"><i class="fas fa-times-circle" aria-hidden="true"></i> Ton choix (' +
+            LETTRES[it.ordre.indexOf(it.choix)] + ") : " + texte(q.choix[it.choix]) + "</p>";
+        }
+        h += '<p class="sr-ratee__ok"><i class="fas fa-check-circle" aria-hidden="true"></i> Bonne réponse (' + lb + ") : " +
+          texte(q.choix[q.reponse]) + "</p>";
+        h += "<p><strong>Explication :</strong> " + texte(q.explication) + "</p></div>";
+      });
+    } else {
+      h += "<p>Aucune erreur sur cette série. Bravo.</p>";
+    }
+    el.ratees.innerHTML = h;
+    el.refaire.hidden = !ratees.length;
+    el.refaire.onclick = function () {
+      nouvelleSerie("entrainement", melanger(ratees.map(function (it) { return it.id; })), { bloc: "ratees" });
+    };
+
+    suivre("quiz_complete", { quiz_mode: serie.mode, quiz_score: pct, quiz_nombre: total });
+    afficher("resultats");
+    el.titreResultats.focus({ preventScroll: true });
+  }
+
+  // ================================================ Événements
+  app.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.name === "sr-reponse") choisir(parseInt(t.value, 10));
+    else if (t.name && t.name.indexOf("sr-") === 0) majAccueil();
+  });
+  el.commencer.addEventListener("click", commencer);
+  el.valider.addEventListener("click", valider);
+  el.suivant.addEventListener("click", suivant);
+  el.precedent.addEventListener("click", precedent);
+  el.terminer.addEventListener("click", terminer);
+  el.abandonner.addEventListener("click", abandonner);
+  el.signaler.addEventListener("click", signaler);
+  el.nouvelle.addEventListener("click", function () {
+    serie = null;
+    afficher("accueil");
+    majAccueil();
+  });
+
+  // Clavier : 1 à 4 ou A à D pour choisir, Entrée sur un choix pour valider ou passer à la suite
+  document.addEventListener("keydown", function (e) {
+    if (!serie || vues.serie.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+    var cible = e.target;
+    if (cible && (cible.tagName === "TEXTAREA" || (cible.tagName === "INPUT" && cible.type === "text"))) return;
+    var k = e.key ? e.key.toLowerCase() : "";
+    var i = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : "abcd".indexOf(k);
+    if (k.length === 1 && i >= 0) {
+      var it = itemCourant();
+      if (serie.mode === "entrainement" && it.valide) return;
+      e.preventDefault();
+      choisir(it.ordre[i]);
+      var input = el.liste.querySelector('input[value="' + it.ordre[i] + '"]');
+      if (input) input.focus();
+    } else if (k === "enter" && cible && cible.name === "sr-reponse") {
+      e.preventDefault();
+      if (!el.valider.hidden) valider();
+      else if (!el.suivant.hidden) suivant();
+      else if (!el.terminer.hidden) terminer();
+    }
+  });
+
+  majAccueil();
+})();

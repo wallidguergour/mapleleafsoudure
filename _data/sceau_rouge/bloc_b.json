@@ -1,0 +1,124 @@
+[
+  {
+    "id": "B7-001",
+    "tache": "B-7.02",
+    "niveau": 3,
+    "difficulte": "moyen",
+    "statut": "brouillon",
+    "melanger_choix": false,
+    "enonce": "Tu roules une virole dans une tôle de 3/8 po (9,5 mm). Son diamètre extérieur doit être de 24 po (609,6 mm). Quelle longueur de développé traces-tu, sans jeu de soudure ?",
+    "choix": [
+      "6 pi 1 1/16 po (1 855 mm)",
+      "6 pi 2 1/4 po (1 885 mm)",
+      "6 pi 3 3/8 po (1 915 mm)",
+      "6 pi 4 9/16 po (1 945 mm)"
+    ],
+    "reponse": 1,
+    "explication": "Le développé se calcule sur l'axe neutre, au milieu de l'épaisseur. Étape 1 : diamètre moyen = 24 − 3/8 = 23 5/8 po (609,6 − 9,5 = 600,1 mm). Étape 2 : 23,625 × π = 74,22 po, soit 6 pi 2 1/4 po au 1/16 près (600,1 × π ≈ 1 885 mm).",
+    "pourquoi_faux": {
+      "0": "C'est le développé du diamètre intérieur (24 − 2 × 3/8 = 23 1/4 po). Une fois roulée, la virole serait trop petite.",
+      "2": "C'est le développé du diamètre extérieur (24 × π). Une fois roulée, la virole serait trop grande d'une épaisseur de tôle sur le diamètre.",
+      "3": "L'épaisseur a été ajoutée au diamètre extérieur au lieu d'être retirée."
+    },
+    "astuce": "Diamètre moyen = diamètre extérieur − épaisseur = diamètre intérieur + épaisseur.",
+    "source": "Calcul du développé sur le diamètre moyen (axe neutre), méthode courante en chaudronnerie.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B7-002",
+    "tache": "B-7.02",
+    "niveau": 1,
+    "difficulte": "facile",
+    "statut": "brouillon",
+    "enonce": "Comment vérifies-tu qu'un grand rectangle tracé sur une tôle est d'équerre ?",
+    "choix": [
+      "Tu compares ses deux diagonales.",
+      "Tu compares ses côtés opposés.",
+      "Tu contrôles un angle à l'équerre combinée.",
+      "Tu mesures son périmètre."
+    ],
+    "reponse": 0,
+    "explication": "Un rectangle a deux diagonales égales. Si elles diffèrent, le tracé est en parallélogramme : il n'est pas d'équerre.",
+    "pourquoi_faux": {
+      "1": "Un parallélogramme a aussi ses côtés opposés égaux : ce contrôle ne détecte pas un défaut d'équerrage.",
+      "2": "Sur un grand tracé, une petite équerre ne contrôle qu'un coin, et un léger écart d'angle passe inaperçu.",
+      "3": "Un rectangle déformé en parallélogramme garde exactement le même périmètre."
+    },
+    "astuce": "Pour tracer un angle droit sans équerre, utilise le triangle 3-4-5 (ou un multiple, comme 600, 800 et 1 000 mm).",
+    "source": "Géométrie du rectangle ; contrôle de l'équerrage par les diagonales.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B7-003",
+    "tache": "B-7.01",
+    "niveau": 2,
+    "difficulte": "facile",
+    "statut": "brouillon",
+    "enonce": "Tu dois percer le même motif de six trous dans 40 goussets identiques. Quelle méthode choisis-tu ?",
+    "choix": [
+      "Tracer et pointer chaque gousset d'après le dessin.",
+      "Tracer chaque gousset en copiant le gousset précédent.",
+      "Percer d'un coup la pile des 40 goussets serrés.",
+      "Fabriquer un gabarit vérifié, puis l'utiliser sur chaque gousset."
+    ],
+    "reponse": 3,
+    "explication": "Un gabarit vérifié une fois sur le dessin reproduit exactement les mêmes positions sur toutes les pièces, calé sur les mêmes bords de référence. C'est plus rapide et plus régulier.",
+    "pourquoi_faux": {
+      "0": "C'est juste, mais très long sur 40 pièces, et chaque traçage ajoute un risque d'erreur.",
+      "1": "Chaque copie reprend les écarts de la pièce précédente : les erreurs s'additionnent.",
+      "2": "Sur une pile aussi épaisse, le foret dévie et les pièces glissent : les trous du bas ne sont plus à la cote."
+    },
+    "astuce": "Marque sur le gabarit le numéro de pièce et ses bords de référence, et garde-le pour la prochaine série.",
+    "source": "Expérience terrain.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B7-004",
+    "tache": "B-7.02",
+    "niveau": 2,
+    "difficulte": "moyen",
+    "statut": "brouillon",
+    "enonce": "Les cinq trous d'une platine sont cotés en chaîne, de trou en trou. Comment reportes-tu ces positions pour limiter les erreurs ?",
+    "choix": [
+      "De trou en trou, au compas à pointes sèches.",
+      "Depuis le bord de tôle le plus proche de chaque trou.",
+      "En cotes cumulées, depuis une seule ligne de référence.",
+      "En arrondissant chaque cote au millimètre inférieur."
+    ],
+    "reponse": 2,
+    "explication": "En cotes chaînées, une erreur sur un trou se reporte sur tous les suivants. En additionnant les cotes pour tout mesurer depuis la même référence, chaque position devient indépendante.",
+    "pourquoi_faux": {
+      "0": "Chaque report reprend l'erreur du trou précédent : sur cinq trous, les écarts s'additionnent.",
+      "1": "Tu changes de référence à chaque trou, et un bord de tôle découpée n'est pas forcément droit ni d'équerre.",
+      "3": "Arrondir toujours dans le même sens décale chaque trou, et ces décalages s'additionnent."
+    },
+    "astuce": "Écris les cotes cumulées sur ton plan avant de tracer.",
+    "source": "Expérience terrain ; cotation à partir d'une référence unique.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "B7-005",
+    "tache": "B-7.02",
+    "niveau": 3,
+    "difficulte": "moyen",
+    "statut": "brouillon",
+    "melanger_choix": false,
+    "enonce": "Deux plaques identiques sont soudées bout à bout avec un écartement de 1/8 po (3,2 mm). L'ensemble doit mesurer 7 pi 6 1/2 po (2 298,7 mm). Quelle longueur coupes-tu pour chaque plaque ?",
+    "choix": [
+      "3 pi 9 3/16 po (1 148 mm)",
+      "3 pi 9 1/4 po (1 149 mm)",
+      "3 pi 9 5/16 po (1 151 mm)",
+      "3 pi 9 13/16 po (1 164 mm)"
+    ],
+    "reponse": 0,
+    "explication": "Étape 1 : convertis tout en pouces, 7 pi 6 1/2 po = 90,5 po. Étape 2 : retire l'écartement, puis divise par deux : (90,5 − 0,125) ÷ 2 = 45,1875 po, soit 3 pi 9 3/16 po. En métrique : (2 298,7 − 3,2) ÷ 2 ≈ 1 148 mm.",
+    "pourquoi_faux": {
+      "1": "L'écartement a été oublié : 90,5 ÷ 2 = 45,25 po. L'ensemble soudé serait trop long de 1/8 po.",
+      "2": "L'écartement a été ajouté au lieu d'être retiré : l'ensemble serait trop long de 1/4 po.",
+      "3": "6 1/2 po a été lu comme 0,65 pi. Or 6,5 po ÷ 12 ≈ 0,54 pi : il faut convertir en pouces d'abord."
+    },
+    "astuce": "Pour les cotes en pieds et pouces, passe tout en pouces avant de calculer, puis reviens en pieds et pouces à la fin.",
+    "source": "Calcul de débit ; 1 po = 25,4 mm exactement (pouce international).",
+    "maj": "2026-10-25"
+  }
+]
