@@ -29,6 +29,8 @@
 /outils/                        Cartes des outils (_data/outils.yml)
 /outils/<nom-outil>/            Page de présentation de chaque outil (ex. /outils/harword/)
 /outils/generateur-portfolio/   Générateur (ancienne adresse /generateur_portfolio_web.html redirigée)
+/sceau-rouge/                   Pilier SEO de l'examen Sceau rouge soudeur (exception : hors /outils/)
+/sceau-rouge/entrainement/      Outil d'entraînement Sceau rouge (carte dans _data/outils.yml)
 /blog/                          Tous les articles, regroupés par pilier
 /a-propos/                      Parcours (jamais de nom)
 /offres/                        Analyses d'offres, noindex
@@ -55,6 +57,7 @@
 
 - mapleleafsoudure.com porte le contenu, le référencement et la présentation commerciale des outils.
 - Chaque outil a une page de présentation `/outils/<nom>/` et une carte dans `_data/outils.yml`.
+- Exception : l'outil Sceau rouge vit sur `/sceau-rouge/` (pilier) et `/sceau-rouge/entrainement/` (outil), pour coller à la requête « sceau rouge ». Sa carte dans `_data/outils.yml` renvoie vers `/sceau-rouge/entrainement/`.
 - Les applications tournent sur des sous-domaines séparés construits avec Lovable (ex. harword.mapleleafsoudure.com), hors de ce dépôt.
 - Ne créer aucun lien vers un sous-domaine ou une URL qui n'existe pas encore : laisser le champ vide (`lien_externe`, `depot_github`, `documentation`), le gabarit n'affiche alors rien.
 - Harword : open source sur GitHub (installation en autonomie) et installation sur site sur devis (bouton vers Calendly).
@@ -130,3 +133,16 @@ Liste de référence : `E:\01_MAPLE_LEAF_SOUDURE\Articles\Videos\liste-videos.md
 7. Arrêt : URL locale de relecture, points « à vérifier », description YouTube mise à jour de chaque vidéo, enregistrée dans `<dossier de la vidéo>\description-youtube.txt` (hors dépôt, à remettre à jour si l'article est corrigé), et 2 titres alternatifs pour un test A/B YouTube de la vidéo principale, en plus du titre actuel, enregistrés dans `<dossier de la vidéo principale>\titres-ab.txt` (hors dépôt) : chacun reprend une requête réelle de la recherche SEO, reste fidèle à la vidéo, fait moins de 70 caractères et ne contient aucune promesse absente de la vidéo. Push seulement après accord.
 
 `_outils/glossaire-local.txt` contient des noms sensibles (clients, personnes) : il n'est jamais versionné.
+
+Le projet d’outil Sceau rouge est décrit dans _specs/sceau-rouge.md.
+
+## Outil Sceau rouge
+
+- Spécification : `_specs/sceau-rouge.md` (dossier ignoré par Jekyll, jamais publié).
+- Données : `_data/sceau_rouge/meta.json` (blocs, tâches, sous-tâches, pondération officielle) et `bloc_a.json` à `bloc_d.json` (questions).
+- Statuts : `brouillon` (rédigé par Claude), `valide` (relu et approuvé par l'éditeur), `retire` (masqué, id réservé). Claude ne passe jamais une question à `valide`. En production, seules les questions `valide` sont publiées ; les brouillons ne s'affichent qu'en local (`jekyll serve`).
+- Un `id` publié ne change jamais : la progression des visiteurs en dépend.
+- Questions 100 % originales : aucune reprise, traduction ou reformulation proche de banques existantes ni des documents officiels.
+- Styles : `css/quiz.css`, sur les variables de `css/custom.css` ; seules couleurs ajoutées : un vert et un rouge discrets pour les états de réponse, toujours doublés d'une icône Font Awesome et d'un libellé écrit.
+- Progression : `localStorage`, clé unique `mls-sceau-rouge-v1`, lectures et écritures dans des `try/catch`.
+- Vérification : `py -3.12 _outils/verifier-sceau-rouge.py` (code de sortie 1 en cas de problème).
