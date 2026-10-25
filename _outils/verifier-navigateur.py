@@ -325,19 +325,34 @@ def main():
                 pg.click("#sr-commencer")
                 pg.wait_for_timeout(300)
                 total = int(pg.locator("#sr-compteur").inner_text().split()[-1])
-                enonces_annotes, inegaux = 0, []
+                # Réglage TERMES_PRESENTATION de js/quiz.js : « tout-ou-rien » ou « ligne »
+                presentation = pg.get_attribute("#sr-app", "data-termes-presentation")
+                enonces_annotes, inegaux, lignes, annotes_ligne = 0, [], 0, 0
                 for _ in range(total):
                     if pg.locator("#sr-enonce .sr-terme").count():
                         enonces_annotes += 1
                     n = pg.eval_on_selector_all(".sr-choix__item", "els => els.filter(e => e.querySelector('.sr-terme')).length")
                     if n not in (0, 4):
                         inegaux.append(pg.locator("#sr-enonce").inner_text()[:40])
+                    if pg.locator("#sr-termes-ligne").is_visible():
+                        lignes += 1
+                    annotes_ligne += n
                     repondre(pg, juste=True)
                     pg.click("#sr-valider")
                     pg.click("#sr-suivant")
                     pg.wait_for_timeout(100)
-                if not enonces_annotes:
-                    problemes.append("termes de chantier : aucun énoncé annoté en entraînement")
+                if presentation == "ligne":
+                    if not lignes:
+                        problemes.append("termes de chantier (ligne) : aucune ligne « Termes de chantier » affichée")
+                    if enonces_annotes or annotes_ligne:
+                        problemes.append("termes de chantier (ligne) : parenthèses dans un énoncé ou un choix")
+                    resume = f"{lignes} lignes « Termes de chantier » sur {total} questions"
+                else:
+                    if lignes:
+                        problemes.append("termes de chantier (tout-ou-rien) : ligne de termes affichée")
+                    if not enonces_annotes:
+                        problemes.append("termes de chantier : aucun énoncé annoté en entraînement")
+                    resume = f"{enonces_annotes} énoncés annotés sur {total}, choix en tout ou rien"
                 if inegaux:
                     problemes.append(f"termes de chantier : choix annotés de façon inégale ({inegaux[0]}...)")
                 # Interrupteur désactivé en entraînement, mémorisé après rechargement
@@ -350,17 +365,17 @@ def main():
                 pg.wait_for_timeout(1500)
                 pg.click("#sr-reprendre")
                 pg.wait_for_timeout(300)
-                if pg.locator("#sr-termes").is_checked() or pg.locator("#sr-enonce .sr-terme").count():
+                if pg.locator("#sr-termes").is_checked() or pg.locator("#sr-enonce .sr-terme").count() or pg.locator("#sr-termes-ligne").is_visible():
                     problemes.append("termes de chantier : interrupteur non mémorisé en entraînement")
                 # Examen blanc : désactivé par défaut
                 pg.click("#sr-abandonner")
                 pg.locator("label.sr-carte", has_text="Examen blanc").click()
                 pg.click("#sr-commencer")
                 pg.wait_for_timeout(300)
-                if pg.locator("#sr-termes").is_checked() or pg.locator(".sr-terme").count():
+                if pg.locator("#sr-termes").is_checked() or pg.locator(".sr-terme").count() or pg.locator("#sr-termes-ligne").is_visible():
                     problemes.append("termes de chantier : annotation active par défaut en examen blanc")
                 else:
-                    print(f"Termes de chantier : {enonces_annotes} énoncés annotés sur {total}, choix en tout ou rien, "
+                    print(f"Termes de chantier ({presentation}) : {resume}, "
                           "interrupteur mémorisé, désactivé par défaut en examen blanc")
             if erreurs:
                 problemes.append(f"termes de chantier : erreur JavaScript ({erreurs[0]})")

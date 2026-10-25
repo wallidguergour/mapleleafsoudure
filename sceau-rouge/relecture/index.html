@@ -104,13 +104,14 @@ llms: false
       <div class="mls-table-wrap">
         <table class="sr-table">
           <thead>
-            <tr><th scope="col">Terme officiel</th><th scope="col">Chantier</th><th scope="col">Formes reconnues</th><th scope="col">Définition</th><th scope="col">Statut</th></tr>
+            <tr><th scope="col">Terme officiel</th><th scope="col">Chantier (Québec)</th><th scope="col">France</th><th scope="col">Formes reconnues</th><th scope="col">Définition</th><th scope="col">Statut</th></tr>
           </thead>
           <tbody>
             {%- for t in site.data.lexique %}
             <tr id="terme-{{ t.id }}">
               <th scope="row">{{ t.officiel }}</th>
               <td>{{ t.chantier }}</td>
+              <td>{% if t.france != "" %}{{ t.france }}{% else %}<em>à compléter</em>{% endif %}{% if t.a_confirmer %}<br><span class="sr-relecture-source">à confirmer</span>{% endif %}</td>
               <td>{{ t.formes | join: ", " }}</td>
               <td>{{ t.definition }}<br><span class="sr-relecture-source">Ancre : #{{ t.id }} ; source : {{ t.source }}</span></td>
               <td><span class="cvio-badge{% unless t.statut == 'valide' %} cvio-badge--pending{% endunless %}">{{ t.statut }}</span></td>

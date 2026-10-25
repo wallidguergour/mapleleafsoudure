@@ -735,6 +735,15 @@
   outline-offset: 2px;
 }
 
+.sr-termes-ligne {
+  margin: -8px 0 18px;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--teal-dim);
+  color: var(--text-dark);
+}
+
 .sr-terme__chantier {
   font-style: italic;
   color: var(--teal);

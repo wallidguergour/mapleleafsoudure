@@ -7,6 +7,8 @@
       "chanfreins"
     ],
     "chantier": "bevel",
+    "france": "chanfrein",
+    "a_confirmer": true,
     "definition": "Bord de pièce taillé en biais pour former un joint sur chanfrein et permettre une pénétration complète.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -20,6 +22,8 @@
       "talons"
     ],
     "chantier": "land",
+    "france": "talon",
+    "a_confirmer": true,
     "definition": "Partie non chanfreinée au bas d'un chanfrein, qui soutient la passe de fond.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -33,6 +37,8 @@
       "écartement"
     ],
     "chantier": "gap",
+    "france": "écartement",
+    "a_confirmer": true,
     "definition": "Espace laissé entre les pièces à la racine du joint avant le soudage.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -46,6 +52,8 @@
       "cales d'écartement"
     ],
     "chantier": "spacer",
+    "france": "",
+    "a_confirmer": true,
     "definition": "Pièce ou tige placée entre les bords pour maintenir l'écartement à la racine pendant le pointage.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -59,6 +67,8 @@
       "points de soudure"
     ],
     "chantier": "tack",
+    "france": "point de soudure",
+    "a_confirmer": true,
     "definition": "Courte soudure provisoire qui maintient les pièces en position avant le soudage.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -71,6 +81,8 @@
       "pointage"
     ],
     "chantier": "tack",
+    "france": "pointage",
+    "a_confirmer": true,
     "definition": "Action de poser des points de soudure pour maintenir un assemblage.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -83,6 +95,8 @@
       "calamine"
     ],
     "chantier": "mill scale",
+    "france": "calamine",
+    "a_confirmer": true,
     "definition": "Couche d'oxyde formée à la surface de l'acier pendant le laminage à chaud.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -96,6 +110,8 @@
       "joints bout à bout"
     ],
     "chantier": "butt joint",
+    "france": "assemblage bout à bout",
+    "a_confirmer": true,
     "definition": "Joint de deux pièces placées dans le même plan, bord contre bord.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -109,6 +125,8 @@
       "joints à recouvrement"
     ],
     "chantier": "lap joint",
+    "france": "assemblage à clin",
+    "a_confirmer": true,
     "definition": "Joint de deux pièces qui se chevauchent.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -122,19 +140,23 @@
       "joints en T"
     ],
     "chantier": "tee",
+    "france": "assemblage en T",
+    "a_confirmer": true,
     "definition": "Joint d'une pièce posée perpendiculairement sur une autre, en forme de T.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
     "maj": "2026-10-25"
   },
   {
-    "id": "bride",
-    "officiel": "bride",
+    "id": "serre-joint",
+    "officiel": "serre-joint",
     "formes": [
-      "bride",
-      "brides"
+      "serre-joint",
+      "serre-joints"
     ],
     "chantier": "clamp",
+    "france": "serre-joint",
+    "a_confirmer": true,
     "definition": "Outil de serrage qui maintient les pièces en position pendant l'assemblage et le soudage.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -148,6 +170,8 @@
       "montages de soudage"
     ],
     "chantier": "jig",
+    "france": "gabarit de soudage",
+    "a_confirmer": true,
     "definition": "Dispositif qui positionne et maintient les pièces de façon identique d'une pièce à l'autre.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -161,6 +185,8 @@
       "gabarits"
     ],
     "chantier": "template",
+    "france": "gabarit",
+    "a_confirmer": true,
     "definition": "Modèle qui sert à reporter des formes, des coupes ou des perçages sur plusieurs pièces.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -174,6 +200,8 @@
       "pattes"
     ],
     "chantier": "dog",
+    "france": "",
+    "a_confirmer": true,
     "definition": "Petite pièce pointée provisoirement, qui sert d'appui pour aligner les pièces avec un coin.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -187,6 +215,8 @@
       "marteaux à piquer"
     ],
     "chantier": "chipping hammer",
+    "france": "marteau à piquer",
+    "a_confirmer": true,
     "definition": "Marteau qui sert à enlever le laitier des cordons de soudure.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -200,6 +230,8 @@
       "passes de fond"
     ],
     "chantier": "root pass",
+    "france": "passe de racine",
+    "a_confirmer": true,
     "definition": "Première passe déposée à la racine d'un joint.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -213,6 +245,8 @@
       "cordons de finition"
     ],
     "chantier": "cap",
+    "france": "passe de finition",
+    "a_confirmer": true,
     "definition": "Dernière passe, visible en surface, qui termine la soudure.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -226,6 +260,8 @@
       "cordons"
     ],
     "chantier": "bead",
+    "france": "cordon",
+    "a_confirmer": true,
     "definition": "Dépôt de métal fondu laissé par une passe de soudage.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
@@ -239,7 +275,161 @@
       "équerres combinées"
     ],
     "chantier": "combination square",
+    "france": "équerre combinée",
+    "a_confirmer": true,
     "definition": "Équerre réglable à règle coulissante, qui sert à tracer et à vérifier les angles droits et à 45°.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "meuleuse",
+    "officiel": "meuleuse",
+    "formes": [
+      "meuleuse d'angle",
+      "meuleuses d'angle",
+      "meuleuse",
+      "meuleuses"
+    ],
+    "chantier": "grinder",
+    "france": "disqueuse",
+    "a_confirmer": true,
+    "definition": "Outil électrique portatif à disque rotatif, qui sert à meuler, à tronçonner et à brosser.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "laitier",
+    "officiel": "laitier",
+    "formes": [
+      "laitier"
+    ],
+    "chantier": "slag",
+    "france": "laitier",
+    "a_confirmer": true,
+    "definition": "Couche non métallique qui recouvre le cordon, formée par l'enrobage ou le flux, et qu'on enlève après le soudage.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "caniveau",
+    "officiel": "caniveau",
+    "formes": [
+      "caniveau",
+      "caniveaux"
+    ],
+    "chantier": "undercut",
+    "france": "caniveau",
+    "a_confirmer": true,
+    "definition": "Creux le long du bord du cordon, dans le métal de base, qui n'a pas été rempli par le métal d'apport.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "depassement-fil",
+    "officiel": "dépassement du fil",
+    "formes": [
+      "dépassement du fil"
+    ],
+    "chantier": "stick-out",
+    "france": "",
+    "a_confirmer": true,
+    "definition": "Longueur de fil entre l'extrémité du tube-contact et l'arc, en soudage avec fil continu.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "assembleur",
+    "officiel": "assembleur",
+    "formes": [
+      "assembleur",
+      "assembleurs",
+      "assembleuse",
+      "assembleuses"
+    ],
+    "chantier": "fitter",
+    "france": "",
+    "a_confirmer": true,
+    "definition": "Personne qui prépare, ajuste et pointe les pièces d'après le dessin avant le soudage.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "fil-fourre",
+    "officiel": "fil fourré",
+    "formes": [
+      "fil fourré",
+      "fils fourrés"
+    ],
+    "chantier": "flux core",
+    "france": "fil fourré",
+    "a_confirmer": true,
+    "definition": "Fil tubulaire rempli de flux, utilisé en soudage FCAW, avec ou sans gaz de protection.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "bobine",
+    "officiel": "bobine",
+    "formes": [
+      "bobine",
+      "bobines"
+    ],
+    "chantier": "spool",
+    "france": "bobine",
+    "a_confirmer": true,
+    "definition": "Bobine de fil d'apport montée sur le dévidoir.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "bride",
+    "officiel": "bride",
+    "formes": [
+      "bride",
+      "brides"
+    ],
+    "chantier": "flange",
+    "france": "bride",
+    "a_confirmer": true,
+    "definition": "Collerette plate fixée en bout de tuyau, qui permet de l'assembler à une autre par boulonnage.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "poutre",
+    "officiel": "poutre",
+    "formes": [
+      "poutre",
+      "poutres"
+    ],
+    "chantier": "beam",
+    "france": "poutrelle",
+    "a_confirmer": true,
+    "definition": "Profilé d'acier de charpente, en I ou en H, qui supporte des charges sur sa longueur.",
+    "statut": "brouillon",
+    "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
+    "maj": "2026-10-25"
+  },
+  {
+    "id": "plaque",
+    "officiel": "plaque",
+    "formes": [
+      "plaque",
+      "plaques"
+    ],
+    "chantier": "plate",
+    "france": "tôle",
+    "a_confirmer": true,
+    "definition": "Produit plat en acier, plus épais qu'une tôle mince.",
     "statut": "brouillon",
     "source": "Usage de chantier au Québec ; à confirmer par l'éditeur.",
     "maj": "2026-10-25"

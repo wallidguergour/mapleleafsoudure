@@ -190,6 +190,9 @@ Termes de chantier (lexique) :
   - Première occurrence de chaque terme seulement, dans chaque champ (énoncé, chaque choix, explication, pourquoi_faux, astuce).
   - Interrupteur mémorisé par mode (entraînement, examen blanc), dans `preferences.termes` de la clé unique.
   - Choix : tout ou rien par question. Les choix ne sont annotés que si les quatre contiennent un terme du lexique ; sinon aucun ne l'est. Des parenthèses sur certains choix seulement pourraient désigner la bonne réponse. Le script de vérification liste les questions concernées.
+  - Variante à tester (réglage `TERMES_PRESENTATION` en tête de `js/quiz.js`) : `"tout-ou-rien"` (par défaut) ou `"ligne"`. En `"ligne"`, l'énoncé et les choix restent sans parenthèses, et une ligne « Termes de chantier : X = Y, Z = W » sous l'énoncé regroupe, par ordre alphabétique, les termes trouvés dans l'énoncé et les quatre choix, sans les rattacher à un choix. Dans les deux cas, les explications gardent les parenthèses. L'éditeur choisira après essai.
+  - Champs ajoutés : `france` (terme employé en France, vide en cas de doute) et `a_confirmer` (booléen). Aucun terme ne passe en `valide` avant la relecture complète du lexique par l'éditeur.
+  - « bride » garde son sens officiel (flange, tuyauterie) ; l'outil de serrage est « serre-joint » (clamp).
 
 ## 9. Page pilier SEO
 

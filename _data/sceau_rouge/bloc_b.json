@@ -252,7 +252,7 @@
     "choix": [
       "Souder tous les cordons d'un côté avant de passer à l'autre.",
       "Grossir les cordons pour rigidifier l'assemblage.",
-      "Retirer les brides dès les premiers points de soudure.",
+      "Retirer les serre-joints dès les premiers points de soudure.",
       "Brider les pièces et alterner les cordons de part et d'autre."
     ],
     "reponse": 3,
@@ -260,7 +260,7 @@
     "pourquoi_faux": {
       "0": "Tout le retrait se fait du même côté : l'assemblage tire et se déforme vers ce côté.",
       "1": "Un cordon plus gros apporte plus de chaleur et plus de métal, donc plus de retrait et plus de déformation.",
-      "2": "Sans brides, rien ne retient les pièces pendant le refroidissement des cordons."
+      "2": "Sans serre-joints, rien ne retient les pièces pendant le refroidissement des cordons."
     },
     "astuce": "Soude juste ce que demande le dessin : un cordon surdimensionné déforme plus et coûte plus cher.",
     "source": "Principes de contrôle de la déformation en soudage ; expérience terrain.",

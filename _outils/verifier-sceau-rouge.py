@@ -28,6 +28,7 @@ bloc_a.json à bloc_d.json (liste de questions, format de _specs/sceau-rouge.md,
 
 _data/lexique.json (termes de chantier affichés entre parenthèses dans le quiz) :
   - champs, id en minuscules (ancre de /lexique-soudure/), statut, date, formes non vides ;
+  - « france » (terme employé en France, vide en cas de doute) et « a_confirmer » (booléen) ;
   - une forme n'appartient qu'à un seul terme ; nombre de questions qui emploient chaque terme.
 """
 
@@ -378,7 +379,7 @@ def rapport_questions(toutes, taches):
 
 
 # ---------------------------------------------------------------- lexique
-CHAMPS_LEXIQUE = ["id", "officiel", "formes", "chantier", "definition", "statut", "source", "maj"]
+CHAMPS_LEXIQUE = ["id", "officiel", "formes", "chantier", "france", "a_confirmer", "definition", "statut", "source", "maj"]
 
 
 def verifier_lexique(fichier, questions):
@@ -415,6 +416,12 @@ def verifier_lexique(fichier, questions):
         for c in ("officiel", "chantier", "definition", "source"):
             if not str(e.get(c, "")).strip():
                 erreur(f"{ref} : « {c} » vide")
+        if not isinstance(e.get("france", ""), str):
+            erreur(f"{ref} : « france » doit être un texte (vide en cas de doute)")
+        if not isinstance(e.get("a_confirmer"), bool):
+            erreur(f"{ref} : « a_confirmer » doit valoir true ou false")
+        elif e.get("a_confirmer") and e.get("statut") == "valide":
+            avert(f"{ref} : terme validé mais encore « a_confirmer »")
         if e.get("statut") not in STATUTS:
             erreur(f"{ref} : statut « {e.get('statut')} » invalide")
         try:
@@ -439,7 +446,9 @@ def verifier_lexique(fichier, questions):
                                      str(q.get("astuce", "")), *map(str, (q.get("pourquoi_faux") or {}).values())])
               for q in actives}
     par_statut = ", ".join(f"{s} {sum(isinstance(e, dict) and e.get('statut') == s for e in lex)}" for s in sorted(STATUTS))
-    print(f"\nLexique : {len(lex)} termes ({par_statut})")
+    a_conf = sum(1 for e in lex if isinstance(e, dict) and e.get("a_confirmer") is True)
+    sans_fr = sum(1 for e in lex if isinstance(e, dict) and not str(e.get("france", "")).strip())
+    print(f"\nLexique : {len(lex)} termes ({par_statut}) ; {a_conf} à confirmer ; {sans_fr} sans terme de France")
     jamais = []
     for e in lex:
         if not isinstance(e, dict) or not isinstance(e.get("formes"), list):

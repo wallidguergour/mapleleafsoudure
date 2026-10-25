@@ -44,6 +44,15 @@
   });
   LISTE.forEach(function (q) { QUESTIONS[q.id] = q; });
 
+  // ---- RÉGLAGE : présentation des termes de chantier pour l'énoncé et les choix
+  //   "tout-ou-rien" : terme entre parenthèses dans l'énoncé ; dans les choix, seulement si les quatre
+  //                    contiennent un terme du lexique (sinon aucun choix n'est annoté).
+  //   "ligne"        : énoncé et choix sans parenthèses ; une ligne « Termes de chantier : X = Y, Z = W »
+  //                    sous l'énoncé regroupe, par ordre alphabétique, les termes trouvés dans l'énoncé et
+  //                    les quatre choix, sans les rattacher à un choix.
+  //   Dans les deux cas, les explications (affichées après la réponse) gardent les parenthèses.
+  var TERMES_PRESENTATION = "tout-ou-rien";
+
   // ---- Lexique : termes de chantier ajoutés entre parenthèses à l'affichage
   // Les questions restent en français officiel. Chaque entrée liste ses formes (« caniveau », « caniveaux ») ;
   // le moteur gère la majuscule initiale et l'élision (« l'écartement »). Première occurrence par champ seulement.
@@ -89,8 +98,9 @@
     reprise: $("sr-reprise"), repriseTexte: $("sr-reprise-texte"), reprendre: $("sr-reprendre"),
     oublier: $("sr-oublier"), progres: $("sr-progres"), progresNote: $("sr-progres-note"),
     progresBlocs: $("sr-progres-blocs"), raz: $("sr-raz"),
-    termesBloc: $("sr-termes-bloc"), termes: $("sr-termes")
+    termesBloc: $("sr-termes-bloc"), termes: $("sr-termes"), termesLigne: $("sr-termes-ligne")
   };
+  app.setAttribute("data-termes-presentation", TERMES_PRESENTATION);
 
   // ---- Outils
   function melanger(t) {
@@ -270,7 +280,34 @@
   // Choix : tout ou rien par question. Ils ne sont annotés que si les quatre contiennent un terme du lexique ;
   // sinon, des parenthèses sur certains choix seulement pourraient désigner la bonne réponse.
   function choixAnnotables(q) {
-    return termesActifs() && q.choix.every(contientTerme);
+    return TERMES_PRESENTATION === "tout-ou-rien" && termesActifs() && q.choix.every(contientTerme);
+  }
+
+  function texteEnonce(q) {
+    return TERMES_PRESENTATION === "ligne" ? texte(q.enonce) : annoter(q.enonce, false);
+  }
+
+  // Termes reconnus dans plusieurs textes, sans doublon, triés par ordre alphabétique (aucun lien avec un choix)
+  function termesTrouves(textes) {
+    var vus = {}, liste = [];
+    textes.forEach(function (s) {
+      var m;
+      RE_TERMES.lastIndex = 0;
+      while ((m = RE_TERMES.exec(String(s == null ? "" : s))) !== null) {
+        var e = PAR_FORME[m[2]] || PAR_FORME[m[2].replace(/’/g, "'")];
+        if (e && !vus[e.id]) { vus[e.id] = true; liste.push(e); }
+      }
+    });
+    RE_TERMES.lastIndex = 0;
+    return liste.sort(function (a, b) { return a.officiel.localeCompare(b.officiel, "fr"); });
+  }
+
+  function majLigneTermes(q) {
+    var liste = (TERMES_PRESENTATION === "ligne" && termesActifs()) ? termesTrouves([q.enonce].concat(q.choix)) : [];
+    el.termesLigne.hidden = !liste.length;
+    el.termesLigne.innerHTML = liste.length ? "<strong>Termes de chantier :</strong> " + liste.map(function (e) {
+      return texte(e.officiel) + ' = <span class="sr-terme__chantier">' + texte(e.chantier) + "</span>";
+    }).join(", ") : "";
   }
 
   function texteChoix(q, i) {
@@ -450,7 +487,8 @@
     el.badges.innerHTML = badges;
     el.termesBloc.hidden = !RE_TERMES;
     el.termes.checked = termesActifs();
-    el.enonce.innerHTML = annoter(q.enonce, false);
+    el.enonce.innerHTML = texteEnonce(q);
+    majLigneTermes(q);
     el.enonce.setAttribute("data-id", q.id);
 
     var html = "";
@@ -655,7 +693,7 @@
       ratees.forEach(function (it) {
         var q = QUESTIONS[it.id];
         var lb = LETTRES[it.ordre.indexOf(q.reponse)];
-        h += '<div class="sr-ratee"><p class="sr-ratee__enonce">' + annoter(q.enonce, false) + "</p>";
+        h += '<div class="sr-ratee"><p class="sr-ratee__enonce">' + texteEnonce(q) + "</p>";
         if (it.choix === null) {
           h += '<p class="sr-ratee__ko"><i class="fas fa-times-circle" aria-hidden="true"></i> Sans réponse.</p>';
         } else {
