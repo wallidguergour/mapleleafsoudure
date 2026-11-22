@@ -2,9 +2,9 @@
 # page            : page de présentation interne (/outils/<nom>/)
 # lien_externe    : facultatif, application (sous-domaine) ou dépôt GitHub. Ne renseigner qu'une URL qui existe.
 # libelle_externe : texte du lien externe
-- nom: "Générateur de portfolio"
-  page: /outils/generateur-portfolio/
-  description: "Générateur de portfolio PDF pour soudeurs : remplis tes informations, ajoute tes photos et télécharge ton PDF. Tout se passe dans ton navigateur."
+- nom: "Générateur de CV de soudeur"
+  page: /outils/generateur-cv/
+  description: "Crée ton CV de soudeur en quelques minutes : trois modèles, tes procédés, tes qualifications et une page de réalisations en photos. Tout se passe dans ton navigateur."
   lien_externe:
   libelle_externe:
 - nom: "Harword"

@@ -28,7 +28,7 @@
 /soudeur-a-coup-sur/            Page de vente (ne pas déplacer)
 /outils/                        Cartes des outils (_data/outils.yml)
 /outils/<nom-outil>/            Page de présentation de chaque outil (ex. /outils/harword/)
-/outils/generateur-portfolio/   Générateur (ancienne adresse /generateur_portfolio_web.html redirigée)
+/outils/generateur-cv/          Générateur de CV (anciennes adresses /outils/generateur-portfolio/ et /generateur_portfolio_web.html redirigées)
 /sceau-rouge/                   Pilier SEO de l'examen Sceau rouge soudeur (exception : hors /outils/)
 /sceau-rouge/entrainement/      Outil d'entraînement Sceau rouge (carte dans _data/outils.yml)
 /blog/                          Tous les articles, regroupés par pilier

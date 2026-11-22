@@ -1,0 +1,959 @@
+---
+title: "Générateur de CV de soudeur"
+description: "Crée ton CV de soudeur en quelques minutes : trois modèles, tes procédés, tes qualifications et une page de réalisations en photos. Tout se passe dans ton navigateur."
+permalink: /outils/generateur-cv/
+redirect_from:
+  - /outils/generateur-portfolio/
+  - /generateur_portfolio_web.html
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+
+{% include consent-head.html %}
+
+{% include organization-jsonld.html %}
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+{% seo %}
+<link rel="shortcut icon" href="/images/favicons/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&family=Courier+Prime:wght@400;700&family=Nothing+You+Could+Do&family=Playfair+Display:wght@400;500&family=Poppins:wght@300;400;500;600&family=Archivo:wdth,wght@62..125,200..900&family=Mrs+Saint+Delafield&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ═════════════ ÉDITEUR (charte Maple Leaf Soudure) ═════════════ */
+:root{
+  --ml-dark:#142C35; --ml-acc:#2B7A8C; --ml-light:#8CC3CF;
+  --ed-bg:#f6f7f7; --ed-line:#d9dfe1; --ed-soft:#5d6e74;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#dfe3e4;color:var(--ml-dark);font-family:"Onest",system-ui,sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:minmax(330px,420px) 1fr;min-height:100vh}
+@media(max-width:900px){.app{grid-template-columns:1fr}}
+.editor{background:var(--ed-bg);border-right:1px solid var(--ed-line);padding:24px 22px 60px;overflow-y:auto;max-height:100vh}
+@media(max-width:900px){.editor{max-height:none;border-right:none;border-bottom:1px solid var(--ed-line);padding:20px 16px 40px}}
+.ed-title{font-weight:800;font-size:22px;letter-spacing:-.01em}
+.ed-sub{color:var(--ed-soft);font-size:13px;margin:2px 0 14px}
+.ed-privacy{font-size:12px;background:#e7f1f3;border-left:3px solid var(--ml-acc);padding:8px 10px;margin-bottom:18px}
+.ed-group{margin-bottom:8px;border:1px solid var(--ed-line);border-radius:6px;background:#fff}
+.ed-group>summary{list-style:none;cursor:pointer;padding:11px 13px;font-weight:600;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
+.ed-group>summary::-webkit-details-marker{display:none}
+.ed-group>summary::after{content:"+";font-weight:400;font-size:18px;color:var(--ed-soft)}
+.ed-group[open]>summary::after{content:"–"}
+.ed-body{padding:2px 13px 14px}
+label.l{display:block;font-size:11.5px;font-weight:600;color:var(--ed-soft);margin:0 0 3px}
+.editor input[type=text],.editor input[type=email],.editor textarea,.editor select{width:100%;font:inherit;font-size:13.5px;color:var(--ml-dark);background:#fff;border:1px solid var(--ed-line);border-radius:4px;padding:7px 9px;margin-bottom:9px}
+.editor input:focus,.editor textarea:focus,.editor select:focus{outline:2px solid var(--ml-light);border-color:var(--ml-acc)}
+.editor textarea{resize:vertical;min-height:58px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tpl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+.tpl-card{border:1.5px solid var(--ed-line);border-radius:5px;background:#fff;padding:8px 6px;cursor:pointer;text-align:left;font:inherit}
+.tpl-card b{display:block;font-size:13px}
+.tpl-card span{font-size:10.5px;color:var(--ed-soft);line-height:1.3;display:block;margin-top:2px}
+.tpl-card.on{border-color:var(--ml-dark);background:var(--ml-dark);color:#fff}
+.tpl-card.on span{color:var(--ml-light)}
+.sw{display:flex;gap:7px;margin-bottom:11px}
+.sw button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--ed-line);cursor:pointer}
+.sw button.on{outline:2px solid var(--ml-dark)}
+.seg{display:flex;border:1px solid var(--ed-line);border-radius:4px;overflow:hidden;margin-bottom:10px}
+.seg button{flex:1;border:none;background:#fff;padding:7px 4px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ed-soft)}
+.seg button+button{border-left:1px solid var(--ed-line)}
+.seg button.on{background:var(--ml-dark);color:#fff}
+.chk{display:flex;gap:7px;align-items:center;font-size:13px;margin-bottom:6px;cursor:pointer}
+.sug{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.sug button{font:inherit;font-size:11.5px;padding:4px 9px;border:1px solid var(--ed-line);border-radius:3px;background:#fff;color:var(--ed-soft);cursor:pointer}
+.sug button.on{background:var(--ml-acc);border-color:var(--ml-acc);color:#fff}
+.tag-add{display:flex;gap:6px}
+.tag-add input{margin-bottom:0!important}
+.tag-add button{flex:0 0 36px;border:1px solid var(--ed-line);border-radius:4px;background:#fff;cursor:pointer;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{font-size:12px;background:#eef2f3;border-radius:3px;padding:3px 4px 3px 8px;display:inline-flex;gap:3px;align-items:center}
+.chip button{border:none;background:none;cursor:pointer;color:var(--ed-soft);font-size:14px}
+.item{border:1px solid var(--ed-line);border-radius:5px;padding:10px 10px 4px;margin-bottom:9px;background:#fbfcfc}
+.item-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-size:11px;font-weight:600;color:var(--ml-acc);letter-spacing:.05em;text-transform:uppercase}
+.item-bar span{display:flex;gap:2px}
+.item-bar button{border:none;background:none;cursor:pointer;color:var(--ed-soft);font-size:15px;padding:0 5px}
+.item-bar button:hover{color:var(--ml-dark)}
+.drop{border:1.5px dashed var(--ed-line);border-radius:4px;text-align:center;padding:12px;font-size:12px;color:var(--ed-soft);cursor:pointer;margin-bottom:9px;background:#fff}
+.drop img{display:block;width:100%;height:110px;object-fit:cover;border-radius:3px}
+.drop.has{padding:0;border-style:solid}
+.drop input{display:none}
+.btn{width:100%;font:inherit;font-weight:600;font-size:13.5px;padding:9px;border-radius:4px;border:1px solid var(--ed-line);background:#fff;cursor:pointer;color:var(--ml-dark)}
+.btn:hover{border-color:var(--ml-acc)}
+.btn-add{border-style:dashed;margin-bottom:4px}
+.btn-main{background:var(--ml-dark);border-color:var(--ml-dark);color:#fff;font-size:15px;padding:13px;margin-top:14px}
+.btn-main:hover{background:var(--ml-acc);border-color:var(--ml-acc)}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.hint{font-size:11.5px;color:var(--ed-soft);text-align:center;margin-top:7px}
+.linkbtn{display:block;margin:12px auto 0;background:none;border:none;font:inherit;font-size:12px;color:var(--ed-soft);text-decoration:underline;cursor:pointer}
+.saved{font-size:11.5px;color:var(--ml-acc);text-align:center;margin-top:8px;opacity:0;transition:opacity .3s}
+.saved.show{opacity:1}
+.overflow-note{font-size:12px;background:#fde8e4;border:1px solid #efb7aa;padding:8px 10px;border-radius:4px;margin-top:10px}
+.demo-note{font-size:12px;background:#fff6d6;border:1px solid #ecd98a;padding:8px 10px;border-radius:4px;margin-bottom:14px}
+.demo-note button{font:inherit;font-size:12px;background:none;border:none;text-decoration:underline;cursor:pointer;color:var(--ml-dark);font-weight:600}
+
+.preview{padding:30px 20px;overflow:auto;max-height:100vh;display:flex;flex-direction:column;align-items:center;gap:22px}
+@media(max-width:900px){.preview{max-height:none;padding:16px}}
+.zoomer{transform-origin:top center}
+
+/* ═════════════ FEUILLES (communes) ═════════════ */
+.sheet{width:var(--pw,210mm);min-height:var(--ph,297mm);position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.18);--acc:#f2e97a}
+.ph-empty{background:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 8px,rgba(0,0,0,.02) 8px 16px);display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(0,0,0,.4)}
+.nb img.pic{filter:grayscale(1) contrast(1.05)}
+.ico{width:11px;height:11px;vertical-align:-1px;margin-right:6px;flex:0 0 auto}
+
+/* ═════════════ MODÈLE 1 : CARNET ═════════════ */
+.tpl-carnet{background:#eeecdf;color:#1d1d1b;font-family:"Courier Prime",monospace;padding:15mm 14mm 12mm 16mm}
+.tpl-carnet .grid{display:grid;grid-template-columns:1fr 64mm;gap:9mm}
+.c-name{font-family:"Nothing You Could Do",cursive;font-size:38px;line-height:1.25;background:linear-gradient(transparent 40%,var(--acc) 40%,var(--acc) 86%,transparent 86%);padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;display:inline}
+.c-pill{display:inline-block;border:1.4px solid #1d1d1b;border-radius:30px;padding:1px 12px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#eeecdf}
+.c-role{margin-top:8px}
+.c-bio{font-size:11px;line-height:1.5;text-align:justify;margin-top:12px}
+.c-rule{border-top:1.3px dashed #1d1d1b;margin:11px 0}
+.c-contact{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font-size:10px}
+.c-contact div{display:flex;align-items:center;word-break:break-all}
+.c-sec{margin-top:15px}
+.c-sec>.c-pill{margin-bottom:9px}
+.c-it{display:grid;grid-template-columns:15px 1fr;font-size:11px;line-height:1.38;margin-bottom:8px}
+.c-it::before{content:"✻";font-size:13px;line-height:1.1}
+.c-it b{font-weight:700}
+.c-hl{background:var(--acc);padding:0 4px;font-weight:700;display:inline-block;margin-bottom:2px}
+.c-it .d{display:block;margin-top:2px}
+.c-polar{background:#fbfbf7;padding:8px 8px 30px;box-shadow:0 5px 16px rgba(0,0,0,.2);transform:rotate(2.2deg);position:relative;margin:2mm 1mm 10mm}
+.c-polar::before{content:"";position:absolute;top:-11px;left:50%;width:78px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(214,198,150,.78);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.c-polar .pic,.c-polar .ph-empty{width:100%;aspect-ratio:4/5;object-fit:cover;display:flex}
+.c-polar figcaption{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-family:"Nothing You Could Do",cursive;font-size:14px}
+.c-side .c-sec{margin-top:13px}
+.c-side .c-it{margin-bottom:4px}
+.c-tags{font-size:10.5px;line-height:1.6}
+.c-lang{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:center;font-size:10.5px;margin-bottom:6px}
+.c-bar{height:9px;border:1.3px solid #1d1d1b;border-radius:10px;overflow:hidden}
+.c-bar i{display:block;height:100%;background:#1d1d1b;border-radius:10px}
+.c-foot{position:absolute;bottom:7mm;left:16mm;right:14mm;display:flex;justify-content:space-between;font-size:9px;opacity:.55}
+/* page réalisations */
+.c-gal{display:grid;grid-template-columns:1fr 1fr;gap:12mm 10mm;margin-top:9mm}
+.c-gal .c-polar{margin:0}
+.c-gal .c-polar:nth-child(even){transform:rotate(-1.8deg)}
+.c-gal .c-polar:nth-child(3n){transform:rotate(1deg)}
+.c-gal .c-polar .pic,.c-gal .c-polar .ph-empty{aspect-ratio:4/3}
+.c-gal .c-polar{padding-bottom:10px}
+.c-gal .cap{padding:8px 4px 0;font-size:10.5px;line-height:1.4}
+.c-gal .cap .t{font-family:"Nothing You Could Do",cursive;font-size:16px;line-height:1.2}
+.c-gal .cap .m{font-weight:700}
+
+/* ═════════════ MODÈLE 2 : AFFICHE ═════════════ */
+.tpl-affiche{background:#f4f4f2;color:#1b1b1b;font-family:"Poppins",sans-serif;display:flex;flex-direction:column;--acc:#1b1b1b}
+.a-top{padding:13mm 14mm 8mm 19mm;display:grid;grid-template-columns:1fr 60mm;gap:8mm;align-items:end}
+.a-name{font-family:"Playfair Display",serif;font-weight:400;font-size:58px;line-height:.98;letter-spacing:-.015em;word-break:break-word}
+.a-role{font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-top:12px;font-weight:500}
+.a-stats{display:flex;gap:9mm;margin-top:6mm}
+.a-stat b{font-size:30px;font-weight:300;line-height:1;display:block}
+.a-stat span{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:#666}
+.a-contact h4{font-size:13px;font-weight:600;letter-spacing:.08em;margin-bottom:9px}
+.a-contact div{font-size:9.5px;color:#555;margin-bottom:5px;display:flex;word-break:break-all}
+.a-contact div b{font-weight:500;color:#1b1b1b;margin-right:5px}
+.a-mid{background:#e5e5e2;display:grid;grid-template-columns:1fr 60mm}
+.a-mid-body{padding:8mm 9mm 3mm 19mm}
+.a-photo{position:relative;min-height:80mm}
+.a-photo .pic,.a-photo .ph-empty{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a-sec{display:grid;grid-template-columns:7mm 1fr;gap:6mm;margin-bottom:6mm}
+.a-v{background:var(--acc);color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;display:flex;align-items:center;justify-content:center;padding:10px 0}
+.a-exp{display:grid;grid-template-columns:22mm 1fr;gap:4mm;margin-bottom:4mm}
+.a-exp:last-child{margin-bottom:0}
+.a-big{font-size:34px;font-weight:300;line-height:1}
+.a-big small{display:block;font-size:8px;color:#555;margin-top:3px;letter-spacing:.02em}
+.a-exp h5{font-size:12px;font-weight:600;line-height:1.25}
+.a-exp h6{font-size:11px;font-weight:500;margin-bottom:3px}
+.a-exp p,.a-col p{font-size:9px;line-height:1.5;color:#333}
+.a-cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm 7mm}
+.a-col h5{font-size:11.5px;font-weight:600;line-height:1.25}
+.a-col h6{font-size:10px;font-weight:400;margin:2px 0}
+.a-col h6 b{font-weight:600;font-size:9px}
+.a-bottom{padding:7mm 14mm 7mm 19mm;flex:1}
+.a-skills{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm 6mm;font-size:10px}
+.a-skills h6{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:#777;font-weight:500;margin-bottom:4px}
+.a-skills div div{line-height:1.65}
+.a-twin{display:grid;grid-template-columns:1fr 1.25fr;gap:10mm;margin-top:6mm}
+.a-bar{background:var(--acc);color:#fff;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;padding:3px 9px;font-weight:500;margin-bottom:9px}
+.a-lang{display:flex;justify-content:space-between;align-items:center;font-size:10px;margin-bottom:6px}
+.a-dots{display:flex;gap:3px}
+.a-dots i{width:6px;height:6px;border-radius:50%;background:#c4c4c0}
+.a-dots i.on{background:var(--acc)}
+.a-q{margin-bottom:6px}
+.a-q b{font-size:10.5px;font-weight:600;display:block}
+.a-q span{font-size:9px;color:#555}
+/* page réalisations */
+.a-gal-head{padding:17mm 14mm 9mm 19mm}
+.a-gal-head .a-name{font-size:54px}
+.a-gal{background:#e5e5e2;padding:9mm 14mm 12mm 19mm;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:9mm 8mm;align-content:start}
+.a-gal .pic,.a-gal .ph-empty{width:100%;aspect-ratio:4/3;object-fit:cover;display:flex}
+.a-gal h5{font-size:12px;font-weight:600;margin-top:7px}
+.a-gal h6{font-size:9.5px;font-weight:500;color:#555;letter-spacing:.04em;text-transform:uppercase;margin:2px 0 3px}
+.a-gal p{font-size:9.5px;line-height:1.5;color:#333}
+
+/* ═════════════ MODÈLE 3 : ATELIER ═════════════ */
+.tpl-atelier{background:#f3efe6;color:#151515;font-family:"Archivo",sans-serif;font-weight:300;padding:13mm 13mm 12mm;display:flex;flex-direction:column;--acc:#151515}
+.t-name{font-stretch:125%;font-weight:900;font-size:46px;line-height:.92;text-transform:uppercase;letter-spacing:-.01em;word-break:break-word}
+.t-sub{display:flex;align-items:baseline;gap:10px;margin-top:6px;border-bottom:1.5px solid #151515;padding-bottom:6px}
+.t-role{font-size:13px;font-weight:500;letter-spacing:.02em}
+.t-sub .t-scr{margin-left:auto}
+.t-scr{font-family:"Mrs Saint Delafield",cursive;font-weight:400;color:var(--acc);font-size:30px;line-height:.6;letter-spacing:0;text-transform:none;font-stretch:100%}
+.t-grid{display:grid;grid-template-columns:72mm 1fr;gap:9mm;margin-top:7mm;flex:1}
+.t-photo .pic,.t-photo .ph-empty{width:100%;aspect-ratio:1/1;object-fit:cover;display:flex}
+.t-bio{font-size:10.5px;line-height:1.45;margin-top:6mm}
+.t-h{display:flex;align-items:flex-end;margin:0 0 8px}
+.t-h .w{font-stretch:125%;font-weight:850;font-size:17px;text-transform:uppercase;line-height:.9;letter-spacing:-.01em;white-space:nowrap}
+.t-h .bx{flex:1;height:15px;border:1.5px solid #151515;border-left:none;position:relative;min-width:18mm}
+.t-h .bx .t-scr{position:absolute;right:6px;bottom:3px;font-size:30px}
+.t-sec{margin-top:6mm}
+.t-list{font-size:10.5px;line-height:1.55}
+.t-exp{margin-bottom:5mm}
+.t-exp-h{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:500;border-bottom:1px solid #151515;padding-bottom:3px;margin-bottom:4px}
+.t-exp-h span:last-child{text-align:right}
+.t-exp-b{display:grid;grid-template-columns:26mm 1fr;gap:5mm;font-size:10px;line-height:1.45}
+.t-2col{display:grid;grid-template-columns:1fr 1fr;gap:5mm 7mm}
+.t-cell small{display:block;font-size:9.5px;margin-bottom:2px}
+.t-cell b{display:block;font-size:12px;font-weight:500;line-height:1.2}
+.t-cell span{font-size:9.5px;line-height:1.35;display:block}
+.t-lang{display:flex;justify-content:space-between;font-size:10.5px;border-bottom:1px dotted #8a8578;padding:2px 0}
+.t-table{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #151515;border-left:1px solid #151515;margin-top:8mm}
+.t-table div{border-right:1px solid #151515;border-bottom:1px solid #151515;padding:7px 10px;display:flex;justify-content:space-between;gap:10px;font-size:9.5px}
+.t-table div span:first-child{text-transform:uppercase;letter-spacing:.04em}
+.t-table div span:last-child{text-align:right;word-break:break-all}
+/* page réalisations */
+.t-gal{display:grid;grid-template-columns:1fr 1fr;gap:9mm 8mm;margin-top:8mm}
+.t-gal .pic,.t-gal .ph-empty{width:100%;aspect-ratio:4/3;object-fit:cover;display:flex}
+.t-gal-cap{display:grid;grid-template-columns:13mm 1fr;border-top:1.5px solid #151515;margin-top:5px;padding-top:5px}
+.t-gal-cap .n{font-stretch:125%;font-weight:900;font-size:20px;line-height:1}
+.t-gal-cap b{font-weight:600;font-size:11.5px;display:block;text-transform:uppercase;font-stretch:110%}
+.t-gal-cap small{font-size:9.5px;display:block;margin:1px 0 3px;font-weight:500}
+.t-gal-cap p{font-size:9.5px;line-height:1.45}
+
+/* ═════════════ IMPRESSION ═════════════ */
+@media print{
+  body{background:#fff}
+  .editor,.mlps-header,.mlps-footer,#cc-main{display:none!important}
+  .app{display:block}
+  .preview{padding:0;max-height:none;overflow:visible;display:block}
+  .zoomer{transform:none!important;height:auto!important}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always;margin:0}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<style id="page-size">@page{size:A4;margin:0}</style>
+<style>
+/* ================================================
+   HEADER / FOOTER : charte Maple Leaf Soudure
+   Bloc dedie, sans impact sur les styles de l'outil
+================================================ */
+.mlps-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 28px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(20, 44, 53, 0.12);
+  font-family: "Roboto", sans-serif;
+}
+
+.mlps-header__logo {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  color: #142C35;
+  text-decoration: none;
+}
+
+.mlps-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.mlps-header__nav a {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(20, 44, 53, 0.65);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.mlps-header__nav a:hover,
+.mlps-header__nav a.is-current {
+  color: #142C35;
+}
+
+.mlps-footer {
+  padding: 22px 28px;
+  text-align: center;
+  background: #ffffff;
+  border-top: 1px solid rgba(20, 44, 53, 0.12);
+  font-family: "Roboto", sans-serif;
+}
+
+.mlps-footer p {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.mlps-footer .mls-legal {
+  margin-top: 6px;
+}
+
+.mlps-footer .mls-legal a,
+.mlps-footer .mls-legal__btn {
+  font: inherit;
+  font-size: 13px;
+  color: rgba(20, 44, 53, 0.75);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .mlps-header { padding: 12px 16px; }
+  .mlps-footer { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="mlps-header">
+  <a href="/" class="mlps-header__logo">Maple Leaf Soudure</a>
+  <nav class="mlps-header__nav">
+    {% include menu.html style="liens" %}
+  </nav>
+</header>
+
+<div class="app">
+<div class="editor">
+  <div class="ed-title">Ton CV de soudeur</div>
+  <div class="ed-sub">Remplis tes infos, choisis un modèle, télécharge ton PDF.</div>
+  <div class="ed-privacy"><b>Tes photos restent sur ton appareil.</b> Rien n'est envoyé sur internet : tout se passe dans ton navigateur.</div>
+  <div class="demo-note" id="demo-note" hidden>Ce CV est un exemple pour te montrer le rendu. <button id="btn-blank">Partir d'une page blanche</button></div>
+
+  <details class="ed-group" open>
+    <summary>1. Modèle et style</summary>
+    <div class="ed-body">
+      <div class="tpl-grid" id="tpl-grid"></div>
+      <label class="l">Couleur</label>
+      <div class="sw" id="swatches"></div>
+      <div class="r2">
+        <div><label class="l">Langue des titres</label><div class="seg" id="seg-lang"></div></div>
+        <div><label class="l">Format</label><div class="seg" id="seg-format"></div></div>
+      </div>
+      <label class="l">Photo principale</label>
+      <div class="seg" id="seg-photo"></div>
+      <label class="chk"><input type="checkbox" id="f-nb"> Photos en noir et blanc</label>
+    </div>
+  </details>
+
+  <details class="ed-group" open>
+    <summary>2. Qui tu es</summary>
+    <div class="ed-body">
+      <div class="drop" id="avatar-drop"><input type="file" accept="image/*"><span>Photo de profil (optionnelle)</span></div>
+      <div class="r2">
+        <div><label class="l">Prénom</label><input type="text" data-f="prenom"></div>
+        <div><label class="l">Nom</label><input type="text" data-f="nom"></div>
+      </div>
+      <label class="l">Métier</label><input type="text" data-f="titre" placeholder="ex : Soudeur-chaudronnier">
+      <div class="r2">
+        <div><label class="l">Années de métier</label><input type="text" data-f="annees" placeholder="ex : 8"></div>
+        <div><label class="l">Ville</label><input type="text" data-f="ville"></div>
+      </div>
+      <div class="r2">
+        <div><label class="l">E-mail</label><input type="email" data-f="email"></div>
+        <div><label class="l">Téléphone</label><input type="text" data-f="tel"></div>
+      </div>
+      <div class="r2">
+        <div><label class="l">Site ou portfolio</label><input type="text" data-f="site" placeholder="ton-site.github.io"></div>
+        <div><label class="l">LinkedIn</label><input type="text" data-f="linkedin" placeholder="linkedin.com/in/…"></div>
+      </div>
+      <label class="l">Ton accroche (3 ou 4 phrases)</label>
+      <textarea data-f="bio" rows="4"></textarea>
+    </div>
+  </details>
+
+  <details class="ed-group">
+    <summary>3. Expérience</summary>
+    <div class="ed-body"><div id="L-exps"></div><button class="btn btn-add" data-add="exps">+ Ajouter une expérience</button></div>
+  </details>
+  <details class="ed-group">
+    <summary>4. Formation</summary>
+    <div class="ed-body"><div id="L-forms"></div><button class="btn btn-add" data-add="forms">+ Ajouter une formation</button></div>
+  </details>
+  <details class="ed-group">
+    <summary>5. Qualifications et cartes</summary>
+    <div class="ed-body"><div id="L-quals"></div><button class="btn btn-add" data-add="quals">+ Ajouter une qualification</button></div>
+  </details>
+  <details class="ed-group">
+    <summary>6. Profil technique</summary>
+    <div class="ed-body" id="tags-body"></div>
+  </details>
+  <details class="ed-group">
+    <summary>7. Langues</summary>
+    <div class="ed-body"><div id="L-langs"></div><button class="btn btn-add" data-add="langs">+ Ajouter une langue</button></div>
+  </details>
+  <details class="ed-group">
+    <summary>8. Réalisations (page 2)</summary>
+    <div class="ed-body"><div id="L-reals"></div><button class="btn btn-add" data-add="reals">+ Ajouter une réalisation</button></div>
+  </details>
+
+  <div class="overflow-note" id="overflow-note" hidden>Ton CV dépasse une page. Raccourcis les descriptions ou retire une ligne pour qu'il tienne sur une seule feuille.</div>
+  <button class="btn btn-main" id="btn-pdf">Télécharger le PDF</button>
+  <div class="hint">Dans la fenêtre qui s'ouvre, choisis « Enregistrer en PDF ».</div>
+  <div class="btn-row">
+    <button class="btn" id="btn-export">Sauvegarder mon fichier</button>
+    <button class="btn" id="btn-import">Reprendre un fichier</button>
+  </div>
+  <input type="file" id="import-input" accept=".json,application/json" hidden>
+  <div class="saved" id="saved">Enregistré dans ce navigateur</div>
+  <button class="linkbtn" id="btn-example">Revoir l'exemple</button>
+  <button class="linkbtn" id="btn-reset">Tout effacer et recommencer</button>
+</div>
+
+<div class="preview" id="preview"><div class="zoomer" id="zoomer"></div></div>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   DONNÉES
+   ════════════════════════════════════════════════════════════ */
+const STORE_KEY = "mapleleaf_cv_v2";
+const OLD_KEY = "mapleleaf_portfolio_v1";
+const ACCENTS = {
+  carnet:  ["#f2e97a","#b8e0c3","#f5c3cf","#bcd7f0"],
+  affiche: ["#1b1b1b","#2b4a5c","#6b2e2e","#3e5a3a"],
+  atelier: ["#151515","#1f3b73","#7a1f2b","#2f5d50"]
+};
+const TEMPLATES_INFO = {
+  carnet:  {label:"Carnet",  desc:"Papier, machine à écrire, polaroïd"},
+  affiche: {label:"Affiche", desc:"Grand nom, bandeaux, épuré"},
+  atelier: {label:"Atelier", desc:"Gros titres, grille, tableau"}
+};
+function blank(){
+  return {
+    template:"carnet", accent:{carnet:ACCENTS.carnet[0],affiche:ACCENTS.affiche[0],atelier:ACCENTS.atelier[0]},
+    lang:"fr", format:"A4", photo:"auto", nb:true, demo:false,
+    prenom:"",nom:"",titre:"",annees:"",ville:"",email:"",tel:"",site:"",linkedin:"",bio:"",avatar:"",
+    procedes:[],materiaux:[],positions:[],atouts:[],
+    exps:[],forms:[],quals:[],langs:[],reals:[]
+  };
+}
+function example(){
+  return Object.assign(blank(),{
+    demo:true,
+    prenom:"Michel",nom:"Tartampion",titre:"Soudeur-chaudronnier",annees:"9",ville:"Clermont-Ferrand, France",
+    email:"michel.tartampion@exemple.fr",tel:"06 12 34 56 78",site:"michel-soudure.github.io",linkedin:"linkedin.com/in/michel-t",
+    bio:"Soudeur-chaudronnier qualifié TIG et MAG, je travaille l'acier et l'inox de la lecture de plan jusqu'au contrôle. Habitué aux ateliers de fabrication et aux chantiers de maintenance, je soigne la préparation autant que le cordon.",
+    procedes:["TIG (141)","MAG (135)","Électrode enrobée (111)"],
+    materiaux:["Acier S355","Inox 304L","Inox 316L"],
+    positions:["PA","PB","PF","PC"],
+    atouts:["Lecture de plans","Pointage et préparation","Contrôle visuel","Autonome"],
+    exps:[
+      {poste:"Soudeur-chaudronnier",entreprise:"Chaudronnerie Durand",lieu:"Clermont-Ferrand",debut:"2019",fin:"",desc:"Fabrication de cuves et de structures en acier et inox, de la mise en forme au soudage TIG et MAG."},
+      {poste:"Soudeur TIG",entreprise:"Atelier Inox du Forez",lieu:"Saint-Étienne",debut:"2016",fin:"2019",desc:"Tuyauterie inox agroalimentaire, soudage orbital et manuel, préparation des chanfreins."},
+      {poste:"Soudeur en intérim",entreprise:"Missions métallerie et maintenance",lieu:"Auvergne",debut:"2015",fin:"2016",desc:"Six entreprises en un an : métallerie, maintenance industrielle, charpente."}
+    ],
+    forms:[
+      {diplome:"Titre professionnel Soudeur",ecole:"Centre de formation professionnelle",annee:"2015",detail:"TIG, MAG et électrode enrobée"},
+      {diplome:"CAP Réalisations industrielles en chaudronnerie ou soudage",ecole:"Lycée professionnel",annee:"2014",detail:""}
+    ],
+    quals:[
+      {intitule:"ISO 9606-1 · 141 · BW · PF",organisme:"Organisme certificateur",validite:"valide jusqu'en 03/2027"},
+      {intitule:"ISO 9606-1 · 135 · FW · PB",organisme:"Organisme certificateur",validite:"valide jusqu'en 09/2026"},
+      {intitule:"CACES R484 pont roulant",organisme:"Centre agréé",validite:"2023"}
+    ],
+    langs:[{langue:"Français",niveau:"5"},{langue:"Anglais",niveau:"3"}],
+    reals:[
+      {photo:"",titre:"Cuve inox 2 000 L",meta:"TIG 141 · Inox 316L · 3 mm",desc:"Fond bombé et virole, soudure pleine pénétration."},
+      {photo:"",titre:"Châssis mécano-soudé",meta:"MAG 135 · S355 · 10 mm",desc:"Angles en PB, préparation et pointage sur gabarit."},
+      {photo:"",titre:"Ligne de tuyauterie",meta:"TIG 141 · Inox 304L · Ø 54",desc:"Soudage en PF et PC sur site."},
+      {photo:"",titre:"Garde-corps sur mesure",meta:"MAG 135 · Acier · 4 mm",desc:"Relevé, fabrication et pose."}
+    ]
+  });
+}
+let state = blank();
+
+const LISTS = {
+  exps:{title:"Expérience",fields:[
+    {k:"poste",label:"Poste",ph:"ex : Soudeur TIG"},
+    {k:"entreprise",label:"Entreprise",ph:"Nom de l'entreprise"},
+    {k:"lieu",label:"Lieu",ph:"Ville",half:true},{k:"debut",label:"Début",ph:"2019",half:true,q:true},
+    {k:"fin",label:"Fin (vide = aujourd'hui)",ph:"",half:true,q:true},
+    {k:"desc",label:"Ce que tu y faisais",type:"textarea"}]},
+  forms:{title:"Formation",fields:[
+    {k:"diplome",label:"Diplôme ou formation"},{k:"ecole",label:"Établissement",half:true},{k:"annee",label:"Année",half:true},
+    {k:"detail",label:"Détail (optionnel)"}]},
+  quals:{title:"Qualification",fields:[
+    {k:"intitule",label:"Intitulé",ph:"ex : ISO 9606-1 · 141 · BW · PF"},
+    {k:"organisme",label:"Organisme",half:true},{k:"validite",label:"Validité",ph:"valide jusqu'en …",half:true}]},
+  langs:{title:"Langue",fields:[
+    {k:"langue",label:"Langue",half:true},
+    {k:"niveau",label:"Niveau",half:true,type:"select",options:[["1","Notions"],["2","Scolaire"],["3","Intermédiaire"],["4","Courant"],["5","Langue maternelle"]]}]},
+  reals:{title:"Réalisation",fields:[
+    {k:"photo",type:"photo"},
+    {k:"titre",label:"Titre",ph:"ex : Cuve inox 2 000 L"},
+    {k:"meta",label:"Procédé · matériau · épaisseur",ph:"ex : TIG 141 · Inox 316L · 3 mm"},
+    {k:"desc",label:"Détail (optionnel)",type:"textarea"}]}
+};
+const TAGS = {
+  procedes:{title:"Procédés",sug:["TIG (141)","MIG (131)","MAG (135)","Fil fourré (136)","Électrode enrobée (111)","Plasma (15)","Oxyacétylénique (311)","Soudage orbital"]},
+  materiaux:{title:"Matériaux",sug:["Acier S235","Acier S355","Inox 304L","Inox 316L","Duplex","Alu 5083","Alu 6060","Acier à haute limite élastique"]},
+  positions:{title:"Positions",sug:["PA","PB","PC","PD","PE","PF","PG","H-L045","1G","2G","3G","4G","6G"]},
+  atouts:{title:"Atouts",sug:["Lecture de plans","Traçage","Pointage et préparation","Contrôle visuel","Meulage et ajustage","Pont roulant","Autonome","Travail en équipe"]}
+};
+
+/* ════════════════════════════════════════════════════════════
+   TEXTES DES TITRES (FR / EN)
+   ════════════════════════════════════════════════════════════ */
+const T = {
+  fr:{exp:"Expérience",form:"Formation",qual:"Qualifications",tech:"Profil technique",proc:"Procédés",mat:"Matériaux",pos:"Positions",atouts:"Atouts",lang:"Langues",reals:"Réalisations",contact:"Contact",profile:"Profil",
+      years:"ans de métier",yearsShort:"ans",quals:"qualifications",now:"aujourd'hui",tel:"Tél.",email:"E-mail",site:"Portfolio",linkedin:"LinkedIn",ville:"Ville",photo:"Ta photo",
+      scrExp:"parcours",scrForm:"diplômes",scrSkills:"savoir-faire",scrAtouts:"atouts",scrReals:"le travail",lvl:["","Notions","Scolaire","Intermédiaire","Courant","Maternelle"],page:"Réalisations"},
+  en:{exp:"Experience",form:"Education",qual:"Certifications",tech:"Technical profile",proc:"Processes",mat:"Materials",pos:"Positions",atouts:"Strengths",lang:"Languages",reals:"Work samples",contact:"Contact",profile:"Profile",
+      years:"years in the trade",yearsShort:"yrs",quals:"certifications",now:"present",tel:"Phone",email:"Email",site:"Portfolio",linkedin:"LinkedIn",ville:"City",photo:"Your photo",
+      scrExp:"career",scrForm:"training",scrSkills:"know-how",scrAtouts:"strengths",scrReals:"the work",lvl:["","Basic","School level","Intermediate","Fluent","Native"],page:"Work samples"}
+};
+
+/* ════════════════════════════════════════════════════════════
+   OUTILS
+   ════════════════════════════════════════════════════════════ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const has = v => v !== undefined && v !== null && String(v).trim() !== "";
+const filled = (arr, keys) => (arr||[]).filter(o => keys.some(k => has(o[k])));
+const ICONS = {
+  mail:'<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="13" height="10" rx="1"/><path d="M2 4l6 5 6-5"/></svg>',
+  tel:'<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 1.5h3l1.2 3.4-1.8 1.2a8 8 0 0 0 4.5 4.5l1.2-1.8 3.4 1.2v3a1.5 1.5 0 0 1-1.6 1.5A12.5 12.5 0 0 1 1.5 3.1 1.5 1.5 0 0 1 3 1.5z"/></svg>',
+  pin:'<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>',
+  web:'<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.3 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.8 5.2 8S6 12.5 8 14.5"/></svg>',
+  in:'<svg class="ico" viewBox="0 0 16 16" fill="currentColor"><rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.2" y="6.6" width="1.6" height="5"/><circle cx="5" cy="4.8" r="1"/><path d="M7.4 6.6h1.5v.8c.4-.6 1-.9 1.8-.9 1.3 0 1.9.8 1.9 2.3v2.8H11V9c0-.8-.3-1.2-.9-1.2s-1 .4-1 1.2v2.6H7.4z"/></svg>'
+};
+function yearsOf(e){
+  const d = parseInt(String(e.debut).match(/\d{4}/)?.[0]);
+  if(!d) return "";
+  const fm = String(e.fin||"").match(/\d{4}/);
+  const f = fm ? parseInt(fm[0]) : new Date().getFullYear();
+  return Math.max(1, f - d);
+}
+function period(e, L){
+  const d = has(e.debut) ? e.debut : "";
+  const f = has(e.fin) ? e.fin : (d ? L.now : "");
+  return [d,f].filter(Boolean).join(" – ");
+}
+function mainPhoto(p){
+  if(p.photo === "none") return null;
+  const firstReal = (p.reals||[]).find(r => has(r.photo));
+  if(p.photo === "real") return firstReal ? firstReal.photo : "";
+  if(has(p.avatar)) return p.avatar;
+  return firstReal ? firstReal.photo : "";
+}
+function picHTML(src, label){
+  return has(src) ? '<img class="pic" src="'+src+'" alt="">' : '<div class="ph-empty">'+esc(label)+'</div>';
+}
+function contacts(p){
+  const c = [];
+  if(has(p.email)) c.push(["mail","email",p.email]);
+  if(has(p.tel)) c.push(["tel","tel",p.tel]);
+  if(has(p.ville)) c.push(["pin","ville",p.ville]);
+  if(has(p.site)) c.push(["web","site",p.site]);
+  if(has(p.linkedin)) c.push(["in","linkedin",p.linkedin]);
+  return c;
+}
+function data(p){
+  return {
+    name:(p.prenom+" "+p.nom).trim() || "Ton Nom",
+    exps:filled(p.exps,["poste","entreprise"]),
+    forms:filled(p.forms,["diplome","ecole"]),
+    quals:filled(p.quals,["intitule"]),
+    langs:filled(p.langs,["langue"]),
+    reals:filled(p.reals,["photo","titre"]),
+    nQuals:filled(p.quals,["intitule"]).length
+  };
+}
+
+/* ════════════════════════════════════════════════════════════
+   MODÈLES
+   Chaque modèle renvoie une liste de pages (HTML). Page 2 = réalisations.
+   ════════════════════════════════════════════════════════════ */
+const RENDER = {
+
+carnet(p, L){
+  const D = data(p), photo = mainPhoto(p);
+  const pill = t => '<span class="c-pill">'+esc(t)+'</span>';
+  let left = '<div><div class="c-name">'+esc(D.name)+'</div></div>';
+  if(has(p.titre)) left += '<div class="c-role">'+pill(p.titre)+'</div>';
+  if(has(p.bio)) left += '<div class="c-bio">'+esc(p.bio)+'</div>';
+  const C = contacts(p);
+  if(C.length) left += '<div class="c-rule"></div><div class="c-contact">'+C.map(c=>'<div>'+ICONS[c[0]]+esc(c[2])+'</div>').join("")+'</div><div class="c-rule"></div>';
+  if(D.exps.length) left += '<div class="c-sec">'+pill(L.exp)+D.exps.map(e=>
+    '<div class="c-it"><div><span class="c-hl">'+esc([e.poste,e.entreprise].filter(has).join(" · "))+'</span><br>'
+    +esc([e.lieu,period(e,L)].filter(has).join(" · "))+(has(e.desc)?'<span class="d">'+esc(e.desc)+'</span>':'')+'</div></div>').join("")+'</div>';
+  if(D.forms.length) left += '<div class="c-sec">'+pill(L.form)+D.forms.map(f=>
+    '<div class="c-it"><div><b>'+esc(f.diplome)+'</b><br>'+esc(f.ecole)+(has(f.detail)?'<br>'+esc(f.detail):'')+(has(f.annee)?'<br><b>'+esc(f.annee)+'</b>':'')+'</div></div>').join("")+'</div>';
+
+  let right = '';
+  if(photo !== null) right += '<figure class="c-polar">'+picHTML(photo,L.photo)+(has(p.ville)?'<figcaption>'+esc(p.ville.split(",")[0])+'</figcaption>':'')+'</figure>';
+  if(D.quals.length) right += '<div class="c-sec">'+pill(L.qual)+D.quals.map(q=>
+    '<div class="c-it"><div><b>'+esc(q.intitule)+'</b>'+(has(q.organisme)||has(q.validite)?'<br>'+esc([q.organisme,q.validite].filter(has).join(", ")):'')+'</div></div>').join("")+'</div>';
+  [["procedes",L.proc],["materiaux",L.mat],["positions",L.pos],["atouts",L.atouts]].forEach(([k,t])=>{
+    if(p[k].length) right += '<div class="c-sec">'+pill(t)+(k==="positions"
+      ? '<div class="c-tags">'+p[k].map(esc).join("  ·  ")+'</div>'
+      : p[k].map(v=>'<div class="c-it"><div>'+esc(v)+'</div></div>').join(""))+'</div>';
+  });
+  if(D.langs.length) right += '<div class="c-sec">'+pill(L.lang)+D.langs.map(l=>
+    '<div class="c-lang"><span>'+esc(l.langue)+'</span><div class="c-bar"><i style="width:'+(Number(l.niveau||3)*20)+'%"></i></div></div>').join("")+'</div>';
+
+  const pages = ['<div class="grid"><div>'+left+'</div><div class="c-side">'+right+'</div></div>'];
+  if(D.reals.length){
+    pages.push('<div><div class="c-name">'+esc(L.page)+'</div></div>'
+      +'<div class="c-gal">'+D.reals.map(r=>'<figure class="c-polar">'+picHTML(r.photo,L.photo)
+        +'<div class="cap"><div class="t">'+esc(r.titre)+'</div>'+(has(r.meta)?'<div class="m">'+esc(r.meta)+'</div>':'')+(has(r.desc)?'<div>'+esc(r.desc)+'</div>':'')+'</div></figure>').join("")+'</div>'
+      +'<div class="c-foot"><span>'+esc(D.name)+'</span><span>'+esc(p.titre)+'</span></div>');
+  }
+  return pages;
+},
+
+affiche(p, L){
+  const D = data(p), photo = mainPhoto(p);
+  const parts = D.name.split(" ");
+  const nameHTML = parts.length > 1 ? esc(parts[0])+'<br>'+esc(parts.slice(1).join(" ")) : esc(D.name);
+  const stats = [];
+  if(has(p.annees)) stats.push('<div class="a-stat"><b>'+esc(p.annees)+'</b><span>'+L.years+'</span></div>');
+  if(D.nQuals) stats.push('<div class="a-stat"><b>'+D.nQuals+'</b><span>'+L.quals+'</span></div>');
+  const C = contacts(p);
+  let top = '<div class="a-top"><div><div class="a-name">'+nameHTML+'</div>'
+    +(has(p.titre)?'<div class="a-role">'+esc(p.titre)+'</div>':'')
+    +(stats.length?'<div class="a-stats">'+stats.join("")+'</div>':'')+'</div>'
+    +'<div class="a-contact">'+(C.length?'<h4>'+L.contact.toUpperCase()+'</h4>'+C.map(c=>'<div><b>'+esc(L[c[1]])+' :</b>'+esc(c[2])+'</div>').join(""):'')+'</div></div>';
+
+  let mid = '';
+  if(has(p.bio)) mid += '<div class="a-sec"><div class="a-v">'+L.profile+'</div><div class="a-exp" style="grid-template-columns:1fr"><p style="font-size:10px">'+esc(p.bio)+'</p></div></div>';
+  if(D.exps.length) mid += '<div class="a-sec"><div class="a-v">'+L.exp+'</div><div>'+D.exps.map(e=>{
+    const y = yearsOf(e);
+    return '<div class="a-exp"><div class="a-big">'+(y?y+(has(e.fin)?'':'+'):'&nbsp;')+'<small>'+(y?L.yearsShort+', ':'')+esc(period(e,L))+'</small></div><div>'
+      +'<h5>'+esc(e.entreprise)+'</h5><h6>'+esc([e.poste,e.lieu].filter(has).join(" · "))+'</h6>'+(has(e.desc)?'<p>'+esc(e.desc)+'</p>':'')+'</div></div>';
+  }).join("")+'</div></div>';
+  if(D.forms.length) mid += '<div class="a-sec"><div class="a-v">'+L.form+'</div><div class="a-cols">'+D.forms.map(f=>
+    '<div class="a-col"><h5>'+esc(f.diplome)+'</h5><h6>'+esc(f.ecole)+(has(f.annee)?' <b>| '+esc(f.annee)+'</b>':'')+'</h6>'+(has(f.detail)?'<p>'+esc(f.detail)+'</p>':'')+'</div>').join("")+'</div></div>';
+  const midHTML = '<div class="a-mid" style="'+(photo===null?'grid-template-columns:1fr':'')+'"><div class="a-mid-body">'+mid+'</div>'
+    +(photo!==null?'<div class="a-photo">'+picHTML(photo,L.photo)+'</div>':'')+'</div>';
+
+  const sk = [["procedes",L.proc],["materiaux",L.mat],["positions",L.pos]].filter(([k])=>p[k].length);
+  let bottom = '<div class="a-bottom">';
+  if(sk.length || p.atouts.length){
+    const cols = sk.map(([k,t])=>'<div><h6>'+t+'</h6><div>'+p[k].map(esc).join(k==="positions"?" · ":"<br>")+'</div></div>');
+    if(p.atouts.length) cols.push('<div><h6>'+L.atouts+'</h6><div>'+p.atouts.map(esc).join("<br>")+'</div></div>');
+    bottom += '<div class="a-sec" style="margin-bottom:0"><div class="a-v">'+L.tech+'</div><div class="a-skills">'+cols.join("")+'</div></div>';
+  }
+  if(D.langs.length || D.quals.length){
+    bottom += '<div class="a-twin"><div>'+(D.langs.length?'<div class="a-bar">'+L.lang+'</div>'+D.langs.map(l=>{
+      const n = Number(l.niveau||3); let dots=''; for(let i=1;i<=5;i++) dots+='<i class="'+(i<=n?'on':'')+'"></i>';
+      return '<div class="a-lang"><span>'+esc(l.langue)+'</span><span class="a-dots">'+dots+'</span></div>';}).join(""):'')+'</div>'
+      +'<div>'+(D.quals.length?'<div class="a-bar">'+L.qual+'</div>'+D.quals.map(q=>'<div class="a-q"><b>'+esc(q.intitule)+'</b><span>'+esc([q.organisme,q.validite].filter(has).join(" · "))+'</span></div>').join(""):'')+'</div></div>';
+  }
+  bottom += '</div>';
+
+  const pages = [top+midHTML+bottom];
+  if(D.reals.length){
+    pages.push('<div class="a-gal-head"><div class="a-name">'+esc(L.page)+'</div><div class="a-role">'+esc(D.name)+(has(p.titre)?' · '+esc(p.titre):'')+'</div></div>'
+      +'<div class="a-gal">'+D.reals.map(r=>'<div>'+picHTML(r.photo,L.photo)+'<h5>'+esc(r.titre)+'</h5>'+(has(r.meta)?'<h6>'+esc(r.meta)+'</h6>':'')+(has(r.desc)?'<p>'+esc(r.desc)+'</p>':'')+'</div>').join("")+'</div>');
+  }
+  return pages;
+},
+
+atelier(p, L){
+  const D = data(p), photo = mainPhoto(p);
+  const H = (w, s) => '<div class="t-h"><span class="w">'+esc(w)+'</span><span class="bx">'+(s?'<span class="t-scr">'+esc(s)+'</span>':'')+'</span></div>';
+  let head = '<div class="t-name">'+esc(D.name)+'</div><div class="t-sub">'
+    +(has(p.titre)?'<span class="t-role">'+esc(p.titre)+'</span>':'')
+    +(has(p.annees)?'<span class="t-role" style="font-weight:300">· '+esc(p.annees)+' '+L.years+'</span>':'')
+    +'<span class="t-scr">'+esc(p.prenom||"")+'</span></div>';
+
+  let left = '';
+  if(photo !== null) left += '<div class="t-photo">'+picHTML(photo,L.photo)+'</div>';
+  if(has(p.bio)) left += '<div class="t-bio">'+esc(p.bio)+'</div>';
+  if(p.procedes.length) left += '<div class="t-sec">'+H(L.proc, L.scrSkills)+'<div class="t-list">'+p.procedes.map(esc).join("<br>")+'</div></div>';
+  if(p.materiaux.length) left += '<div class="t-sec">'+H(L.mat)+'<div class="t-list">'+p.materiaux.map(esc).join("<br>")+'</div></div>';
+  if(p.positions.length) left += '<div class="t-sec">'+H(L.pos)+'<div class="t-list">'+p.positions.map(esc).join(" · ")+'</div></div>';
+  if(p.atouts.length) left += '<div class="t-sec">'+H(L.atouts, L.scrAtouts)+'<div class="t-list">'+p.atouts.map(esc).join("<br>")+'</div></div>';
+  if(D.langs.length) left += '<div class="t-sec">'+H(L.lang)+D.langs.map(l=>'<div class="t-lang"><span>'+esc(l.langue)+'</span><span>'+esc(L.lvl[Number(l.niveau||3)])+'</span></div>').join("")+'</div>';
+
+  let right = '';
+  if(D.exps.length) right += '<div>'+H(L.exp, L.scrExp)+D.exps.map(e=>
+    '<div class="t-exp"><div class="t-exp-h"><span>'+esc(e.entreprise)+'</span><span>'+esc(e.poste)+'</span></div>'
+    +'<div class="t-exp-b"><span>'+esc(period(e,L))+(has(e.lieu)?'<br>'+esc(e.lieu):'')+'</span><span>'+esc(e.desc)+'</span></div></div>').join("")+'</div>';
+  if(D.forms.length) right += '<div class="t-sec">'+H(L.form, L.scrForm)+'<div class="t-2col">'+D.forms.map(f=>
+    '<div class="t-cell"><small>'+esc(f.annee)+'</small><b>'+esc(f.diplome)+'</b><span>'+esc([f.ecole,f.detail].filter(has).join(" · "))+'</span></div>').join("")+'</div></div>';
+  if(D.quals.length) right += '<div class="t-sec">'+H(L.qual)+'<div class="t-2col">'+D.quals.map(q=>
+    '<div class="t-cell"><small>'+esc(q.validite)+'</small><b>'+esc(q.intitule)+'</b><span>'+esc(q.organisme)+'</span></div>').join("")+'</div></div>';
+
+  const C = contacts(p);
+  const table = C.length ? '<div class="t-table">'+C.map(c=>'<div><span>['+esc(L[c[1]])+']</span><span>'+esc(c[2])+'</span></div>').join("")
+    +(C.length%2?'<div></div>':'')+'</div>' : '';
+
+  const pages = [head+'<div class="t-grid" style="'+(photo===null&&!left?'grid-template-columns:1fr':'')+'"><div>'+left+'</div><div>'+right+'</div></div>'+table];
+  if(D.reals.length){
+    pages.push('<div class="t-name">'+esc(L.page)+'</div><div class="t-sub"><span class="t-role">'+esc(D.name)+'</span><span class="t-scr">'+esc(L.scrReals)+'</span></div>'
+      +'<div class="t-gal">'+D.reals.map((r,i)=>'<div>'+picHTML(r.photo,L.photo)+'<div class="t-gal-cap"><span class="n">'+String(i+1).padStart(2,"0")+'</span><div>'
+        +'<b>'+esc(r.titre)+'</b>'+(has(r.meta)?'<small>'+esc(r.meta)+'</small>':'')+(has(r.desc)?'<p>'+esc(r.desc)+'</p>':'')+'</div></div></div>').join("")+'</div>');
+  }
+  return pages;
+}
+};
+
+/* ════════════════════════════════════════════════════════════
+   RENDU ET MISE À L'ÉCHELLE
+   ════════════════════════════════════════════════════════════ */
+const SIZES = {A4:["210mm","297mm",794,1123], Letter:["215.9mm","279.4mm",816,1056]};
+function render(){
+  const L = T[state.lang] || T.fr;
+  const pages = RENDER[state.template](state, L);
+  const [pw, ph] = SIZES[state.format];
+  const acc = state.accent[state.template];
+  $("#zoomer").innerHTML = pages.map(h =>
+    '<div class="sheet tpl-'+state.template+(state.nb?' nb':'')+'" style="--pw:'+pw+';--ph:'+ph+';--acc:'+acc+';margin-bottom:22px">'+h+'</div>').join("");
+  $("#page-size").textContent = "@page{size:"+(state.format==="A4"?"A4":"letter")+";margin:0}";
+  fit();
+}
+function fit(){
+  const z = $("#zoomer"), w = SIZES[state.format][2];
+  const avail = $("#preview").clientWidth - 40;
+  const s = Math.min(1, avail / w);
+  z.style.transform = "scale("+s+")";
+  z.style.height = (z.scrollHeight * s) + "px";
+  z.style.width = w + "px";
+  const first = z.querySelector(".sheet");
+  $("#overflow-note").hidden = !(first && first.offsetHeight > SIZES[state.format][3] + 2);
+}
+window.addEventListener("resize", fit);
+
+/* ════════════════════════════════════════════════════════════
+   SAUVEGARDE
+   ════════════════════════════════════════════════════════════ */
+let saveTimer;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); flash(); }
+    catch(e){
+      try{
+        const light = JSON.parse(JSON.stringify(state));
+        light.avatar = ""; light.reals = light.reals.map(r=>({...r,photo:""}));
+        localStorage.setItem(STORE_KEY, JSON.stringify(light));
+      }catch(_){}
+    }
+  }, 300);
+}
+function flash(){ const t=$("#saved"); t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1400); }
+function changed(){ if(state.demo){ state.demo=false; $("#demo-note").hidden=true; } render(); save(); }
+function normalize(d){
+  const b = blank(), out = Object.assign(b, d||{});
+  out.accent = Object.assign(blank().accent, (d&&d.accent)||{});
+  ["procedes","materiaux","positions","atouts","exps","forms","quals","langs","reals"].forEach(k=>{ if(!Array.isArray(out[k])) out[k]=[]; });
+  if(!RENDER[out.template]) out.template = "carnet";
+  return out;
+}
+function loadInitial(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw) return normalize(JSON.parse(raw));
+    const old = localStorage.getItem(OLD_KEY);
+    if(old){ // reprise des données de l'ancien générateur de portfolio
+      const o = JSON.parse(old);
+      return normalize({prenom:o.prenom,nom:o.nom,titre:o.titre,ville:o.ville,email:o.email,tel:o.tel,bio:o.bio,avatar:o.avatar,
+        procedes:o.procedes,materiaux:o.materiaux,positions:o.positions,
+        reals:(o.reals||[]).map(r=>({photo:r.photo||"",titre:r.titre||"",meta:r.meta||"",desc:r.desc||""}))});
+    }
+  }catch(e){}
+  return example();
+}
+
+/* ════════════════════════════════════════════════════════════
+   PHOTOS (redimensionnées dans le navigateur)
+   ════════════════════════════════════════════════════════════ */
+function readImage(file, cb){
+  if(!file){ cb(""); return; }
+  const r = new FileReader();
+  r.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      try{
+        const MAX = 1400; let w = img.width, h = img.height;
+        if(w > MAX || h > MAX){ if(w >= h){ h = Math.round(h*MAX/w); w = MAX; } else { w = Math.round(w*MAX/h); h = MAX; } }
+        const c = document.createElement("canvas"); c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        cb(c.toDataURL("image/jpeg", 0.85));
+      }catch(_){ cb(e.target.result); }
+    };
+    img.onerror = () => cb(e.target.result);
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+function bindDrop(el, get, set){
+  const paint = () => {
+    const v = get();
+    el.classList.toggle("has", has(v));
+    el.innerHTML = '<input type="file" accept="image/*">' + (has(v) ? '<img src="'+v+'" alt="">' : '<span>'+(el.dataset.label||"Ajouter une photo")+'</span>');
+    el.querySelector("input").addEventListener("change", ev => readImage(ev.target.files[0], d => { set(d); paint(); changed(); }));
+  };
+  el.addEventListener("click", e => { if(e.target.tagName !== "INPUT"){ const i = el.querySelector("input"); if(i) i.click(); } });
+  paint();
+}
+
+/* ════════════════════════════════════════════════════════════
+   ÉDITEUR
+   ════════════════════════════════════════════════════════════ */
+function buildStyleControls(){
+  $("#tpl-grid").innerHTML = Object.entries(TEMPLATES_INFO).map(([k,t])=>
+    '<button class="tpl-card'+(k===state.template?' on':'')+'" data-t="'+k+'"><b>'+t.label+'</b><span>'+t.desc+'</span></button>').join("");
+  $("#tpl-grid").querySelectorAll("button").forEach(b=>b.onclick=()=>{ state.template=b.dataset.t; buildStyleControls(); render(); save(); });
+  $("#swatches").innerHTML = ACCENTS[state.template].map(c=>'<button style="background:'+c+'" data-c="'+c+'" class="'+(c===state.accent[state.template]?'on':'')+'" title="'+c+'"></button>').join("");
+  $("#swatches").querySelectorAll("button").forEach(b=>b.onclick=()=>{ state.accent[state.template]=b.dataset.c; buildStyleControls(); render(); save(); });
+  seg("#seg-lang","lang",[["fr","Français"],["en","English"]]);
+  seg("#seg-format","format",[["A4","A4"],["Letter","Letter"]]);
+  seg("#seg-photo","photo",[["auto","Auto"],["real","Une soudure"],["none","Aucune"]]);
+  $("#f-nb").checked = state.nb;
+}
+function seg(sel, key, opts){
+  $(sel).innerHTML = opts.map(([v,t])=>'<button data-v="'+v+'" class="'+(state[key]===v?'on':'')+'">'+t+'</button>').join("");
+  $(sel).querySelectorAll("button").forEach(b=>b.onclick=()=>{ state[key]=b.dataset.v; buildStyleControls(); render(); save(); });
+}
+$("#f-nb").addEventListener("change", e=>{ state.nb=e.target.checked; render(); save(); });
+
+function fillFields(){
+  document.querySelectorAll("[data-f]").forEach(el=>{ el.value = state[el.dataset.f] || ""; });
+}
+document.querySelectorAll("[data-f]").forEach(el=>{
+  el.addEventListener("input", ()=>{ state[el.dataset.f] = el.value; changed(); });
+});
+const avatarDrop = $("#avatar-drop");
+avatarDrop.dataset.label = "Photo de profil (optionnelle)";
+
+function buildList(key){
+  const cfg = LISTS[key], box = $("#L-"+key);
+  box.innerHTML = "";
+  state[key].forEach((obj, i)=>{
+    const it = document.createElement("div");
+    it.className = "item";
+    let h = '<div class="item-bar">'+cfg.title+' '+(i+1)+'<span>'
+      +'<button data-a="up" title="Monter">↑</button><button data-a="down" title="Descendre">↓</button><button data-a="del" title="Supprimer">×</button></span></div>';
+    let row = [];
+    const flush = () => { if(row.length){ h += '<div class="r2">'+row.join("")+'</div>'; row = []; } };
+    cfg.fields.forEach(f=>{
+      let inp;
+      if(f.type==="photo"){ flush(); h += '<div class="drop" data-k="'+f.k+'"></div>'; return; }
+      if(f.type==="textarea") inp = '<textarea data-k="'+f.k+'" rows="2" placeholder="'+esc(f.ph||"")+'">'+esc(obj[f.k])+'</textarea>';
+      else if(f.type==="select") inp = '<select data-k="'+f.k+'">'+f.options.map(([v,t])=>'<option value="'+v+'"'+(String(obj[f.k]||"3")===v?' selected':'')+'>'+t+'</option>').join("")+'</select>';
+      else inp = '<input type="text" data-k="'+f.k+'" placeholder="'+esc(f.ph||"")+'" value="'+esc(obj[f.k])+'">';
+      const cell = '<div><label class="l">'+f.label+'</label>'+inp+'</div>';
+      if(f.half){ row.push(cell); if(row.length===2) flush(); }
+      else { flush(); h += cell; }
+    });
+    flush();
+    it.innerHTML = h;
+    it.querySelectorAll("[data-k]").forEach(el=>{
+      if(el.classList.contains("drop")){ bindDrop(el, ()=>obj[el.dataset.k], v=>{ obj[el.dataset.k]=v; }); return; }
+      el.addEventListener(el.tagName==="SELECT"?"change":"input", ()=>{ obj[el.dataset.k]=el.value; changed(); });
+    });
+    it.querySelector('[data-a="del"]').onclick = ()=>{ state[key].splice(i,1); buildList(key); changed(); };
+    it.querySelector('[data-a="up"]').onclick = ()=>{ if(i>0){ [state[key][i-1],state[key][i]]=[state[key][i],state[key][i-1]]; buildList(key); changed(); } };
+    it.querySelector('[data-a="down"]').onclick = ()=>{ if(i<state[key].length-1){ [state[key][i+1],state[key][i]]=[state[key][i],state[key][i+1]]; buildList(key); changed(); } };
+    box.appendChild(it);
+  });
+}
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click", ()=>{
+  const k = b.dataset.add, o = {};
+  LISTS[k].fields.forEach(f=>o[f.k] = f.type==="select" ? "3" : "");
+  state[k].push(o); buildList(k); changed();
+}));
+
+function buildTags(){
+  const body = $("#tags-body");
+  body.innerHTML = Object.entries(TAGS).map(([k,c])=>
+    '<label class="l" style="margin-top:6px">'+c.title+'</label><div class="sug" data-sug="'+k+'"></div>'
+    +'<div class="tag-add"><input type="text" data-tin="'+k+'" placeholder="Autre…"><button data-tadd="'+k+'">+</button></div>'
+    +'<div class="chips" data-chips="'+k+'"></div><div style="height:12px"></div>').join("");
+  Object.keys(TAGS).forEach(refreshTags);
+  body.querySelectorAll("[data-tadd]").forEach(b=>{
+    const k = b.dataset.tadd, inp = body.querySelector('[data-tin="'+k+'"]');
+    const add = ()=>{ const v = inp.value.trim(); if(v && !state[k].includes(v)) state[k].push(v); inp.value=""; refreshTags(k); changed(); };
+    b.onclick = add;
+    inp.addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); add(); } });
+  });
+}
+function refreshTags(k){
+  const body = $("#tags-body");
+  const sug = body.querySelector('[data-sug="'+k+'"]');
+  sug.innerHTML = TAGS[k].sug.map(s=>'<button class="'+(state[k].includes(s)?'on':'')+'">'+esc(s)+'</button>').join("");
+  sug.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{
+    const v = TAGS[k].sug[i];
+    state[k] = state[k].includes(v) ? state[k].filter(x=>x!==v) : state[k].concat(v);
+    refreshTags(k); changed();
+  });
+  const chips = body.querySelector('[data-chips="'+k+'"]');
+  const custom = state[k].filter(v=>!TAGS[k].sug.includes(v));
+  chips.innerHTML = custom.map(v=>'<span class="chip">'+esc(v)+'<button>×</button></span>').join("");
+  chips.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{ state[k]=state[k].filter(x=>x!==custom[i]); refreshTags(k); changed(); });
+}
+
+function buildAll(){
+  buildStyleControls(); fillFields();
+  bindDrop(avatarDrop, ()=>state.avatar, v=>{ state.avatar=v; });
+  Object.keys(LISTS).forEach(buildList);
+  buildTags();
+  $("#demo-note").hidden = !state.demo;
+  render();
+}
+
+/* ─── Actions ─── */
+$("#btn-pdf").onclick = ()=>{
+  const n = (state.prenom+" "+state.nom).trim();
+  const old = document.title;
+  document.title = "CV" + (n ? " - "+n : "");
+  window.print();
+  setTimeout(()=>document.title = old, 1000);
+};
+$("#btn-export").onclick = ()=>{
+  const blob = new Blob([JSON.stringify(state)], {type:"application/json"});
+  const a = document.createElement("a");
+  const n = (state.prenom+"-"+state.nom).replace(/^-|-$/g,"").toLowerCase() || "mon";
+  a.href = URL.createObjectURL(blob); a.download = "cv-"+n+".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+};
+$("#btn-import").onclick = ()=> $("#import-input").click();
+$("#import-input").addEventListener("change", e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ev => { try{ state = normalize(JSON.parse(ev.target.result)); state.demo=false; buildAll(); save(); }catch(_){ alert("Ce fichier n'est pas une sauvegarde de CV valide."); } };
+  r.readAsText(f); e.target.value = "";
+});
+$("#btn-blank").onclick = ()=>{ const keep = {template:state.template,accent:state.accent,lang:state.lang,format:state.format,nb:state.nb}; state = Object.assign(blank(), keep); buildAll(); save(); };
+$("#btn-example").onclick = ()=>{ if(state.demo || confirm("Remplacer tes infos par l'exemple ? Pense à sauvegarder ton fichier avant.")){ const t=state.template; state = example(); state.template=t; buildAll(); save(); } };
+$("#btn-reset").onclick = ()=>{ if(!confirm("Effacer toutes tes infos et recommencer à zéro ?")) return; try{ localStorage.removeItem(STORE_KEY); localStorage.removeItem(OLD_KEY); }catch(_){} state = blank(); buildAll(); };
+
+state = loadInitial();
+buildAll();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+</script>
+
+<footer class="mlps-footer">
+  <p>&copy; 2026, Maple Leaf Soudure. Tous droits réservés.</p>
+  {% include footer-links.html %}
+</footer>
+
+{% include cookie-consent.html %}
+
+</body>
+</html>
