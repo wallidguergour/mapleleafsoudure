@@ -108,6 +108,10 @@ Mention visible « Informations à jour au 26 octobre 2026 » à mettre à jour.
 - Taux d'insertion, nombres de certifiés et VAE (2021 et 2022), fiches et dates d'enregistrement. Sources : France Compétences, [RNCP 40037](https://www.francecompetences.fr/recherche/rncp/40037/) (Titre Pro) et [RNCP 39243](https://www.francecompetences.fr/recherche/rncp/39243/) (CQPM). Ajouter les années plus récentes quand elles sont publiées.
 - Salaire en intérim : 1 900 à 2 000 € net par mois (témoignage de la vidéo, à garder daté).
 
+### `/formation-soudure/qualification-soudeur-aws/` (`_posts/2026-11-22-qualification-soudeur-aws.md`), rédigé en novembre 2026
+
+- Aucun chiffre réglementaire. Chiffre daté de la vidéo 013 (ne pas actualiser) : offre à 40 $ de l'heure à Lévis (janvier 2026).
+
 ## Vérifications
 
 - `bash _outils/verifier-nom.sh` : aucun nom réel hors `/mentions-legales/` (noms lus dans `.noms-interdits`, fichier local non versionné).
