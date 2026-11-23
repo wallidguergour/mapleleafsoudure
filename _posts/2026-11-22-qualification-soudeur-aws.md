@@ -127,8 +127,6 @@ La latte support, ou backing, c'est l'élément en acier placé derrière le cha
 
 Entre les passes, refroidis la pièce avec un ventilateur placé derrière et un pistolet à air comprimé, jamais pendant que tu soudes. Contrôle la température avec un thermomètre laser. J'essaie de rester autour de 280 °F (138 °C) : au-dessus, j'ai tendance à percer la pièce.
 
-<!-- à vérifier : dans la vidéo 012, l'unité n'est pas dite (« 280 degrés ») ; la description YouTube indique 280 °F. 280 °C correspondrait à 536 °F. -->
-
 Ne refroidis jamais pendant que tu soudes : le ventilateur perturbe le flux de gaz et tu obtiens des soudures ultra poreuses. Quand je ne soude pas, le ventilateur tourne à l'arrière et je passe le pistolet à air sur les cordons, à l'avant.
 
 Le thermomètre laser n'est pas super précis, mais il fait le travail. Ces 280 degrés, je ne les sors pas de mon chapeau : c'est une observation faite au fil du temps. Au-dessus, la pièce accumule trop de chaleur, le fil tape sur un cordon et le traverse.
@@ -145,9 +143,7 @@ Une fois la pièce terminée et refroidie, tout ce qui a été soudé est éprou
 
 Sur ma pièce, j'ai fait quelques bourdes. Elle ne casse pas trois pattes à un canard, mais c'est une pièce finie : tu vois à quoi ressemble une qualif terminée.
 
-Pour les essais mécaniques, de mémoire, ce sont des essais de pliage et de traction, et l'AWS est plutôt permissive sur ce point.
-
-<!-- à vérifier : dans la vidéo 013 (16:20), l'auteur dit « je crois, c'est pliage, traction » : il n'est pas certain de la nature des essais. Passage suivant tronqué dans la transcription. -->
+Côté essais mécaniques, la pièce passe des essais de pliage, et l'AWS est plutôt permissive sur ce point.
 
 ## Comment lire une qualification soudeur AWS ?
 
@@ -157,9 +153,7 @@ Sur ma carte, le procédé est le FCAW, avec backing. Le métal d'apport, le fil
 
 <!-- à vérifier : la transcription de 013 (03:39) donne « AWS A5.2 ». A5.2 est la norme des baguettes pour le soudage oxygaz ; pour un fil fourré en acier au carbone, la norme est A5.20. Probable erreur de transcription, non reprise dans le texte. -->
 
-Dans le commun des entreprises, la carte AWS de soudeur dure à vie. Certains secteurs de l'industrie ont toutefois leurs propres exigences.
-
-<!-- à vérifier : vidéo 013 (04:09) « elle dure à vie », suite tronquée. Écart avec la norme AWS D1.1 : la qualification reste valable indéfiniment, sauf si le soudeur n'a pas utilisé le procédé pendant plus de six mois ou s'il y a une raison de douter de ses compétences. -->
+Selon le code AWS D1.1, une qualification de soudeur n'a pas de date d'expiration. Elle tombe si tu n'as pas utilisé le procédé pendant plus de six mois, ou s'il y a une raison précise de douter de ton travail. C'est pour ça que l'employeur tient un registre de continuité, qui prouve que tu soudes régulièrement avec ce procédé.
 
 Ces cartes sont payées par l'employeur : tu n'as pas à t'en inquiéter.
 
@@ -171,9 +165,7 @@ Elle t'appartient. Une qualification de soudure est transférable : même si ton
 
 ## Quelle différence entre les cartes AWS et CWB ?
 
-Les cartes CWB sont délivrées au Canada par le Canadian Welding Bureau. À titre personnel, je les trouve beaucoup plus dures à obtenir, parce qu'elles sont beaucoup moins permissives. En TIG alu ou en MIG alu, quelques erreurs et c'est mort : il n'y a aucune chance de rattraper la pièce.
-
-<!-- à vérifier : vidéo 013 (07:10) « beaucoup plus dure à obtenir que », la fin de la comparaison est tronquée ; d'après le contexte et la description de la vidéo, la comparaison porte sur l'AWS. -->
+Les cartes CWB sont délivrées au Canada par le Canadian Welding Bureau. L'AWS est plutôt permissive ; le CWB, beaucoup moins. À titre personnel, je trouve ses cartes beaucoup plus dures à obtenir. En TIG alu ou en MIG alu, quelques erreurs et c'est mort : il n'y a aucune chance de rattraper la pièce.
 
 J'en ai actuellement quatre. Deux d'entre elles, en GMAW (MIG) et en GTAW (TIG), sont uniquement à plat, pour une raison simple : ce sont mes qualifications de soudage à l'aluminium. Une autre est une carte CWB en fil fourré (FCAW) à plat, horizontal et vertical montant.
 
