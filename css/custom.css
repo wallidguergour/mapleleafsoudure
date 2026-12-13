@@ -195,6 +195,103 @@ blockquote {
   border-color: rgba(255, 255, 255, 0.55);
 }
 
+/* Hero de la page de vente : photo et voile de l'accueil, hauteur selon le contenu */
+.section.started.cvio-hero-vente {
+  height: auto;
+  min-height: 0;
+  padding: 104px 24px 64px;
+  text-align: center;
+}
+
+.cvio-hero-vente .started-content {
+  position: relative;
+  z-index: 3;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.cvio-hero-vente .cvio-hero-visual {
+  width: 70%;
+  max-width: 420px;
+}
+
+.section.started.cvio-hero-vente .started-content .h-title {
+  position: static;
+  max-width: 680px;
+  margin: 32px auto 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.cvio-hero-vente__badge {
+  margin: 20px 0 0;
+}
+
+.cvio-hero-vente__badge .cvio-badge {
+  margin-left: 0;
+  font-size: 11px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+.cvio-hero-vente__achat {
+  margin-top: 28px;
+}
+
+.cvio-hero-vente .cvio-price {
+  margin: 0 0 16px;
+}
+
+.cvio-hero-vente .cvio-price__original {
+  color: #ffffff;
+}
+
+.cvio-hero-vente .cvio-price__label,
+.cvio-hero-vente .cvio-price__paiement {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.cvio-hero-vente .cvio-ligne-achat {
+  color: #ffffff;
+}
+
+.cvio-hero-vente__credibilite {
+  margin: 28px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Ligne sous les boutons d'achat : prix, accès à vie, appel inclus */
+.cvio-ligne-achat {
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .section.started.cvio-hero-vente {
+    padding: 88px 16px 48px;
+  }
+
+  .section.started.cvio-hero-vente .started-content .h-title {
+    font-size: 24px;
+  }
+}
+
+/* Bandeau promo YouTube : sous le menu fixe, fond sombre pour garder le menu lisible */
+.cvio-accroche-promo { background:#142c35; padding:104px 24px 20px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.15); }
+.cvio-accroche-promo p { margin:0 auto; max-width:760px; font-size:15px; line-height:1.6; color:rgba(255,255,255,0.85); }
+.cvio-accroche-promo strong { display:block; margin-top:6px; font-size:16px; color:#fff; }
+.cvio-accroche-promo + .cvio-hero-vente { padding-top:48px; }
+@media (max-width:560px) { .cvio-accroche-promo { padding:88px 16px 16px; } .cvio-accroche-promo + .cvio-hero-vente { padding-top:40px; } }
+
 /* Raccord fluide hero → section VSL */
 .section.started.cvio-hero-svg + .section.about {
   margin-top: 0;
@@ -555,9 +652,9 @@ a.btn[data-gumroad-overlay-checkout]:focus-visible {
 }
 
 /* ================================================
-   CALENDLY FLOAT
+   BOUTON FLOTTANT : APPEL INCLUS
 ================================================ */
-.cvio-calendly-float {
+.cvio-appel-float {
   position: fixed;
   bottom: 150px;
   right: 28px;
@@ -575,7 +672,7 @@ a.btn[data-gumroad-overlay-checkout]:focus-visible {
   transition: background 0.2s, transform 0.2s;
 }
 
-.cvio-calendly-float:hover {
+.cvio-appel-float:hover {
   background: #1e3f4d;
   color: #ffffff;
   transform: translateY(-2px);
@@ -871,7 +968,7 @@ a.btn[data-gumroad-overlay-checkout]:focus-visible {
     width: 100%;
   }
 
-  .cvio-calendly-float {
+  .cvio-appel-float {
     bottom: 140px;
     right: 16px;
     padding: 10px 16px;

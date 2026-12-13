@@ -60,7 +60,7 @@
 - Exception : l'outil Sceau rouge vit sur `/sceau-rouge/` (pilier) et `/sceau-rouge/entrainement/` (outil), pour coller à la requête « sceau rouge ». Sa carte dans `_data/outils.yml` renvoie vers `/sceau-rouge/entrainement/`.
 - Les applications tournent sur des sous-domaines séparés construits avec Lovable (ex. harword.mapleleafsoudure.com), hors de ce dépôt.
 - Ne créer aucun lien vers un sous-domaine ou une URL qui n'existe pas encore : laisser le champ vide (`lien_externe`, `depot_github`, `documentation`), le gabarit n'affiche alors rien.
-- Harword : open source sur GitHub (installation en autonomie) et installation sur site sur devis (bouton vers Calendly).
+- Harword : open source sur GitHub (installation en autonomie) et installation sur site sur devis (bouton vers l'adresse email, objet « Devis Harword »). Aucun lien Calendly sur le site.
 
 ## Règles de publication
 
