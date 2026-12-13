@@ -112,6 +112,15 @@ Mention visible « Informations à jour au 26 octobre 2026 » à mettre à jour.
 
 - Aucun chiffre réglementaire. Chiffre daté de la vidéo 013 (ne pas actualiser) : offre à 40 $ de l'heure à Lévis (janvier 2026).
 
+### `/carriere-soudeur/salaire-soudeur/` (`_posts/2026-12-13-salaire-soudeur.md`), vérifié le 13 décembre 2026
+
+Mention visible « Chiffres à jour au 13 décembre 2026 » (section Sources) à mettre à jour.
+
+- SMIC net à temps plein : 1 477,93 € depuis le 1er juin 2026. Source : [info.gouv.fr](https://www.info.gouv.fr/actualite/le-smic-revalorise-le-1er-juin-2026).
+- Retraite versée par l'employeur en Australie (superannuation guarantee) : 12 %. Source : [ATO](https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-contributions/how-much-super-to-pay).
+- Welder (First Class) : évaluation TRA, visas 482, 189, 190, 491 et 186 ; 189 réservé aux moins de 45 ans, 65 points minimum. Source citée : [Australian Migration Lawyers](https://www.australianmigrationlawyers.com.au/skilled-occupations-list/welder-first-class) (immi.homeaffairs.gov.au refuse les accès automatisés : à revérifier à la main sur le site officiel).
+- Chiffres datés de la vidéo 026 (décembre 2026, ne pas actualiser) : Georges 1 800 € net en 2023, 1 900 à 2 000 € estimés ; 36,04 $ de l'heure (fiche de paie, aussi repris dans l'article sur le Canada), 64 000 $ net, 40 700 € (1 € = 1,57 $) ; 23 000 € net en CDI ; écarts de 17 700 € par an et 48 000 € sur trois ans ; Perth 60 $ AU et 68 à 78 $ AU de l'heure, 86 500 $ CA, 55 000 € et 64 500 € ; retraite 8 800 € contre 2 100 € ; 14 000 à 24 000 € par an ; 52 000 $ contre 63 000 $ après loyer ; loyers 2 100 et 2 700 $ AU (Numbeo, juin 2026), 1 700 à 1 800 $, 1 000 $ et 700 $ à Québec.
+
 ## Vérifications
 
 - `bash _outils/verifier-nom.sh` : aucun nom réel hors `/mentions-legales/` (noms lus dans `.noms-interdits`, fichier local non versionné).

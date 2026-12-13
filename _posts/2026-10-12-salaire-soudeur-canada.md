@@ -126,11 +126,11 @@ Ce net vient d'un calculateur brut-net pour le Québec : les prélèvements repr
 
 La ville de Québec ressort largement parce que c'est un gros centre industriel, et les salaires y sont vraiment élevés. En moyenne, si tu es bon, tu peux toucher 35 $ brut de l'heure et plus, soit environ 21,90 à 23,30 € brut selon le taux de change. En 2023, quand j'ai quitté la France, un très bon soudeur de la région lyonnaise était payé 13 à 13,50 € brut de l'heure en intérim.
 
-La fourchette haute, c'est ce que je touche aujourd'hui. Ici, quand tu passes ton compagnonnage, tu te retrouves automatiquement dans une des fourchettes les plus élevées. Mon parcours donne une idée de la progression :
+Ici, quand tu passes ton compagnonnage, tu te retrouves automatiquement dans une des fourchettes les plus élevées. Mon parcours donne une idée de la progression :
 
 - **Premier emploi, dans une métallerie :** 26 $ de l'heure. Sur le moment, ça me paraissait correct ; j'ai compris après que je m'étais fait avoir.
 - **Entreprise suivante, celle où je travaille encore :** 28 $ de l'heure pendant une probation de 800 heures, soit environ 8 mois de travail, avec la promesse de passer ensuite à 33 ou 34 $.
-- **Aujourd'hui :** la fourchette haute, autour de 40 $ de l'heure.
+- **Aujourd'hui :** un peu plus de 36 $ de l'heure, hors heures supplémentaires. *Mis à jour le 13 décembre 2026.*
 
 En pratique, ici, c'est courant de toucher 1 000 à 1 060 $ par semaine en net. Et avec les heures supplémentaires, on monte vite : mon record, c'est environ 1 652 $ canadiens en une seule semaine, en blindant les heures sup.
 

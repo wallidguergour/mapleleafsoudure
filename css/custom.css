@@ -1431,6 +1431,18 @@ a.btn[data-gumroad-overlay-checkout]:focus-visible {
   margin-bottom: 8px;
 }
 
+/* Encart vers Soudeur à Coup Sûr dans un article */
+.mls-encart {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-dim);
+}
+
+.mls-encart p {
+  margin: 0;
+}
+
 .mls-page .mls-video {
   margin: 24px 0 8px;
 }

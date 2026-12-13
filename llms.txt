@@ -29,7 +29,9 @@ sitemap: false
 - [{{ pilier.titre }}]({{ site.url }}/{{ pilier.slug }}/): {{ pilier.description }}
 {%- endif -%}
 {%- for post in site.categories[pilier.slug] %}
+{%- if post.llms != false -%}{%- unless post.robots contains "noindex" %}
   - [{{ post.title }}]({{ site.url }}{{ post.url }}){% if post.description %}: {{ post.description }}{% endif %}
+{%- endunless -%}{%- endif -%}
 {%- endfor -%}
 {%- endfor %}
 
